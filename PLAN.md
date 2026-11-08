@@ -88,7 +88,7 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
 
 ## Phase 3 — UI & game flow
 
-- [ ] **3.1 Theme.** 🎨 `ui/theme.tres`: rounded panels, soft shadow, palette, font sizes,
+- [x] **3.1 Theme.** 🎨 `ui/theme.tres`: rounded panels, soft shadow, palette, font sizes,
   button states. UI scale setting.
 - [ ] **3.2 HUD top bar.** 🎨 Money (green/red), population, date, speed buttons
   (pause/1×/2×/4×, Space toggles pause), RCI demand bars.
