@@ -78,7 +78,7 @@ void fragment() {
 		vec2 cell = abs(fract(p / tile_size + 0.5) - 0.5) * tile_size;
 		float d = min(cell.x, cell.y);
 		float w = fwidth(d) * 1.2;
-		ALBEDO = mix(ALBEDO, vec3(1.0), (1.0 - smoothstep(0.03, 0.03 + w, d)) * 0.28);
+		ALBEDO = mix(ALBEDO, vec3(1.0), (1.0 - smoothstep(0.03, 0.03 + w, d)) * 0.13);
 	}
 
 	// The palette above is authored in sRGB; lighting needs linear.
