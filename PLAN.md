@@ -47,7 +47,7 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
   happiness, pollution from industry, land value. *Done when:* tests for coverage effect.
 - [x] **1.11 Economy.** Monthly income/expenses, tax rate effect on demand/happiness,
   history arrays (last 24 months) for charts. *Done when:* tests for monthly balance.
-- [ ] **1.12 Milestones & unlocks.** Population thresholds unlock tools; state stores
+- [x] **1.12 Milestones & unlocks.** Population thresholds unlock tools; state stores
   unlocked set; commands validate unlocks. *Done when:* tests.
 - [ ] **1.13 Delta apply.** `apply_delta(state, delta)` so clients can mirror host
   results exactly. *Done when:* test: host state after tick == client state after delta

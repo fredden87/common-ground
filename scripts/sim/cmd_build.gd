@@ -25,6 +25,8 @@ static func validate(state: CityState, cmd: Dictionary) -> String:
 	var btype: int = int(cmd.get("btype", 0))
 	if not is_placeable(btype):
 		return "Can't place that"
+	if not Milestones.is_unlocked(state, btype):
+		return "Locked: reach %d population" % Milestones.required_pop(btype)
 	var g := state.grid
 	var r := footprint_rect(cmd)
 	if g.clip(r) != r:
