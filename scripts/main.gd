@@ -14,11 +14,50 @@ var _in_menu: bool = false
 
 ## Everything that plays the game; off while the menu is up.
 func _gameplay_nodes() -> Array[Node]:
-	return [$ToolController, $UI/Hud, $UI/Toolbar, $UI/OverlayBar, $UI/BudgetPanel, $UI/InfoPanel, $UI/Toasts]
+	return [$ToolController, $UI/Hud, $UI/Toolbar, $UI/OverlayBar, $UI/BudgetPanel, $UI/InfoPanel, $UI/Toasts, $UI/PauseMenu]
+
+func _wire_menus() -> void:
+	var pause: Node = $UI/PauseMenu
+	pause.opened.connect(_set_controls_enabled.bind(false))
+	pause.closed_menu.connect(_set_controls_enabled.bind(true))
+	pause.settings_requested.connect(_open_settings)
+	pause.quit_requested.connect(_quit_to_menu)
+	$UI/MainMenu.settings_requested.connect(_open_settings)
+	$UI/SettingsPanel.changed.connect(_apply_settings)
+	$UI/SettingsPanel.closed.connect(_on_settings_closed)
+
+func _open_settings() -> void:
+	# The pause menu would otherwise catch Esc too, while it's under the settings dialog.
+	$UI/PauseMenu.process_mode = Node.PROCESS_MODE_DISABLED
+	$UI/SettingsPanel.open(GameSession.settings)
+
+func _on_settings_closed() -> void:
+	GameSession.settings.save()
+	$UI/PauseMenu.process_mode = Node.PROCESS_MODE_DISABLED if _in_menu else Node.PROCESS_MODE_INHERIT
+
+func _apply_settings() -> void:
+	var s: GameSettings = GameSession.settings
+	UiScale.apply(get_window(), s.ui_scale)
+	($CameraRig as CameraRig).edge_scroll = s.edge_scroll
+	GameSettings.apply_quality(s.quality, ($WorldEnvironment as WorldEnvironment).environment, $Sun)
+	AudioServer.set_bus_volume_db(0, linear_to_db(s.volume))
+
+## Input for the world and HUD stops while the pause menu is up; the world still draws.
+func _set_controls_enabled(on: bool) -> void:
+	var mode := Node.PROCESS_MODE_INHERIT if on else Node.PROCESS_MODE_DISABLED
+	for n: Node in [$ToolController, $UI/Hud, $UI/Toolbar, $UI/OverlayBar, $UI/BudgetPanel, $UI/InfoPanel]:
+		n.process_mode = mode
+	($CameraRig as CameraRig).locked = not on
+
+## Reloading the scene is the whole reset: it reopens the menu with fresh nodes.
+func _quit_to_menu() -> void:
+	get_tree().reload_current_scene.call_deferred()
 
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	($UI/MainMenu as Control).visible = false
+	_wire_menus()
+	_apply_settings()
 	if "--demo" in args:
 		_start_demo()
 	elif "--newgame" in args:

@@ -1,9 +1,10 @@
 extends Control
-## Title screen over the live demo city. Join, Load and Settings stay disabled until the
-## tasks that build them (4.10, 3.10, 3.9) wire them up.
+## Title screen over the live demo city. Join and Load stay disabled until the tasks that
+## build them (4.10, 3.10) wire them up.
 
 signal host_requested
 signal quit_requested
+signal settings_requested
 
 const SWATCH: float = 34.0
 const COL_SELECTED := Color(1, 1, 1, 0.95)
@@ -28,6 +29,7 @@ func _ready() -> void:
 	name_edit.text_changed.connect(_on_name_changed)
 	%Host.pressed.connect(host_requested.emit)
 	%Quit.pressed.connect(quit_requested.emit)
+	%Settings.pressed.connect(settings_requested.emit)
 	_style_swatches()
 
 func _on_name_changed(value: String) -> void:

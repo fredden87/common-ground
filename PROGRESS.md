@@ -3,10 +3,10 @@
 ## Current status
 Phases 1 and 2 complete: full tested simulation and a playable-by-input 3D world (camera,
 terrain, roads, zones, buildings, tools, previews). `--demo` builds a grown city. Phase 3 under
-way: theme, HUD top bar, toolbar, building info panel, map overlays, budget panel, toasts and main menu exist, so every tool can be reached in-game.
+way: theme, HUD top bar, toolbar, building info panel, map overlays, budget panel, toasts, main menu, pause menu and settings exist, so every tool can be reached in-game.
 
 ## Next up
-- PLAN.md task 3.9 (Pause menu & settings). Wire the menu's disabled Settings button; also 3.10 enables Load and 4.10 Join.
+- PLAN.md task 3.10 (Save/Load UI): replace the pause menu's single `quicksave` slot and enable the main menu's Load button. `SaveSystem.list_saves()` already gives name/day/population.
 
 ## Known issues
 - llvmpipe's shader compiler crashed (signal 11) when building shaders sampled a texture inside a helper function using a varying; inlining into fragment() fixed it. `tools/check.sh` doesn't render, so a shader crash can't fail the gate: always run a real screenshot after shader edits and confirm the "screenshot saved" line. Not tested on a real GPU.
@@ -192,6 +192,12 @@ way: theme, HUD top bar, toolbar, building info panel, map overlays, budget pane
   `_gameplay_nodes()` are PROCESS_MODE_DISABLED and CameraRig.locked is true. Host is a local
   new game until Phase 4. `GameSession.profile` = PlayerProfile (name + colour index into
   Defs.PLAYER_COLORS), saved on Host.
+- Settings: `GameSession.settings` (GameSettings, user://settings.json). SettingsPanel only edits
+  and signals; main.gd applies (`_apply_settings`) and saves on close. Quality: low = no
+  shadows/glow/SSAO, medium = shadows+glow, high = all. Volume drives bus 0 (no audio until 5.7).
+- Pause (Esc, UI/PauseMenu): sets speed 0 and restores on close, via commands, so in Phase 4
+  it must be host-only or stop pausing for clients. Saves record the pre-pause speed.
+  Quit to Menu reloads the scene.
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -231,3 +237,4 @@ way: theme, HUD top bar, toolbar, building info panel, map overlays, budget pane
 - 2026-11-08: 3.6 Budget panel done (12 tests). Real slider confirmed in the running scene; chart colours validated.
 - 2026-11-08: 3.7 Notifications done (10 tests), all three kinds reviewed by screenshot.
 - 2026-11-08: 3.8 Main menu + PlayerProfile done (9 tests); Host transition confirmed in the real scene.
+- 2026-11-08: 3.9 Pause menu and settings done (10 tests). Gate caught a crash on a malformed settings file; fixed.
