@@ -6,7 +6,7 @@ terrain, roads, zones, buildings, tools, previews). `--demo` builds a grown city
 so money, demand and service tools can't be seen or reached in-game.
 
 ## Next up
-- PLAN.md task 3.1 (Theme).
+- PLAN.md task 3.2 (HUD top bar).
 
 ## Known issues
 - ToolController's Esc branch can't run in tests (needs a viewport); cancel() itself is tested.
@@ -156,6 +156,9 @@ so money, demand and service tools can't be seen or reached in-game.
   Uses only commands, except starting with $2M. Finds dry land near water, 4×4 blocks (R/R/C/I
   columns), plants on both flanks, up to 5 pumps with their own roads, a civic block whose
   services go in halfway through (once milestones unlock them). Takes a few seconds at boot.
+- UI theme: ui/theme.tres is the project default (`gui/theme/custom`), so Controls need no
+  per-node styling. `UiScale.apply(window, value)` for the setting in 3.9.
+- Temporary screenshot code must go inside `_ready` of main.gd, not at the end of the file.
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -187,3 +190,4 @@ so money, demand and service tools can't be seen or reached in-game.
 - 2026-11-08: 2.10 BuildingFactory done (8 tests). Screenshot review found windows culled on half the walls (winding), fixed at source incl. roofs and curbs. A bad typed-array ternary slipped past assertions, so the gate now scans unit-test output too.
 - 2026-11-08: 2.11 BuildingView done (10 tests). Screenshot used real simulated growth with levels and abandonment forced for variety; abandoned tint replaced by true desaturation because multiply only turned them brown.
 - 2026-11-08: 2.12 DemoCity + `--demo` done (5 tests, sharing one build). Phase 2 complete.
+- 2026-11-08: 3.1 Theme + UiScale done (5 tests), reviewed with a temporary control gallery.
