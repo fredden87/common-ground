@@ -135,6 +135,29 @@ static func building_happiness(state: CityState, b: Dictionary) -> int:
 		h -= Defs.HAPPINESS_NO_WATER
 	return clampi(h, 0, 100)
 
+## The same sum as building_happiness, itemised for the info panel: [[label, delta], ...]
+## in a fixed order, omitting items that contribute nothing.
+static func breakdown(state: CityState, b: Dictionary) -> Array:
+	var g := state.grid
+	var x: int = int(b["x"])
+	var y: int = int(b["y"])
+	var i := g.idx(x, y)
+	var cov: int = state.coverage[i]
+	var pdiv: int = Defs.POLLUTION_HAPPINESS_DIV * (2 if int(b["type"]) == Defs.BType.IND else 1)
+	var items: Array = [
+		["Base", Defs.HAPPINESS_BASE],
+		["Police", Defs.COVER_BONUS[Defs.Cover.POLICE] if cov & Defs.Cover.POLICE else 0],
+		["Fire", Defs.COVER_BONUS[Defs.Cover.FIRE] if cov & Defs.Cover.FIRE else 0],
+		["Clinic", Defs.COVER_BONUS[Defs.Cover.CLINIC] if cov & Defs.Cover.CLINIC else 0],
+		["School", Defs.COVER_BONUS[Defs.Cover.SCHOOL] if cov & Defs.Cover.SCHOOL else 0],
+		["Park", Defs.COVER_BONUS[Defs.Cover.PARK] if cov & Defs.Cover.PARK else 0],
+		["Pollution", -(state.pollution[i] / pdiv)],
+		["Taxes", -(state.tax_rate - Defs.DEFAULT_TAX_RATE) * Defs.HAPPINESS_TAX_PER_POINT],
+		["No power", -Defs.HAPPINESS_NO_POWER if not g.is_powered(x, y) else 0],
+		["No water", -Defs.HAPPINESS_NO_WATER if not g.is_watered(x, y) else 0],
+	]
+	return items.filter(func(item: Array) -> bool: return item[1] != 0)
+
 ## Recompute layers and every grown building's happiness. Returns ids that changed.
 ## Also writes stats["happiness"] (average over occupied grown buildings).
 static func update(state: CityState) -> Array[int]:
