@@ -3,10 +3,10 @@
 ## Current status
 Phases 1 and 2 complete: full tested simulation and a playable-by-input 3D world (camera,
 terrain, roads, zones, buildings, tools, previews). `--demo` builds a grown city. Phase 3 under
-way: theme, HUD top bar, toolbar, building info panel and map overlays exist, so every tool can be reached in-game.
+way: theme, HUD top bar, toolbar, building info panel, map overlays and budget panel exist, so every tool can be reached in-game.
 
 ## Next up
-- PLAN.md task 3.6 (Budget panel).
+- PLAN.md task 3.7 (Notifications).
 
 ## Known issues
 - llvmpipe's shader compiler crashed (signal 11) when building shaders sampled a texture inside a helper function using a varying; inlining into fragment() fixed it. `tools/check.sh` doesn't render, so a shader crash can't fail the gate: always run a real screenshot after shader edits and confirm the "screenshot saved" line. Not tested on a real GPU.
@@ -177,6 +177,10 @@ way: theme, HUD top bar, toolbar, building info panel and map overlays exist, so
   building shaders (`overlay_tiles/overlay_strength/map_size_world`), because buildings cover
   the ground under them. Keep overlay sampling inline in `fragment()` (see Known issues).
 - `tools/screenshot.sh` deletes the output first, so a crash can't pass on a stale file.
+- Budget panel (B or HUD button): rows from `BudgetData.rows(Economy.estimate(state))`; tax via
+  `set_tax`. BudgetChart plots income and expenses on one axis; funds are deliberately left
+  out (different scale; never dual-axis). Line colours pass the dataviz validator on the panel
+  surface: re-run it if you change them. A Range out of the tree doesn't emit value_changed.
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -213,3 +217,4 @@ way: theme, HUD top bar, toolbar, building info panel and map overlays exist, so
 - 2026-11-08: 3.3 Toolbar done (7 tests), reviewed by screenshot; redrew the bulldoze icon.
 - 2026-11-08: 3.4 Info panel done (11 tests), shown on a live demo building.
 - 2026-11-08: 3.5 Overlays done (13 tests). First version was a ground plane that buildings hid, so buildings now take the colour themselves.
+- 2026-11-08: 3.6 Budget panel done (12 tests). Real slider confirmed in the running scene; chart colours validated.

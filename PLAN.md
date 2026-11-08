@@ -99,7 +99,7 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
   power/water status, happiness breakdown.
 - [x] **3.5 Overlays.** 🎨 Toggleable heatmaps: power, water, happiness, land value,
   pollution, service coverage (tile colour overlay shader driven by an ImageTexture).
-- [ ] **3.6 Budget panel.** 🎨 Tax slider, income/expense breakdown, 24-month line chart.
+- [x] **3.6 Budget panel.** 🎨 Tax slider, income/expense breakdown, 24-month line chart.
 - [ ] **3.7 Notifications.** 🎨 Toasts (milestone reached, no power, bankrupt warning).
 - [ ] **3.8 Main menu.** 🎨 Title screen with animated city in the background (demo city,
   slow camera orbit), buttons Host / Join / Load / Settings / Quit, name + colour picker.
