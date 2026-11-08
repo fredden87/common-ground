@@ -1,11 +1,10 @@
 # Progress
 
 ## Current status
-Phase 1 in progress. `Defs` (constants/enums) and `Grid` (flat packed tile layers) exist
-with tests. No gameplay/rendering yet.
+Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen` exist with tests. No gameplay/rendering yet.
 
 ## Next up
-- PLAN.md task 1.2 (Seeded RNG & map generation).
+- PLAN.md task 1.3 (CityState + serialization).
 
 ## Known issues
 - (none)
@@ -18,9 +17,15 @@ with tests. No gameplay/rendering yet.
   `net` (NONE/ROAD/POWER_LINE — a tile is road OR power line), `zone`, `building` (id, 0=none),
   `power`/`water` (derived flags). Index = y*width+x. Road mask bits: E=1,S=2,W=4,N=8.
 - Building types `Defs.BType`; grown R/C/I are 1×1; placeables have `Defs.FOOTPRINT`.
+- `Rng` wraps RandomNumberGenerator (PCG32); `get_state()/set_state()` for snapshots.
+  Never use global randf/randi in sim.
+- `MapGen.generate(seed)`: mean-reverting meandering river (edge to edge, off-centre band),
+  noisy-ellipse lake in a quadrant grown until ≥6% water (seeds give 6–8%), tree clusters
+  (~7% of tiles), map centre mostly clear. `Grid.checksum()` = MD5 hex of all layers.
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
 ## Log
 - 2026-11-08: Project scaffolded; plan written.
 - 2026-11-08: 1.1 Defs & Grid done (7 tests). Hardened test runner against broken test files; removed orphan `tests/test_zz_bad.gd.uid`.
+- 2026-11-08: 1.2 Rng & MapGen done (6 tests). First river version drifted diagonally across the map; added mean reversion.

@@ -15,7 +15,7 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
   128, building footprints) and `grid.gd` (typed packed arrays per layer: terrain, road,
   zone, building_id, power, water; `in_bounds`, `get/set`, neighbours).
   *Done when:* tests cover bounds, set/get, neighbours.
-- [ ] **1.2 Seeded RNG & map generation.** `rng.gd` wrapper (deterministic from seed);
+- [x] **1.2 Seeded RNG & map generation.** `rng.gd` wrapper (deterministic from seed);
   `mapgen.gd` makes a river + lake and tree clusters from a seed.
   *Done when:* same seed → identical grid (test via checksum); water ≈ 5–12% of tiles.
 - [ ] **1.3 CityState + serialization.** `city_state.gd`: grid, buildings dict
