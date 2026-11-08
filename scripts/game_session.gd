@@ -12,8 +12,12 @@ signal command_rejected(reason: String, cmd: Dictionary)
 signal milestone_reached(milestone_name: String)
 
 var state: CityState = null
+var profile := PlayerProfile.new()
 var _accumulator: float = 0.0
 var _speed_before_pause: int = 1
+
+func _ready() -> void:
+	profile = PlayerProfile.load_from()
 
 func has_city() -> bool:
 	return state != null

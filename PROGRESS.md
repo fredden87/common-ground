@@ -3,10 +3,10 @@
 ## Current status
 Phases 1 and 2 complete: full tested simulation and a playable-by-input 3D world (camera,
 terrain, roads, zones, buildings, tools, previews). `--demo` builds a grown city. Phase 3 under
-way: theme, HUD top bar, toolbar, building info panel, map overlays, budget panel and toasts exist, so every tool can be reached in-game.
+way: theme, HUD top bar, toolbar, building info panel, map overlays, budget panel, toasts and main menu exist, so every tool can be reached in-game.
 
 ## Next up
-- PLAN.md task 3.8 (Main menu).
+- PLAN.md task 3.9 (Pause menu & settings). Wire the menu's disabled Settings button; also 3.10 enables Load and 4.10 Join.
 
 ## Known issues
 - llvmpipe's shader compiler crashed (signal 11) when building shaders sampled a texture inside a helper function using a varying; inlining into fragment() fixed it. `tools/check.sh` doesn't render, so a shader crash can't fail the gate: always run a real screenshot after shader edits and confirm the "screenshot saved" line. Not tested on a real GPU.
@@ -186,6 +186,12 @@ way: theme, HUD top bar, toolbar, building info panel, map overlays, budget pane
   transparent. `$UI/Toasts._push(Notifier.toast(text, kind))` adds one; 4.8's activity feed
   can reuse it. Temporary screenshot edits: undo them precisely; `git checkout` of main.gd
   also discards real uncommitted work.
+- Boot: default opens the menu over a 200-tick demo (delays launch a few seconds, and the boot
+  smoke runs it too). `--demo` = grown city in-game; `--newgame` = empty city in-game (use it
+  for screenshots of a fresh map; the bare default is now the menu). While the menu is up,
+  `_gameplay_nodes()` are PROCESS_MODE_DISABLED and CameraRig.locked is true. Host is a local
+  new game until Phase 4. `GameSession.profile` = PlayerProfile (name + colour index into
+  Defs.PLAYER_COLORS), saved on Host.
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -224,3 +230,4 @@ way: theme, HUD top bar, toolbar, building info panel, map overlays, budget pane
 - 2026-11-08: 3.5 Overlays done (13 tests). First version was a ground plane that buildings hid, so buildings now take the colour themselves.
 - 2026-11-08: 3.6 Budget panel done (12 tests). Real slider confirmed in the running scene; chart colours validated.
 - 2026-11-08: 3.7 Notifications done (10 tests), all three kinds reviewed by screenshot.
+- 2026-11-08: 3.8 Main menu + PlayerProfile done (9 tests); Host transition confirmed in the real scene.
