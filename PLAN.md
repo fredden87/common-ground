@@ -95,7 +95,7 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
 - [x] **3.3 Toolbar.** 🎨 Bottom toolbar with grouped tool buttons, procedural icons
   (drawn via `_draw` or simple SVG strings generated at runtime), tooltips with cost &
   hotkey, locked tools greyed with unlock requirement.
-- [ ] **3.4 Info panel.** 🎨 Click a building → panel with type, level, residents/jobs,
+- [x] **3.4 Info panel.** 🎨 Click a building → panel with type, level, residents/jobs,
   power/water status, happiness breakdown.
 - [ ] **3.5 Overlays.** 🎨 Toggleable heatmaps: power, water, happiness, land value,
   pollution, service coverage (tile colour overlay shader driven by an ImageTexture).

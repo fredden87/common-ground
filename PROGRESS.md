@@ -3,10 +3,10 @@
 ## Current status
 Phases 1 and 2 complete: full tested simulation and a playable-by-input 3D world (camera,
 terrain, roads, zones, buildings, tools, previews). `--demo` builds a grown city. Phase 3 under
-way: theme, HUD top bar and toolbar exist, so every tool can be reached in-game.
+way: theme, HUD top bar, toolbar and building info panel exist, so every tool can be reached in-game.
 
 ## Next up
-- PLAN.md task 3.4 (Info panel).
+- PLAN.md task 3.5 (Overlays).
 
 ## Known issues
 - ToolController's Esc branch can't run in tests (needs a viewport); cancel() itself is tested.
@@ -166,6 +166,10 @@ way: theme, HUD top bar and toolbar exist, so every tool can be reached in-game.
 - Toolbar (scenes/ui/toolbar.tscn): buttons generated from `ToolbarData.groups()` (costs read
   from Defs; a test ties hotkey labels to ToolController.HOTKEYS). Icons are `ToolIcons.draw`.
   Lock state only recomputed when `state.unlocked` grows.
+- Info panel: clicking with no tool active emits `ToolController.inspect_requested(tile)`.
+  `InfoData` builds the text. `Happiness.breakdown()` duplicates `building_happiness()` as an
+  itemised list (a tick-speed path stays allocation-light); a test requires they agree, so
+  change both together. 4.8 should add "Built by" to `InfoData.rows`.
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -200,3 +204,4 @@ way: theme, HUD top bar and toolbar exist, so every tool can be reached in-game.
 - 2026-11-08: 3.1 Theme + UiScale done (5 tests), reviewed with a temporary control gallery.
 - 2026-11-08: 3.2 HUD done (8 tests) and shown with live demo stats. Freed the demo tests' shared session, which caused a leak message at exit.
 - 2026-11-08: 3.3 Toolbar done (7 tests), reviewed by screenshot; redrew the bulldoze icon.
+- 2026-11-08: 3.4 Info panel done (11 tests), shown on a live demo building.

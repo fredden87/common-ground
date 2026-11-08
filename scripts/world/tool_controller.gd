@@ -6,6 +6,7 @@ extends Node
 
 signal tool_changed(tool: int, btype: int)
 signal drag_changed  ## drag started, moved or ended: previews should refresh
+signal inspect_requested(tile: Vector2i)  ## clicked the map with no tool active
 
 enum Tool { NONE, ROAD, ZONE_R, ZONE_C, ZONE_I, DEZONE, BULLDOZE, POWER_LINE, PLACE }
 
@@ -66,7 +67,10 @@ func set_hover(tile: Vector2i) -> void:
 		drag_changed.emit()
 
 func press() -> void:
-	if tool == Tool.NONE or hover == NO_TILE:
+	if hover == NO_TILE:
+		return
+	if tool == Tool.NONE:
+		inspect_requested.emit(hover)
 		return
 	if tool == Tool.PLACE:
 		session.submit(command_for(tool, btype, hover, hover))
