@@ -3,10 +3,10 @@
 ## Current status
 Phases 1 and 2 complete: full tested simulation and a playable-by-input 3D world (camera,
 terrain, roads, zones, buildings, tools, previews). `--demo` builds a grown city. Phase 3 under
-way: theme, HUD top bar, toolbar, building info panel, map overlays and budget panel exist, so every tool can be reached in-game.
+way: theme, HUD top bar, toolbar, building info panel, map overlays, budget panel and toasts exist, so every tool can be reached in-game.
 
 ## Next up
-- PLAN.md task 3.7 (Notifications).
+- PLAN.md task 3.8 (Main menu).
 
 ## Known issues
 - llvmpipe's shader compiler crashed (signal 11) when building shaders sampled a texture inside a helper function using a varying; inlining into fragment() fixed it. `tools/check.sh` doesn't render, so a shader crash can't fail the gate: always run a real screenshot after shader edits and confirm the "screenshot saved" line. Not tested on a real GPU.
@@ -181,6 +181,11 @@ way: theme, HUD top bar, toolbar, building info panel, map overlays and budget p
   `set_tax`. BudgetChart plots income and expenses on one axis; funds are deliberately left
   out (different scale; never dual-axis). Line colours pass the dataviz validator on the panel
   surface: re-run it if you change them. A Range out of the tree doesn't emit value_changed.
+- Toasts (UI/Toasts): `Notifier.check(state)` per tick decides what to report (outages on
+  start + every 90 days; bankruptcy on transition); milestones via GameSession. Fully mouse
+  transparent. `$UI/Toasts._push(Notifier.toast(text, kind))` adds one; 4.8's activity feed
+  can reuse it. Temporary screenshot edits: undo them precisely; `git checkout` of main.gd
+  also discards real uncommitted work.
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -218,3 +223,4 @@ way: theme, HUD top bar, toolbar, building info panel, map overlays and budget p
 - 2026-11-08: 3.4 Info panel done (11 tests), shown on a live demo building.
 - 2026-11-08: 3.5 Overlays done (13 tests). First version was a ground plane that buildings hid, so buildings now take the colour themselves.
 - 2026-11-08: 3.6 Budget panel done (12 tests). Real slider confirmed in the running scene; chart colours validated.
+- 2026-11-08: 3.7 Notifications done (10 tests), all three kinds reviewed by screenshot.
