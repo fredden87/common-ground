@@ -1,11 +1,12 @@
 # Progress
 
 ## Current status
-Phase 1 (pure simulation) complete and tested. Phase 2 started: `GameSession` autoload owns
-the city, ticks it and routes commands; main scene starts a new game and has a `CameraRig`. `TerrainView` draws ground, water and trees; `RoadView` draws roads and power lines. `ZoneView` tints empty zoned land. `BuildingView` draws the live city's buildings.
+Phases 1 and 2 complete: full tested simulation and a playable-by-input 3D world (camera,
+terrain, roads, zones, buildings, tools, previews). `--demo` builds a grown city. No UI yet,
+so money, demand and service tools can't be seen or reached in-game.
 
 ## Next up
-- PLAN.md task 2.12 (Demo city, `--demo` arg). The temporary setups used for screenshots so far (road grid, 4 plants, R/C/I zones, `GameSession.advance` loop) are a good starting point; a real pump needs water, so pick a spot near the lake.
+- PLAN.md task 3.1 (Theme).
 
 ## Known issues
 - ToolController's Esc branch can't run in tests (needs a viewport); cancel() itself is tested.
@@ -151,6 +152,10 @@ the city, ticks it and routes commands; main scene starts a new game and has a `
   new GameSession signal `buildings_edited` (a dictionary diff, no mesh rebuild). Instance
   alpha 0 = abandoned: shaders/building_body.gdshader greys it and windows stay dark.
   Headless MultiMesh getters return 0, so tests assert on `buckets`, not the MultiMesh.
+- DemoCity (scripts/demo_city.gd): `DemoCity.build(session, ticks)` returns {area, failures}.
+  Uses only commands, except starting with $2M. Finds dry land near water, 4×4 blocks (R/R/C/I
+  columns), plants on both flanks, up to 5 pumps with their own roads, a civic block whose
+  services go in halfway through (once milestones unlock them). Takes a few seconds at boot.
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -181,3 +186,4 @@ the city, ticks it and routes commands; main scene starts a new game and has a `
 - 2026-11-08: 2.9 ZoneView done (5 tests), reviewed by screenshot with all three zones.
 - 2026-11-08: 2.10 BuildingFactory done (8 tests). Screenshot review found windows culled on half the walls (winding), fixed at source incl. roofs and curbs. A bad typed-array ternary slipped past assertions, so the gate now scans unit-test output too.
 - 2026-11-08: 2.11 BuildingView done (10 tests). Screenshot used real simulated growth with levels and abandonment forced for variety; abandoned tint replaced by true desaturation because multiply only turned them brown.
+- 2026-11-08: 2.12 DemoCity + `--demo` done (5 tests, sharing one build). Phase 2 complete.
