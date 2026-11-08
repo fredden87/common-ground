@@ -1,0 +1,76 @@
+class_name Defs
+extends RefCounted
+## Game-wide constants. No magic numbers elsewhere in sim code.
+
+const MAP_SIZE: int = 128
+const TILE_SIZE: float = 4.0  ## world units (metres) per tile
+const CHUNK_SIZE: int = 16
+
+# --- Tile layers -----------------------------------------------------------
+enum Terrain { GRASS = 0, WATER = 1, TREES = 2 }
+enum Net { NONE = 0, ROAD = 1, POWER_LINE = 2 }  ## "network" layer: road or power line
+enum Zone { NONE = 0, R = 1, C = 2, I = 3 }
+
+# --- Buildings -------------------------------------------------------------
+enum BType {
+	NONE = 0,
+	RES = 1, COM = 2, IND = 3,  # grown (zoned) buildings
+	POWER_PLANT = 10, WATER_PUMP = 11,
+	POLICE = 20, FIRE = 21, CLINIC = 22, SCHOOL = 23, PARK = 24,
+}
+
+## Footprint (w, h) in tiles for placeable buildings. Grown buildings are 1×1.
+const FOOTPRINT: Dictionary = {
+	BType.RES: Vector2i(1, 1),
+	BType.COM: Vector2i(1, 1),
+	BType.IND: Vector2i(1, 1),
+	BType.POWER_PLANT: Vector2i(3, 3),
+	BType.WATER_PUMP: Vector2i(2, 2),
+	BType.POLICE: Vector2i(2, 2),
+	BType.FIRE: Vector2i(2, 2),
+	BType.CLINIC: Vector2i(2, 2),
+	BType.SCHOOL: Vector2i(3, 2),
+	BType.PARK: Vector2i(2, 2),
+}
+
+## Purchase cost of placeable buildings ($).
+const BUILDING_COST: Dictionary = {
+	BType.POWER_PLANT: 3000,
+	BType.WATER_PUMP: 2000,
+	BType.POLICE: 1500,
+	BType.FIRE: 1500,
+	BType.CLINIC: 2000,
+	BType.SCHOOL: 2500,
+	BType.PARK: 500,
+}
+
+const ZONE_FOR_BTYPE: Dictionary = { BType.RES: Zone.R, BType.COM: Zone.C, BType.IND: Zone.I }
+const BTYPE_FOR_ZONE: Dictionary = { Zone.R: BType.RES, Zone.C: BType.COM, Zone.I: BType.IND }
+
+# --- Costs (per tile) --------------------------------------------------------
+const COST_ROAD: int = 10
+const COST_ZONE: int = 5
+const COST_BULLDOZE: int = 2
+const COST_POWER_LINE: int = 5
+const COST_TREE_CLEAR: int = 1
+
+const ZONE_ROAD_DISTANCE: int = 3  ## zoned tiles must be within this many tiles of a road
+
+# --- Economy / time ----------------------------------------------------------
+const START_MONEY: int = 50000
+const DEFAULT_TAX_RATE: int = 9
+const MAX_TAX_RATE: int = 20
+const DAYS_PER_MONTH: int = 30
+const MONTHS_PER_YEAR: int = 12
+const TICK_SECONDS: float = 0.5  ## real seconds per game day at 1× speed
+const SPEEDS: Array[int] = [0, 1, 2, 4]
+
+# --- Utilities ---------------------------------------------------------------
+const POWER_PLANT_CAPACITY: int = 400
+const WATER_PUMP_CAPACITY: int = 500
+
+static func footprint(btype: int) -> Vector2i:
+	return FOOTPRINT.get(btype, Vector2i(1, 1))
+
+static func is_grown(btype: int) -> bool:
+	return btype == BType.RES or btype == BType.COM or btype == BType.IND
