@@ -57,7 +57,7 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
 
 ## Phase 2 — Playable single-player in 3D
 
-- [ ] **2.1 GameSession autoload.** Owns CityState, timer-driven ticks by speed, `submit()`
+- [x] **2.1 GameSession autoload.** Owns CityState, timer-driven ticks by speed, `submit()`
   (local path for now), signals. Register in `project.godot`. Boot smoke still clean.
 - [ ] **2.2 Camera rig.** 🎨 Orbit/pan/zoom (WASD/arrows, mouse drag MMB/RMB, wheel zoom,
   Q/E rotate, edge scroll toggle), smooth interpolation, clamped to map.
