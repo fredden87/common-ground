@@ -18,7 +18,7 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
 - [x] **1.2 Seeded RNG & map generation.** `rng.gd` wrapper (deterministic from seed);
   `mapgen.gd` makes a river + lake and tree clusters from a seed.
   *Done when:* same seed → identical grid (test via checksum); water ≈ 5–12% of tiles.
-- [ ] **1.3 CityState + serialization.** `city_state.gd`: grid, buildings dict
+- [x] **1.3 CityState + serialization.** `city_state.gd`: grid, buildings dict
   (id → {type, zone, level, x, y, w, h, pop, jobs, abandoned_days}), money, date, tax
   rate, speed, stats, next_id. `to_dict()/from_dict()` and `checksum()`.
   *Done when:* round-trip test equal; checksum stable and changes on any edit.
