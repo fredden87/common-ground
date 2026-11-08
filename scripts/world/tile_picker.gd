@@ -5,7 +5,7 @@ extends Node3D
 signal hovered_changed(tile: Vector2i)
 
 const NO_TILE := Vector2i(-1, -1)
-const HIGHLIGHT_HEIGHT: float = 0.12
+const HIGHLIGHT_HEIGHT: float = 0.24  ## above sidewalks
 const GROUND_EPSILON: float = 0.0001
 
 var hovered: Vector2i = NO_TILE

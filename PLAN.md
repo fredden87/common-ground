@@ -70,7 +70,7 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
 - [x] **2.5 Tile picking.** Mouse ray → ground plane → tile coords; hover highlight quad.
 - [x] **2.6 Tool system + input.** Tool state machine (none, road, zone R/C/I, dezone,
   bulldoze, power line, place X). Drag start/end, Esc cancels, RMB cancels. Hotkeys 1–9.
-- [ ] **2.7 Road rendering.** 🎨 Auto-tiled road meshes (end, straight, corner, T, cross)
+- [x] **2.7 Road rendering.** 🎨 Auto-tiled road meshes (end, straight, corner, T, cross)
   with lane markings & sidewalk, rebuilt per changed chunk (16×16 chunks).
 - [ ] **2.8 Build preview ghosts.** 🎨 Translucent preview of road line / zone rect /
   building footprint; red when invalid (with reason tooltip), cost label near cursor.
