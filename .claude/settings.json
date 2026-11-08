@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Read", "Edit", "Write",
+      "Bash(tools/check.sh:*)", "Bash(tools/screenshot.sh:*)", "Bash(tools/mp_smoke.sh:*)",
+      "Bash(godot:*)", "Bash(xvfb-run:*)", "Bash(timeout:*)",
+      "Bash(git status:*)", "Bash(git diff:*)", "Bash(git log:*)", "Bash(git add:*)",
+      "Bash(git commit:*)", "Bash(git push)", "Bash(git push:*)", "Bash(git pull:*)",
+      "Bash(ls:*)", "Bash(cat:*)", "Bash(grep:*)", "Bash(find:*)", "Bash(mkdir:*)",
+      "Bash(chmod:*)", "Bash(head:*)", "Bash(tail:*)", "Bash(wc:*)", "Bash(sed:*)"
+    ],
+    "deny": ["Bash(git push --force:*)", "Bash(git push -f:*)", "Bash(git reset --hard:*)"]
+  }
+}
