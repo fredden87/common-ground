@@ -74,7 +74,7 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
   with lane markings & sidewalk, rebuilt per changed chunk (16×16 chunks).
 - [x] **2.8 Build preview ghosts.** 🎨 Translucent preview of road line / zone rect /
   building footprint; red when invalid (with reason tooltip), cost label near cursor.
-- [ ] **2.9 Zone overlay.** 🎨 Zoned-but-empty tiles shown as tinted soft squares (R green,
+- [x] **2.9 Zone overlay.** 🎨 Zoned-but-empty tiles shown as tinted soft squares (R green,
   C blue, I yellow).
 - [ ] **2.10 Procedural buildings.** 🎨 `building_factory.gd`: generates varied meshes per
   zone & level (R: houses → townhouses → apartments; C: shops → offices → glass tower;

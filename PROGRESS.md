@@ -2,10 +2,10 @@
 
 ## Current status
 Phase 1 (pure simulation) complete and tested. Phase 2 started: `GameSession` autoload owns
-the city, ticks it and routes commands; main scene starts a new game and has a `CameraRig`. `TerrainView` draws ground, water and trees; `RoadView` draws roads and power lines. No buildings rendered yet; zoned land isn't visible either.
+the city, ticks it and routes commands; main scene starts a new game and has a `CameraRig`. `TerrainView` draws ground, water and trees; `RoadView` draws roads and power lines. `ZoneView` tints empty zoned land. No buildings rendered yet.
 
 ## Next up
-- PLAN.md task 2.9 (Zone overlay).
+- PLAN.md task 2.10 (Procedural buildings).
 
 ## Known issues
 - ToolController's Esc branch can't run in tests (needs a viewport); cancel() itself is tested.
@@ -137,6 +137,8 @@ the city, ticks it and routes commands; main scene starts a new game and has a `
 - BuildPreview (main.tscn): MultiMesh of ghost tiles + Label3D, fed only by
   `Commands.validate/cost` so the preview can't disagree with the host's rules. Zone previews
   show just the tiles that would really be zoned. Ghosts use depth_test_disabled, at Y 0.3.
+- ZoneView (main.tscn): per-chunk quads for zoned tiles with no building, diffed against a
+  snapshot like RoadView, at Y 0.05. Mesh vertex colours are 8-bit, so tests need a tolerance.
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -164,3 +166,4 @@ the city, ticks it and routes commands; main scene starts a new game and has a `
 - 2026-11-08: 2.6 ToolController done (9 tests driving it with real input events).
 - 2026-11-08: 2.7 RoadView done (8 tests), shapes reviewed by screenshot with temporary roads.
 - 2026-11-08: 2.8 BuildPreview done (7 tests). Screenshot review: smaller sharper label, stronger invalid red, quieter grid, violet demolish colour (the violet itself was not re-screenshotted).
+- 2026-11-08: 2.9 ZoneView done (5 tests), reviewed by screenshot with all three zones.
