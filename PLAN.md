@@ -64,7 +64,7 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
 - [x] **2.3 Terrain rendering.** 🎨 Ground mesh with grass shader (subtle noise variation
   + optional grid lines when a tool is active), water tiles with animated water shader,
   trees via MultiMesh (2–3 procedural tree shapes, random scale/rotation).
-- [ ] **2.4 Lighting & environment baseline.** 🎨 WorldEnvironment: procedural sky, AgX,
+- [x] **2.4 Lighting & environment baseline.** 🎨 WorldEnvironment: procedural sky, AgX,
   SSAO, glow, fog; DirectionalLight3D with soft shadows tuned for the map size.
   *Done when:* screenshot looks warm and clean, no shadow acne.
 - [ ] **2.5 Tile picking.** Mouse ray → ground plane → tile coords; hover highlight quad.

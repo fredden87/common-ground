@@ -5,7 +5,7 @@ Phase 1 (pure simulation) complete and tested. Phase 2 started: `GameSession` au
 the city, ticks it and routes commands; main scene starts a new game and has a `CameraRig`. `TerrainView` draws ground, water and trees. No roads/buildings rendered yet.
 
 ## Next up
-- PLAN.md task 2.4 (Lighting & environment).
+- PLAN.md task 2.5 (Tile picking).
 
 ## Known issues
 - Camera input (keys/mouse) is only verified through its maths in unit tests; there's no display here to drive real input. Check by hand when a display is available.
@@ -114,6 +114,11 @@ the city, ticks it and routes commands; main scene starts a new game and has a `
   really altered a tree tile. `set_grid_visible(bool)` for 2.6. Water visually rounds tile
   corners a little, so its drawn edge isn't exactly the tile edge.
   `MeshUtil.add(st, primitive, xform, color)` composes vertex-coloured meshes (use in 2.10).
+- Colour: author palettes in sRGB. Vertex-colour materials need `vertex_color_is_srgb = true`
+  (MeshUtil does it); shaders must convert (terrain does `pow(ALBEDO, 2.2)`). Skipping this
+  renders everything pale.
+- Look (main.tscn): AgX, white 8, procedural sky, sky-independent ambient 0.75, sun 2.6 warm
+  with shadows to 900 units, SSAO, light glow, faint fog, saturation 1.08, contrast 1.08.
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -136,3 +141,4 @@ the city, ticks it and routes commands; main scene starts a new game and has a `
 - 2026-11-08: 2.1 GameSession done (8 tests); confirmed the autoload ticks in the real main scene (day 5 after 400 frames).
 - 2026-11-08: 2.2 CameraRig done (6 tests). Framing checked by screenshot with a temporary test ground (not committed).
 - 2026-11-08: 2.3 TerrainView done (6 tests). Screenshot review: softened harsh water normals and staircased shores, extended shadow range to 900 so trees cast shadows at normal zoom.
+- 2026-11-08: 2.4 Lighting & environment done (3 screenshot rounds). The washed-out first result was an sRGB/linear mistake in the palette and vertex colours, not the lighting.
