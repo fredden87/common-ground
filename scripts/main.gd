@@ -16,6 +16,7 @@ func _start_demo() -> void:
 	var result := DemoCity.build(GameSession)
 	for failure: String in result["failures"]:
 		push_warning("Demo: " + failure)
+	$UI/Toasts.clear()  # the build's milestones shouldn't clutter the finished picture
 	var area: Rect2i = result["area"]
 	var centre := (Vector2(area.position) + Vector2(area.size) * 0.5) * Defs.TILE_SIZE
 	var rig: CameraRig = $CameraRig
