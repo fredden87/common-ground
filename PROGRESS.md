@@ -1,12 +1,11 @@
 # Progress
 
 ## Current status
-Phase 1 (pure simulation) complete: Defs, Grid, Rng, MapGen, CityState, Commands (+Cmd*),
-Utilities, Demand, Simulation (tick + apply_delta), Happiness, Economy, Milestones,
-SaveSystem, all unit-tested. No GameSession, rendering or networking yet.
+Phase 1 (pure simulation) complete and tested. Phase 2 started: `GameSession` autoload owns
+the city, ticks it and routes commands; main scene starts a new game. No rendering yet.
 
 ## Next up
-- PLAN.md task 2.1 (GameSession autoload).
+- PLAN.md task 2.2 (Camera rig).
 
 ## Known issues
 - Perf (for 6.4): on a pathological full 128² map (10.7k buildings) `Utilities.recompute`
@@ -97,6 +96,12 @@ SaveSystem, all unit-tested. No GameSession, rendering or networking yet.
 - SaveSystem: JSON at user://saves/<name>.json, written via .tmp + rename. `load_city()`
   returns null for missing/corrupt/wrong-version files. Names go through validate_filename.
   Call `Happiness.compute_layers()` after load before reading overlay layers.
+- GameSession (scripts/game_session.gd, no class_name since it's an autoload): new_game /
+  load_game / save_game, submit(cmd) -> reason, toggle_pause, advance(real_seconds). Signals:
+  city_changed (full rebuild), tiles_changed(rect), stats_changed, ticked(delta),
+  command_applied, command_rejected(reason, cmd), milestone_reached(name). At most
+  Defs.MAX_TICKS_PER_FRAME ticks per frame, excess backlog dropped. Tests instantiate the
+  script directly (`load(...).new()`), so they don't touch the autoload.
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -116,3 +121,4 @@ SaveSystem, all unit-tested. No GameSession, rendering or networking yet.
 - 2026-11-08: 1.12 Milestones & unlocks done (3 tests); existing tests now unlock_all where they place services.
 - 2026-11-08: 1.13 apply_delta done (3 tests). Mirror test found a real desync: abandoned_days never entered the delta; fixed.
 - 2026-11-08: 1.14 SaveSystem done (4 tests). Phase 1 complete, 81 tests.
+- 2026-11-08: 2.1 GameSession done (8 tests); confirmed the autoload ticks in the real main scene (day 5 after 400 frames).

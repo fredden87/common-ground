@@ -64,6 +64,9 @@ const DAYS_PER_MONTH: int = 30
 const MONTHS_PER_YEAR: int = 12
 const TICK_SECONDS: float = 0.5  ## real seconds per game day at 1× speed
 const SPEEDS: Array[int] = [0, 1, 2, 4]
+const MAX_TICKS_PER_FRAME: int = 3  ## after a long frame, drop backlog instead of spiralling
+const DEFAULT_SEED: int = 20261108
+const LOCAL_PLAYER_ID: int = 1
 
 # --- Growth -------------------------------------------------------------------------
 const MAX_LEVEL: int = 3
