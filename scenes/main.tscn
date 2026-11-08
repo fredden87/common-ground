@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/camera_rig.gd" id="2"]
@@ -12,6 +12,8 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="10"]
 [ext_resource type="PackedScene" path="res://scenes/ui/toolbar.tscn" id="11"]
 [ext_resource type="PackedScene" path="res://scenes/ui/info_panel.tscn" id="12"]
+[ext_resource type="Script" path="res://scripts/world/overlay_view.gd" id="13"]
+[ext_resource type="PackedScene" path="res://scenes/ui/overlay_bar.tscn" id="14"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
 sky_top_color = Color(0.32, 0.5, 0.74, 1)
@@ -62,6 +64,9 @@ script = ExtResource("6")
 [node name="BuildingView" type="Node3D" parent="."]
 script = ExtResource("9")
 
+[node name="OverlayView" type="Node3D" parent="."]
+script = ExtResource("13")
+
 [node name="TilePicker" type="Node3D" parent="."]
 script = ExtResource("4")
 
@@ -100,3 +105,5 @@ current = true
 [node name="Toolbar" parent="UI" instance=ExtResource("11")]
 
 [node name="InfoPanel" parent="UI" instance=ExtResource("12")]
+
+[node name="OverlayBar" parent="UI" instance=ExtResource("14")]
