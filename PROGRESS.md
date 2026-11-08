@@ -1,10 +1,12 @@
 # Progress
 
 ## Current status
-Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState` (serialisation + checksum), `Commands` (road_line, bulldoze_rect, zone_rect, dezone_rect, place_building, power_line) `Utilities` (power/water networks) `Demand` (RCI), `Simulation.tick` (growth/level/abandon → delta), `Happiness` (coverage/pollution/land value), `Economy` (monthly budget), `Milestones` exist with tests. No gameplay/rendering yet.
+Phase 1 (pure simulation) complete: Defs, Grid, Rng, MapGen, CityState, Commands (+Cmd*),
+Utilities, Demand, Simulation (tick + apply_delta), Happiness, Economy, Milestones,
+SaveSystem, all unit-tested. No GameSession, rendering or networking yet.
 
 ## Next up
-- PLAN.md task 1.14 (Save/Load).
+- PLAN.md task 2.1 (GameSession autoload).
 
 ## Known issues
 - Perf (for 6.4): on a pathological full 128² map (10.7k buildings) `Utilities.recompute`
@@ -92,6 +94,9 @@ Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState
 - Delta rule: any building field changed in a tick MUST put the id in ctx.updated, or clients
   drift (test_delta caught abandoned_days doing this). `Simulation.apply_delta()` applies
   removed→added→updated, recomputes utilities, then copies host stats last.
+- SaveSystem: JSON at user://saves/<name>.json, written via .tmp + rename. `load_city()`
+  returns null for missing/corrupt/wrong-version files. Names go through validate_filename.
+  Call `Happiness.compute_layers()` after load before reading overlay layers.
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -110,3 +115,4 @@ Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState
 - 2026-11-08: 1.11 Economy done (7 tests) + set_tax/set_speed commands.
 - 2026-11-08: 1.12 Milestones & unlocks done (3 tests); existing tests now unlock_all where they place services.
 - 2026-11-08: 1.13 apply_delta done (3 tests). Mirror test found a real desync: abandoned_days never entered the delta; fixed.
+- 2026-11-08: 1.14 SaveSystem done (4 tests). Phase 1 complete, 81 tests.
