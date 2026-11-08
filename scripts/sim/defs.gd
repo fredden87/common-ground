@@ -68,6 +68,13 @@ const SPEEDS: Array[int] = [0, 1, 2, 4]
 # --- Utilities ---------------------------------------------------------------
 const POWER_PLANT_CAPACITY: int = 400
 const WATER_PUMP_CAPACITY: int = 500
+## Grown buildings use (base × level); placeables use a flat amount.
+const POWER_USE_GROWN: Dictionary = { BType.RES: 3, BType.COM: 5, BType.IND: 8 }
+const WATER_USE_GROWN: Dictionary = { BType.RES: 4, BType.COM: 4, BType.IND: 6 }
+const POWER_USE_PLACED: Dictionary = {
+	BType.WATER_PUMP: 20, BType.POLICE: 10, BType.FIRE: 10, BType.CLINIC: 12, BType.SCHOOL: 12,
+}
+const WATER_USE_PLACED: Dictionary = { BType.POLICE: 5, BType.FIRE: 10, BType.CLINIC: 8, BType.SCHOOL: 8 }
 
 static func footprint(btype: int) -> Vector2i:
 	return FOOTPRINT.get(btype, Vector2i(1, 1))
