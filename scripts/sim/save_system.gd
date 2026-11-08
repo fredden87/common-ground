@@ -46,7 +46,14 @@ static func read_dict(path: String) -> Dictionary:
 ## Loaded city, or null if the save is unusable.
 static func load_city(save_name: String, dir: String = DEFAULT_DIR) -> CityState:
 	var d := read_dict(path_for(save_name, dir))
-	if d.is_empty():
+	return null if d.is_empty() else city_from_dict(d)
+
+## A city built from an untrusted dictionary (a file or a network snapshot), or null.
+static func city_from_dict(d: Dictionary) -> CityState:
+	for k in REQUIRED_KEYS:
+		if not d.has(k):
+			return null
+	if int(d["version"]) != CityState.VERSION:
 		return null
 	var s := CityState.from_dict(d)
 	var n := s.grid.size()

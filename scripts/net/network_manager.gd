@@ -8,6 +8,8 @@ signal join_failed(reason: String)       ## the connection attempt didn't succee
 signal server_lost                       ## was connected, and the host went away
 signal peer_joined(peer_id: int)
 signal peer_left(peer_id: int)
+signal went_offline                      ## the connection ended, for whatever reason
+signal message_received(from: int, msg: Dictionary)
 
 enum State { OFFLINE, HOSTING, CONNECTING, CONNECTED }
 
@@ -33,6 +35,7 @@ func bind(new_api: MultiplayerAPI) -> void:
 	api.connected_to_server.connect(_on_connected)
 	api.connection_failed.connect(_on_connection_failed)
 	api.server_disconnected.connect(_on_server_disconnected)
+	(api as SceneMultiplayer).peer_packet.connect(_on_packet)
 
 func is_online() -> bool:
 	return state != State.OFFLINE
@@ -86,15 +89,34 @@ func join(address: String, port: int = Defs.DEFAULT_PORT) -> String:
 ## Safe to call at any time, including when already offline.
 func shutdown() -> void:
 	_peers.clear()
+	var was_online: bool = is_online()
 	state = State.OFFLINE
-	if api == null or api.multiplayer_peer == null:
-		return
-	api.multiplayer_peer.close()
-	api.multiplayer_peer = null
+	if api != null and api.multiplayer_peer != null:
+		api.multiplayer_peer.close()
+		api.multiplayer_peer = null
+	if was_online:
+		went_offline.emit()
+
+## Messages are plain dictionaries sent as raw packets. Objects are never decoded.
+func send(peer_id: int, msg: Dictionary, reliable: bool = true) -> void:
+	var mode := MultiplayerPeer.TRANSFER_MODE_RELIABLE if reliable else MultiplayerPeer.TRANSFER_MODE_UNRELIABLE
+	(api as SceneMultiplayer).send_bytes(var_to_bytes(msg), peer_id, mode)
+
+## Disconnects a peer once what we just sent them has arrived. (A normal disconnect
+## discards queued packets, so a farewell message would be lost.)
+func kick_after_flush(peer_id: int) -> void:
+	(api.multiplayer_peer as ENetMultiplayerPeer).get_peer(peer_id).peer_disconnect_later()
+
+func _on_packet(from: int, packet: PackedByteArray) -> void:
+	var value: Variant = bytes_to_var(packet)
+	if value is Dictionary:
+		message_received.emit(from, value)
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_PREDELETE:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		shutdown()
+	elif what == NOTIFICATION_PREDELETE and api != null and api.multiplayer_peer != null:
+		api.multiplayer_peer.close()  # nothing can usefully listen to signals this late
 
 static func validate_port(port: int) -> String:
 	return "" if port >= 1 and port <= 65535 else ERR_BAD_PORT

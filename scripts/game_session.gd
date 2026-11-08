@@ -14,12 +14,14 @@ signal milestone_reached(milestone_name: String)
 var state: CityState = null
 var profile := PlayerProfile.new()
 var settings := GameSettings.new()
+var lobby: Lobby = null
 var _accumulator: float = 0.0
 var _speed_before_pause: int = 1
 
 func _ready() -> void:
 	profile = PlayerProfile.load_from()
 	settings = GameSettings.load_from()
+	lobby = Lobby.new(NetworkManager, self)
 
 func has_city() -> bool:
 	return state != null
@@ -39,6 +41,10 @@ func save_game(save_name: String, dir: String = SaveSystem.DEFAULT_DIR) -> Strin
 	if state == null:
 		return "No city to save"
 	return SaveSystem.save(state, save_name, dir)
+
+## Replaces the city with one received from the host.
+func install_city(city: CityState) -> void:
+	_install(city)
 
 func _install(new_state: CityState) -> void:
 	state = new_state

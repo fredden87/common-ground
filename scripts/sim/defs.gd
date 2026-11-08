@@ -68,6 +68,7 @@ const MAX_TICKS_PER_FRAME: int = 3  ## after a long frame, drop backlog instead 
 const DEFAULT_SEED: int = 20261108
 const LOCAL_PLAYER_ID: int = 1
 const DEFAULT_PORT: int = 7777
+const PROTOCOL_VERSION: int = 1  ## bump when peers of different builds can't play together
 const MAX_PLAYERS: int = 4
 const MAX_CLIENTS: int = MAX_PLAYERS - 1  ## the host is a player too
 const PLAYER_COLORS: Array[Color] = [
