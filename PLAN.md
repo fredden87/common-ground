@@ -22,7 +22,7 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
   (id → {type, zone, level, x, y, w, h, pop, jobs, abandoned_days}), money, date, tax
   rate, speed, stats, next_id. `to_dict()/from_dict()` and `checksum()`.
   *Done when:* round-trip test equal; checksum stable and changes on any edit.
-- [ ] **1.4 Command framework.** `commands.gd`: `validate(state, cmd) -> String` (""=ok,
+- [x] **1.4 Command framework.** `commands.gd`: `validate(state, cmd) -> String` (""=ok,
   else reason) and `apply(state, cmd) -> Rect2i` (changed area). Cmd is a Dictionary
   `{type, player_id, ...}`. Implement `road_line` (straight/L from a→b), `bulldoze_rect`.
   Costs deducted; insufficient funds rejected; water rejected; trees cleared.
