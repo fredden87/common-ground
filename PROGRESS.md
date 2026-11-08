@@ -2,10 +2,10 @@
 
 ## Current status
 Phase 1 (pure simulation) complete and tested. Phase 2 started: `GameSession` autoload owns
-the city, ticks it and routes commands; main scene starts a new game and has a `CameraRig`. `TerrainView` draws ground, water and trees; `RoadView` draws roads and power lines. `ZoneView` tints empty zoned land. `BuildingFactory` makes every building mesh, but nothing places them in the world until 2.11.
+the city, ticks it and routes commands; main scene starts a new game and has a `CameraRig`. `TerrainView` draws ground, water and trees; `RoadView` draws roads and power lines. `ZoneView` tints empty zoned land. `BuildingView` draws the live city's buildings.
 
 ## Next up
-- PLAN.md task 2.11 (World sync: draw buildings from state via `BuildingFactory.mesh_for`, MultiMesh per (type, level, variant); variant from `b["seed"]`).
+- PLAN.md task 2.12 (Demo city, `--demo` arg). The temporary setups used for screenshots so far (road grid, 4 plants, R/C/I zones, `GameSession.advance` loop) are a good starting point; a real pump needs water, so pick a spot near the lake.
 
 ## Known issues
 - ToolController's Esc branch can't run in tests (needs a viewport); cancel() itself is tested.
@@ -146,6 +146,11 @@ the city, ticks it and routes commands; main scene starts a new game and has a `
 - Winding: Godot front faces are clockwise from outside, so (b-a)×(c-a) must oppose the
   normal. Don't paper over it with cull_disabled, which also flips the normals.
 - check.sh now fails on SCRIPT ERROR during unit tests, not only during boot.
+- BuildingView (main.tscn): one MultiMesh per (type, level, variant), slots tracked by
+  InstanceBuckets (swap-remove). Ticks apply `delta` only; commands call `sync_all()` via the
+  new GameSession signal `buildings_edited` (a dictionary diff, no mesh rebuild). Instance
+  alpha 0 = abandoned: shaders/building_body.gdshader greys it and windows stay dark.
+  Headless MultiMesh getters return 0, so tests assert on `buckets`, not the MultiMesh.
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -175,3 +180,4 @@ the city, ticks it and routes commands; main scene starts a new game and has a `
 - 2026-11-08: 2.8 BuildPreview done (7 tests). Screenshot review: smaller sharper label, stronger invalid red, quieter grid, violet demolish colour (the violet itself was not re-screenshotted).
 - 2026-11-08: 2.9 ZoneView done (5 tests), reviewed by screenshot with all three zones.
 - 2026-11-08: 2.10 BuildingFactory done (8 tests). Screenshot review found windows culled on half the walls (winding), fixed at source incl. roofs and curbs. A bad typed-array ternary slipped past assertions, so the gate now scans unit-test output too.
+- 2026-11-08: 2.11 BuildingView done (10 tests). Screenshot used real simulated growth with levels and abandonment forced for variety; abandoned tint replaced by true desaturation because multiply only turned them brown.

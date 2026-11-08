@@ -80,7 +80,7 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
   zone & level (R: houses → townhouses → apartments; C: shops → offices → glass tower;
   I: sheds → factories with chimneys) from seed; window material with emission mask.
   Service buildings & power plant/pump with distinct recognisable shapes.
-- [ ] **2.11 World sync from signals.** World updates only changed chunks/buildings on
+- [x] **2.11 World sync from signals.** World updates only changed chunks/buildings on
   `tiles_changed` / delta signals; no full rebuilds per tick. Abandoned buildings greyed.
 - [ ] **2.12 Demo city.** `--demo` user arg (see `tools/screenshot.sh`) generates a
   representative grown city via commands + fast ticks, and frames the camera nicely.

@@ -5,6 +5,7 @@ extends Node
 signal city_changed                            ## a whole new city: rebuild everything
 signal tiles_changed(rect: Rect2i)
 signal stats_changed
+signal buildings_edited                        ## a command may have added/removed buildings
 signal ticked(delta: Dictionary)               ## buildings added/updated/removed etc.
 signal command_applied(cmd: Dictionary)
 signal command_rejected(reason: String, cmd: Dictionary)
@@ -55,6 +56,7 @@ func submit(cmd: Dictionary) -> String:
 	var changed := Commands.apply(state, c)
 	if changed.has_area():
 		tiles_changed.emit(changed)
+		buildings_edited.emit()
 	command_applied.emit(c)
 	stats_changed.emit()
 	return ""

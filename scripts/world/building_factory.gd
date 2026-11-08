@@ -16,12 +16,13 @@ const ROOF_FLAT := Color("6d6a66")
 const CHIMNEY := Color("8a5a48")
 
 static var _cache: Dictionary = {}
-static var _body_mat: StandardMaterial3D = null
+static var _body_mat: ShaderMaterial = null
 static var _glass_mat: ShaderMaterial = null
 
-static func body_material() -> StandardMaterial3D:
+static func body_material() -> ShaderMaterial:
 	if _body_mat == null:
-		_body_mat = MeshUtil.vertex_color_material()
+		_body_mat = ShaderMaterial.new()
+		_body_mat.shader = load("res://shaders/building_body.gdshader")
 	return _body_mat
 
 ## Shared by every building, so one parameter lights the whole city at night.
