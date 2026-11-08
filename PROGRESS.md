@@ -1,10 +1,11 @@
 # Progress
 
 ## Current status
-Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState` (serialisation + checksum), `Commands` (road_line, bulldoze_rect, zone_rect, dezone_rect, place_building, power_line) and `Utilities` (power/water networks) exist with tests. No gameplay/rendering yet.
+Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState` (serialisation + checksum), `Commands` (road_line, bulldoze_rect, zone_rect, dezone_rect, place_building, power_line) `Utilities` (power/water networks) and `Demand` (RCI) exist with tests. No gameplay/rendering yet.
 
 ## Next up
-- PLAN.md task 1.8 (Demand RCI) in `scripts/sim/demand.gd`.
+- PLAN.md task 1.9 (Growth: `scripts/sim/simulation.gd` `tick(state, rng) -> delta`).
+  Call `Utilities.recompute` + `Demand.update` in the tick. Pick pop/jobs per level in Defs.
 
 ## Known issues
 - Perf (for 6.4): on a pathological full 128² map (10.7k buildings) `Utilities.recompute`
@@ -52,6 +53,9 @@ Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState
   watered road. Capacity per network allocated oldest-id-first. Usage in
   `Defs.POWER_USE_*`/`WATER_USE_*` (grown = base×level). Stats: power_capacity/used,
   water_capacity/used. Parks use no power/water.
+- Demand: `Demand.compute_from(pop, jobs_c, jobs_i, tax)` is pure; `Demand.update(state)`
+  writes stats population/jobs_c/jobs_i/demand_r/c/i (floats −1..1). Constants in Defs
+  (WORKER_RATIO 0.6, R_SLACK 40, …). Empty city: R=+1, I≈+0.75, C=0. Tax: −0.04/point above 9%.
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -64,3 +68,4 @@ Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState
 - 2026-11-08: 1.5 zone_rect/dezone_rect done in `CmdZone` (5 tests).
 - 2026-11-08: 1.6 place_building done in `CmdBuild` (6 tests).
 - 2026-11-08: 1.7 Utilities + power_line (`CmdNet`) done (7 tests). Replaced Callable-per-tile flood fill with inline check (79→65 ms on worst case).
+- 2026-11-08: 1.8 Demand done (6 tests).
