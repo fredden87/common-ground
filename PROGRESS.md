@@ -5,7 +5,7 @@ Phase 1 (pure simulation) complete and tested. Phase 2 started: `GameSession` au
 the city, ticks it and routes commands; main scene starts a new game and has a `CameraRig`. `TerrainView` draws ground, water and trees; `RoadView` draws roads and power lines. No buildings rendered yet; zoned land isn't visible either.
 
 ## Next up
-- PLAN.md task 2.8 (Build preview ghosts). Use `ToolController.current_command()` + `Commands.validate/cost`.
+- PLAN.md task 2.9 (Zone overlay).
 
 ## Known issues
 - ToolController's Esc branch can't run in tests (needs a viewport); cancel() itself is tested.
@@ -134,6 +134,9 @@ the city, ticks it and routes commands; main scene starts a new game and has a `
   sidewalk 0.16, hover highlight 0.24 — ghosts should sit above that. Power lines (poles +
   wires) are drawn here too, though no task names them. Mesh normals come back slightly
   inexact after commit (compressed), so tests must compare them with a tolerance.
+- BuildPreview (main.tscn): MultiMesh of ghost tiles + Label3D, fed only by
+  `Commands.validate/cost` so the preview can't disagree with the host's rules. Zone previews
+  show just the tiles that would really be zoned. Ghosts use depth_test_disabled, at Y 0.3.
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -160,3 +163,4 @@ the city, ticks it and routes commands; main scene starts a new game and has a `
 - 2026-11-08: 2.5 TilePicker + hover highlight done (6 tests), placement checked by screenshot with a forced tile.
 - 2026-11-08: 2.6 ToolController done (9 tests driving it with real input events).
 - 2026-11-08: 2.7 RoadView done (8 tests), shapes reviewed by screenshot with temporary roads.
+- 2026-11-08: 2.8 BuildPreview done (7 tests). Screenshot review: smaller sharper label, stronger invalid red, quieter grid, violet demolish colour (the violet itself was not re-screenshotted).
