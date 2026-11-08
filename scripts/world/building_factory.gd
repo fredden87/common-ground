@@ -52,21 +52,8 @@ static func _residential(p: BuildingParts, level: int, v: int) -> void:
 	var wall: Color = WALLS_R[v]
 	var roof: Color = ROOFS_R[v]
 	match level:
-		1:
-			var w: float = p.rng.randf_range(2.3, LOT)
-			var d: float = p.rng.randf_range(2.1, 2.7)
-			var h: float = p.rng.randf_range(2.3, 2.9)
-			p.box(Vector2.ZERO, 0.0, Vector3(w, h, d), wall)
-			p.windows(Vector2.ZERO, 0.0, Vector3(w, h, d), 1, 2, GLASS)
-			p.gable(Vector2.ZERO, h, w, d, 1.3, roof, wall)
-		2:
-			var size := Vector3(p.rng.randf_range(2.6, LOT), p.rng.randf_range(5.6, 7.0), p.rng.randf_range(2.5, 3.0))
-			p.box(Vector2.ZERO, 0.0, size, wall)
-			p.windows(Vector2.ZERO, 0.0, size, 2, 3, GLASS)
-			if v % 2 == 0:
-				p.gable(Vector2.ZERO, size.y, size.x, size.z, 1.2, roof, wall)
-			else:
-				p.box(Vector2.ZERO, size.y, Vector3(size.x + 0.15, 0.3, size.z + 0.15), roof)
+		1, 2:
+			Houses.build(p, level, v, wall, roof, GLASS)
 		_:
 			var floors: int = p.rng.randi_range(5, 7)
 			var size := Vector3(LOT, floors * 2.8, p.rng.randf_range(2.9, LOT))

@@ -10,10 +10,14 @@ const SIDEWALK_Y: float = 0.16
 const MARK_Y: float = 0.08
 const MARK_HALF: float = 0.06
 const DASH_LEN: float = 0.62
+const EDGE_INSET: float = 0.14     ## solid edge line, measured from the curb
+const EDGE_HALF: float = 0.035
+const ZEBRA_WIDTH: float = 0.26
+const ZEBRA_STEP: float = 0.5
 const POLE_HEIGHT: float = 5.4
 const WIRE_HALF: float = 0.05
 
-const COL_ASPHALT := Color(0.42, 0.41, 0.42)
+const COL_ASPHALT := Color(0.27, 0.27, 0.285)
 const COL_SIDEWALK := Color(0.82, 0.78, 0.68)
 const COL_CURB := Color(0.66, 0.63, 0.56)
 const COL_MARK := Color(0.96, 0.95, 0.88)
@@ -185,6 +189,11 @@ static func _markings(st: SurfaceTool, mask: int, o: Vector2) -> void:
 	var c := o + Vector2(t, t) * 0.5
 	var h: float = MARK_HALF
 	var count := arms(mask).size()
+	if mask == (E | W) or mask == (N | S):
+		_edge_lines(st, mask, o)
+	elif count >= 3:
+		for bit in arms(mask):
+			_crosswalk(st, bit, o)
 	if mask == (E | W):
 		for i in 2:
 			_flat(st, Rect2(o.x + 0.5 + i * 2.0 - DASH_LEN * 0.5 + 0.5, c.y - h, DASH_LEN, h * 2.0), MARK_Y, COL_MARK)
@@ -198,6 +207,29 @@ static func _markings(st: SurfaceTool, mask: int, o: Vector2) -> void:
 	elif count == 1:  # dead end: stop short of the sidewalk
 		_flat(st, _arm_rect(mask, c, h), MARK_Y, COL_MARK)
 	# T and cross junctions stay clear.
+
+## Thin solid lines along both curbs of a straight tile.
+static func _edge_lines(st: SurfaceTool, mask: int, o: Vector2) -> void:
+	var t: float = Defs.TILE_SIZE
+	var h: float = EDGE_HALF
+	for off: float in [SIDEWALK + EDGE_INSET, t - SIDEWALK - EDGE_INSET]:
+		if mask == (E | W):
+			_flat(st, Rect2(o.x, o.y + off - h, t, h * 2.0), MARK_Y, COL_MARK)
+		else:
+			_flat(st, Rect2(o.x + off - h, o.y, h * 2.0, t), MARK_Y, COL_MARK)
+
+## Zebra stripes across the arm cell at the junction's edge on the arm's side.
+static func _crosswalk(st: SurfaceTool, bit: int, o: Vector2) -> void:
+	var t: float = Defs.TILE_SIZE
+	var s: float = SIDEWALK
+	var stripes: int = floori((t - s * 2.0) / ZEBRA_STEP)
+	for i in stripes:
+		var along: float = s + 0.12 + i * ZEBRA_STEP
+		match bit:
+			E: _flat(st, Rect2(o.x + t - s + 0.06, o.y + along, s - 0.12, ZEBRA_WIDTH), MARK_Y, COL_MARK)
+			W: _flat(st, Rect2(o.x + 0.06, o.y + along, s - 0.12, ZEBRA_WIDTH), MARK_Y, COL_MARK)
+			S: _flat(st, Rect2(o.x + along, o.y + t - s + 0.06, ZEBRA_WIDTH, s - 0.12), MARK_Y, COL_MARK)
+			_: _flat(st, Rect2(o.x + along, o.y + 0.06, ZEBRA_WIDTH, s - 0.12), MARK_Y, COL_MARK)
 
 ## Centre line from the tile centre out to the edge on the arm's side.
 static func _arm_rect(bit: int, c: Vector2, h: float) -> Rect2:

@@ -7,12 +7,12 @@ uniform float map_size_world = 512.0;
 uniform float tile_size = 4.0;
 uniform bool show_grid = false;
 
-const vec3 GRASS_A = vec3(0.40, 0.55, 0.26);
-const vec3 GRASS_B = vec3(0.45, 0.58, 0.27);
-const vec3 GRASS_DRY = vec3(0.60, 0.61, 0.31);
+const vec3 GRASS_A = vec3(0.27, 0.43, 0.15);
+const vec3 GRASS_B = vec3(0.35, 0.50, 0.18);
+const vec3 GRASS_DRY = vec3(0.54, 0.52, 0.23);
 const vec3 SAND = vec3(0.78, 0.70, 0.50);
-const vec3 WATER_SHALLOW = vec3(0.20, 0.52, 0.56);
-const vec3 WATER_DEEP = vec3(0.07, 0.27, 0.42);
+const vec3 WATER_SHALLOW = vec3(0.09, 0.56, 0.53);
+const vec3 WATER_DEEP = vec3(0.03, 0.23, 0.35);
 
 varying vec3 world_pos;
 
@@ -59,10 +59,13 @@ void fragment() {
 	float fine = noise(p * 0.9);
 	vec3 grass = mix(GRASS_A, GRASS_B, smoothstep(0.3, 0.7, n));
 	grass = mix(grass, GRASS_DRY, smoothstep(0.62, 0.8, fbm(p * 0.018 + 40.0)) * 0.3);
-	grass *= 0.93 + fine * 0.14;
+	grass *= 0.82 + fine * 0.14 + fbm(p * 0.34 + 11.0) * 0.28;
 	vec3 land = mix(grass, SAND * (0.95 + fine * 0.1), is_sand);
 
 	vec3 water = mix(WATER_SHALLOW, WATER_DEEP, smoothstep(0.05, 0.75, data.g));
+	// Broken surf hugging the shoreline, drifting slowly.
+	float surf = (1.0 - smoothstep(0.52, 0.74, mask)) * smoothstep(0.38, 0.72, noise(p * 0.7 + TIME * 0.12));
+	water = mix(water, vec3(0.84, 0.92, 0.87), surf * 0.75);
 	float e = 1.0;
 	vec2 q = p * 0.42;
 	float r0 = ripple(q, TIME);
