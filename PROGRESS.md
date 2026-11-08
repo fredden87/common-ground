@@ -2,10 +2,10 @@
 
 ## Current status
 Phase 1 (pure simulation) complete and tested. Phase 2 started: `GameSession` autoload owns
-the city, ticks it and routes commands; main scene starts a new game and has a `CameraRig`. `TerrainView` draws ground, water and trees. No roads/buildings rendered yet.
+the city, ticks it and routes commands; main scene starts a new game and has a `CameraRig`. `TerrainView` draws ground, water and trees; `RoadView` draws roads and power lines. No buildings rendered yet; zoned land isn't visible either.
 
 ## Next up
-- PLAN.md task 2.7 (Road rendering).
+- PLAN.md task 2.8 (Build preview ghosts). Use `ToolController.current_command()` + `Commands.validate/cost`.
 
 ## Known issues
 - ToolController's Esc branch can't run in tests (needs a viewport); cancel() itself is tested.
@@ -128,6 +128,12 @@ the city, ticks it and routes commands; main scene starts a new game and has a `
   6 bulldoze, 7 power line, 8 plant, 9 pump; services need the toolbar (3.3). L-shapes take
   the longer leg first. Placement centres the footprint on the cursor. Esc is only consumed
   while a tool is active, leaving it free for the pause menu (3.9).
+- RoadView: one mesh per 16×16 chunk from Grid.net; each road tile is a 3×3 of cells (centre +
+  connected arms = asphalt, rest = sidewalk). `changed_chunks()` diffs against a net snapshot
+  because tick dirty rects are large and usually don't touch roads. Heights: asphalt 0.06,
+  sidewalk 0.16, hover highlight 0.24 — ghosts should sit above that. Power lines (poles +
+  wires) are drawn here too, though no task names them. Mesh normals come back slightly
+  inexact after commit (compressed), so tests must compare them with a tolerance.
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -153,3 +159,4 @@ the city, ticks it and routes commands; main scene starts a new game and has a `
 - 2026-11-08: 2.4 Lighting & environment done (3 screenshot rounds). The washed-out first result was an sRGB/linear mistake in the palette and vertex colours, not the lighting.
 - 2026-11-08: 2.5 TilePicker + hover highlight done (6 tests), placement checked by screenshot with a forced tile.
 - 2026-11-08: 2.6 ToolController done (9 tests driving it with real input events).
+- 2026-11-08: 2.7 RoadView done (8 tests), shapes reviewed by screenshot with temporary roads.
