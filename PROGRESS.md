@@ -2,10 +2,10 @@
 
 ## Current status
 Phases 1–3 complete: tested simulation, 3D world, full UI (menu, HUD, toolbar, info panel, overlays,
-budget, toasts, pause, settings, save slots). Single-player only; no networking yet.
+budget, toasts, pause, settings, save slots). Single-player in play; `NetworkManager` can host and join, but nothing is sent over it yet.
 
 ## Next up
-- PLAN.md task 4.1 (NetworkManager autoload). The main menu's Join button is still disabled until 4.10; Host is a local new game.
+- PLAN.md task 4.2 (Lobby/handshake). The main menu's Join button is still disabled until 4.10; Host is a local new game.
 
 ## Known issues
 - llvmpipe's shader compiler crashed (signal 11) when building shaders sampled a texture inside a helper function using a varying; inlining into fragment() fixed it. `tools/check.sh` doesn't render, so a shader crash can't fail the gate: always run a real screenshot after shader edits and confirm the "screenshot saved" line. Not tested on a real GPU.
@@ -199,6 +199,12 @@ budget, toasts, pause, settings, save slots). Single-player only; no networking 
   Quit to Menu reloads the scene.
 - SaveLoadPanel: `open(mode, speed_to_record)`; two-press delete, "Overwrite" label. main.gd opens
   it from the menu and pause menu and hides the pause menu behind dialogs.
+- NetworkManager (autoload, scripts/net/): host/join/shutdown, signals hosting_started,
+  joined_server, join_failed(reason), server_lost, peer_joined/left. Up to 4 players = host + 3
+  clients (PLAN said "max 4 clients"; DESIGN's "up to 4 friends" won). Tests run real ENet on
+  loopback: each instance `bind(SceneMultiplayer.new())` and is pumped with `api.poll()`.
+  Never free the peer inside its own signal (`_go_offline_from_signal`). An
+  "ERROR: Couldn't create an ENet host" line in test output is the port-in-use test.
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -240,3 +246,4 @@ budget, toasts, pause, settings, save slots). Single-player only; no networking 
 - 2026-11-08: 3.8 Main menu + PlayerProfile done (9 tests); Host transition confirmed in the real scene.
 - 2026-11-08: 3.9 Pause menu and settings done (10 tests). Gate caught a crash on a malformed settings file; fixed.
 - 2026-11-08: 3.10 Save slots done (10 tests); replaced the quicksave slot; real load path confirmed in the running scene. Phase 3 complete.
+- 2026-11-08: 4.1 NetworkManager done (11 tests over loopback). Engine log flagged freeing the peer during its own signal; teardown is now deferred.

@@ -109,7 +109,7 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
 
 ## Phase 4 — Multiplayer (the core promise)
 
-- [ ] **4.1 NetworkManager autoload.** ENet host(port, max 4 clients)/join(ip, port),
+- [x] **4.1 NetworkManager autoload.** ENet host(port, max 4 clients)/join(ip, port),
   peer connect/disconnect signals, clean shutdown, errors surfaced to UI.
 - [ ] **4.2 Lobby/handshake.** On connect, client sends name/colour + protocol version;
   host replies with player list + **full snapshot** (compressed with
