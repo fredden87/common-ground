@@ -132,6 +132,18 @@ const I_BASE: float = 15.0
 const DEMAND_MIN_SCALE: float = 20.0
 const TAX_DEMAND_PER_POINT: float = 0.04  ## demand shift per tax % away from default
 
+# --- Milestones -----------------------------------------------------------------------
+## Reached by (peak) population; unlocks are permanent. Tools not listed are always open.
+const MILESTONES: Array[Dictionary] = [
+	{"pop": 100, "name": "Village", "unlocks": ["police", "clinic"]},
+	{"pop": 500, "name": "Town", "unlocks": ["fire", "school"]},
+	{"pop": 2000, "name": "City", "unlocks": []},
+	{"pop": 10000, "name": "Metropolis", "unlocks": []},
+]
+const BTYPE_UNLOCK: Dictionary = {
+	BType.POLICE: "police", BType.CLINIC: "clinic", BType.FIRE: "fire", BType.SCHOOL: "school",
+}
+
 # --- Economy (monthly) ---------------------------------------------------------------
 const TAXABLE_PER_RESIDENT: int = 20    ## $ taxable income / resident / month
 const TAXABLE_PER_JOB: int = 25         ## $ taxable income / job / month

@@ -3,6 +3,7 @@ extends TestCase
 func _city() -> CityState:
 	var s := CityState.new()
 	s.grid = Grid.new(40, 20)
+	Milestones.unlock_all(s)
 	Commands.apply(s, {"type": Commands.ROAD_LINE, "ax": 0, "ay": 10, "bx": 19, "by": 10})  # 20 tiles
 	Commands.apply(s, {"type": Commands.POWER_LINE, "ax": 20, "ay": 10, "bx": 29, "by": 10})  # 10 tiles
 	Commands.apply(s, {"type": Commands.PLACE_BUILDING, "btype": Defs.BType.POWER_PLANT, "x": 0, "y": 7})

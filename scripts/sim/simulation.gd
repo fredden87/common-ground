@@ -5,7 +5,8 @@ extends RefCounted
 ##
 ## Delta: { day, money, rng_state, stats, history, unlocked,
 ##          added: [building dict], updated: [building dict], removed: [id],
-##          cleared_trees: [tile index], dirty: [x, y, w, h] (or []) }
+##          cleared_trees: [tile index], dirty: [x, y, w, h] (or []),
+##          milestones: [names reached this tick] }
 
 static func tick(state: CityState) -> Dictionary:
 	var rng := Rng.new()
@@ -20,10 +21,13 @@ static func tick(state: CityState) -> Dictionary:
 	if not (ctx["added"].is_empty() and ctx["updated"].is_empty() and ctx["removed"].is_empty()):
 		Utilities.recompute(state)
 	Demand.update(state)
+	var reached := Milestones.update(state)
 	if Economy.is_month_end(state):
 		Economy.monthly(state)
 	state.rng_state = rng.get_state()
-	return _make_delta(state, ctx)
+	var delta := _make_delta(state, ctx)
+	delta["milestones"] = reached
+	return delta
 
 static func capacity_for(btype: int, level: int) -> int:
 	var caps: Array = Defs.GROWN_CAPACITY[btype]

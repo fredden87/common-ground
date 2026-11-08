@@ -3,6 +3,7 @@ extends TestCase
 func _city() -> CityState:
 	var s := CityState.new()
 	s.grid = Grid.new(60, 30)
+	Milestones.unlock_all(s)
 	s.money = 1000000
 	_ok(s, {"type": Commands.ROAD_LINE, "ax": 0, "ay": 10, "bx": 59, "by": 10})
 	_ok(s, {"type": Commands.PLACE_BUILDING, "btype": Defs.BType.POWER_PLANT, "x": 0, "y": 7})
@@ -32,6 +33,7 @@ func test_police_coverage_raises_happiness() -> void:
 func test_unpowered_service_gives_no_coverage_but_park_does() -> void:
 	var s := CityState.new()
 	s.grid = Grid.new(30, 30)
+	Milestones.unlock_all(s)
 	_ok(s, {"type": Commands.ROAD_LINE, "ax": 0, "ay": 10, "bx": 29, "by": 10})
 	_place(s, Defs.BType.CLINIC, 5, 8)
 	_place(s, Defs.BType.PARK, 15, 8)

@@ -3,6 +3,7 @@ extends TestCase
 func _city() -> CityState:
 	var s := CityState.new()
 	s.grid = Grid.new(20, 20)
+	Milestones.unlock_all(s)
 	Commands.apply(s, {"type": Commands.ROAD_LINE, "ax": 0, "ay": 10, "bx": 19, "by": 10})
 	for x in range(0, 20):
 		s.grid.set_terrain(x, 19, Defs.Terrain.WATER)
