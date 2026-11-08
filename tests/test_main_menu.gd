@@ -40,6 +40,7 @@ func _rig() -> Array:
 	var session: Node = load("res://scripts/game_session.gd").new()
 	var menu: Node = load("res://scenes/ui/main_menu.tscn").instantiate()
 	menu.session = session
+	menu.save_dir = "user://test_menu_saves_none"
 	menu._ready()
 	return [menu, session]
 
@@ -76,8 +77,8 @@ func test_host_and_quit_emit() -> void:
 
 func test_unbuilt_options_are_disabled() -> void:
 	var r := _rig()
-	for n in ["%Join", "%Load"]:
-		assert_true(r[0].get_node(n).disabled, n)
+	assert_true(r[0].get_node("%Join").disabled)
+	assert_true(r[0].get_node("%Load").disabled, "nothing saved in this folder")
 	assert_true(not r[0].get_node("%Host").disabled)
 	_done(r)
 

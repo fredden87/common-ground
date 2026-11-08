@@ -4,20 +4,20 @@ extends Control
 signal opened
 signal closed_menu
 signal settings_requested
+signal save_requested
+signal load_requested
 signal quit_requested
-
-const QUICKSAVE := "quicksave"
 
 var session: Node = null  ## tests inject session and folder
 var save_dir: String = SaveSystem.DEFAULT_DIR
-var _resume_speed: int = 0
+var resume_speed: int = 0  ## the speed to go back to; saves record this one
 
 func _ready() -> void:
 	if session == null:
 		session = GameSession
 	%Resume.pressed.connect(close)
-	%Save.pressed.connect(save)
-	%Load.pressed.connect(load_city)
+	%Save.pressed.connect(save_requested.emit)
+	%Load.pressed.connect(load_requested.emit)
 	%Settings.pressed.connect(settings_requested.emit)
 	%Quit.pressed.connect(quit_requested.emit)
 	visible = false
@@ -35,11 +35,10 @@ func toggle() -> void:
 func open() -> void:
 	if not session.has_city():
 		return
-	_resume_speed = session.state.speed
-	if _resume_speed != 0:
+	resume_speed = session.state.speed
+	if resume_speed != 0:
 		session.submit({"type": Commands.SET_SPEED, "speed": 0})
-	%Status.text = ""
-	_refresh_load()
+	refresh_load()
 	visible = true
 	opened.emit()
 
@@ -47,27 +46,14 @@ func close() -> void:
 	if not visible:
 		return
 	visible = false
-	if _resume_speed != 0:
-		session.submit({"type": Commands.SET_SPEED, "speed": _resume_speed})
+	if resume_speed != 0:
+		session.submit({"type": Commands.SET_SPEED, "speed": resume_speed})
 	closed_menu.emit()
 
-func save() -> void:
-	# Written with the clock running, so loading doesn't leave the city paused.
-	var state: CityState = session.state
-	var paused_speed: int = state.speed
-	state.speed = _resume_speed
-	var err: String = session.save_game(QUICKSAVE, save_dir)
-	state.speed = paused_speed
-	%Status.text = "City saved." if err == "" else err
-	_refresh_load()
-
-func load_city() -> void:
-	var err: String = session.load_game(QUICKSAVE, save_dir)
-	if err != "":
-		%Status.text = err
-		return
-	_resume_speed = 0  # keep whatever speed the save recorded
+## A different city is running now: keep the speed it was saved with.
+func close_after_load() -> void:
+	resume_speed = 0
 	close()
 
-func _refresh_load() -> void:
-	(%Load as Button).disabled = not FileAccess.file_exists(SaveSystem.path_for(QUICKSAVE, save_dir))
+func refresh_load() -> void:
+	(%Load as Button).disabled = SaveSystem.list_saves(save_dir).is_empty()

@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3]
+[gd_scene load_steps=24 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/camera_rig.gd" id="2"]
@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/main_menu.tscn" id="17"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="18"]
 [ext_resource type="PackedScene" path="res://scenes/ui/settings_panel.tscn" id="19"]
+[ext_resource type="PackedScene" path="res://scenes/ui/save_load_panel.tscn" id="20"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
 sky_top_color = Color(0.32, 0.5, 0.74, 1)
@@ -122,3 +123,5 @@ current = true
 [node name="PauseMenu" parent="UI" instance=ExtResource("18")]
 
 [node name="SettingsPanel" parent="UI" instance=ExtResource("19")]
+
+[node name="SaveLoadPanel" parent="UI" instance=ExtResource("20")]

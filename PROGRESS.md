@@ -1,12 +1,11 @@
 # Progress
 
 ## Current status
-Phases 1 and 2 complete: full tested simulation and a playable-by-input 3D world (camera,
-terrain, roads, zones, buildings, tools, previews). `--demo` builds a grown city. Phase 3 under
-way: theme, HUD top bar, toolbar, building info panel, map overlays, budget panel, toasts, main menu, pause menu and settings exist, so every tool can be reached in-game.
+Phases 1–3 complete: tested simulation, 3D world, full UI (menu, HUD, toolbar, info panel, overlays,
+budget, toasts, pause, settings, save slots). Single-player only; no networking yet.
 
 ## Next up
-- PLAN.md task 3.10 (Save/Load UI): replace the pause menu's single `quicksave` slot and enable the main menu's Load button. `SaveSystem.list_saves()` already gives name/day/population.
+- PLAN.md task 4.1 (NetworkManager autoload). The main menu's Join button is still disabled until 4.10; Host is a local new game.
 
 ## Known issues
 - llvmpipe's shader compiler crashed (signal 11) when building shaders sampled a texture inside a helper function using a varying; inlining into fragment() fixed it. `tools/check.sh` doesn't render, so a shader crash can't fail the gate: always run a real screenshot after shader edits and confirm the "screenshot saved" line. Not tested on a real GPU.
@@ -198,6 +197,8 @@ way: theme, HUD top bar, toolbar, building info panel, map overlays, budget pane
 - Pause (Esc, UI/PauseMenu): sets speed 0 and restores on close, via commands, so in Phase 4
   it must be host-only or stop pausing for clients. Saves record the pre-pause speed.
   Quit to Menu reloads the scene.
+- SaveLoadPanel: `open(mode, speed_to_record)`; two-press delete, "Overwrite" label. main.gd opens
+  it from the menu and pause menu and hides the pause menu behind dialogs.
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -238,3 +239,4 @@ way: theme, HUD top bar, toolbar, building info panel, map overlays, budget pane
 - 2026-11-08: 3.7 Notifications done (10 tests), all three kinds reviewed by screenshot.
 - 2026-11-08: 3.8 Main menu + PlayerProfile done (9 tests); Host transition confirmed in the real scene.
 - 2026-11-08: 3.9 Pause menu and settings done (10 tests). Gate caught a crash on a malformed settings file; fixed.
+- 2026-11-08: 3.10 Save slots done (10 tests); replaced the quicksave slot; real load path confirmed in the running scene. Phase 3 complete.

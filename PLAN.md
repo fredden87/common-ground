@@ -105,7 +105,7 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
   slow camera orbit), buttons Host / Join / Load / Settings / Quit, name + colour picker.
 - [x] **3.9 Pause menu & settings.** Save, Load, Settings (volume, UI scale, edge scroll,
   graphics quality: low/med/high toggling SSAO/shadows/glow), Quit to menu.
-- [ ] **3.10 Save/Load UI.** Save slots list with date & population.
+- [x] **3.10 Save/Load UI.** Save slots list with date & population.
 
 ## Phase 4 — Multiplayer (the core promise)
 
