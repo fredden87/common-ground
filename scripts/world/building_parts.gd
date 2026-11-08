@@ -65,6 +65,30 @@ func gable(at: Vector2, y: float, w: float, d: float, h: float, roof: Color, wal
 	_tri(ga, gd, Vector3(ridge_a.x + inset, ridge_a.y - inset, z), wall)
 	_tri(gb, gc, Vector3(ridge_b.x - inset, ridge_b.y - inset, z), wall)
 
+## Hipped roof: slopes on all four sides, ridge along the longer axis.
+func hip(at: Vector2, y: float, w: float, d: float, h: float, roof: Color, overhang: float = 0.16) -> void:
+	var hw: float = w * 0.5 + overhang
+	var hd: float = d * 0.5 + overhang
+	var inset: float = minf(hw, hd)
+	var top := Vector3(at.x, y + h, at.y)
+	var r_a := top - Vector3(hw - inset, 0.0, 0.0) if hw >= hd else top - Vector3(0.0, 0.0, hd - inset)
+	var r_b := top + Vector3(hw - inset, 0.0, 0.0) if hw >= hd else top + Vector3(0.0, 0.0, hd - inset)
+	var nw := Vector3(at.x - hw, y, at.y - hd)
+	var ne := Vector3(at.x + hw, y, at.y - hd)
+	var se := Vector3(at.x + hw, y, at.y + hd)
+	var sw := Vector3(at.x - hw, y, at.y + hd)
+	var shade: Color = roof.darkened(0.08)
+	if hw >= hd:
+		_tri(nw, ne, r_b, roof); _tri(nw, r_b, r_a, roof)
+		_tri(se, sw, r_a, shade); _tri(se, r_a, r_b, shade)
+		_tri(ne, se, r_b, shade); _tri(sw, nw, r_a, roof)
+	else:
+		_tri(ne, se, r_b, roof); _tri(ne, r_b, r_a, roof)
+		_tri(sw, nw, r_a, shade); _tri(sw, r_a, r_b, shade)
+		_tri(nw, ne, r_a, roof); _tri(se, sw, r_b, shade)
+	# Underside, so the overhang isn't see-through from low angles.
+	box(at, y - 0.02, Vector3(hw * 2.0, 0.02, hd * 2.0), roof.darkened(0.3))
+
 ## Rows of windows on all four walls of a box standing on y0.
 func windows(at: Vector2, y0: float, size: Vector3, floors: int, cols: int, col: Color, lit_chance: float = 0.55) -> void:
 	var fh: float = size.y / floors
