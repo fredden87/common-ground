@@ -17,8 +17,17 @@ const ZEBRA_STEP: float = 0.5
 const POLE_HEIGHT: float = 5.4
 const WIRE_HALF: float = 0.05
 
-const COL_ASPHALT := Color(0.27, 0.27, 0.285)
-const COL_SIDEWALK := Color(0.82, 0.78, 0.68)
+## Vertex alpha tells road.gdshader the surface: asphalt, sidewalk, or anything else.
+const KIND_ASPHALT: float = 0.2
+const KIND_SIDEWALK: float = 0.5
+const STOP_LINE_INSET: float = 0.08
+const STOP_LINE_DEPTH: float = 0.16
+const MANHOLE_HALF: float = 0.22
+
+const COL_ASPHALT := Color(0.27, 0.27, 0.285, KIND_ASPHALT)
+const COL_JUNCTION := Color(0.24, 0.24, 0.255, KIND_ASPHALT)
+const COL_MANHOLE := Color(0.14, 0.14, 0.15, KIND_ASPHALT)
+const COL_SIDEWALK := Color(0.82, 0.78, 0.68, KIND_SIDEWALK)
 const COL_CURB := Color(0.66, 0.63, 0.56)
 const COL_MARK := Color(0.96, 0.95, 0.88)
 const COL_POLE := Color(0.40, 0.31, 0.24)
@@ -32,10 +41,11 @@ const N: int = 8
 var _chunks: Dictionary = {}  ## Vector2i -> MeshInstance3D
 var _snapshot := PackedByteArray()
 var _dirty: Dictionary = {}
-var _material: StandardMaterial3D
+var _material: ShaderMaterial
 
 func _ready() -> void:
-	_material = MeshUtil.vertex_color_material()
+	_material = ShaderMaterial.new()
+	_material.shader = load("res://shaders/road.gdshader")
 	GameSession.city_changed.connect(_on_city_changed)
 	GameSession.tiles_changed.connect(_on_tiles_changed)
 
@@ -156,7 +166,7 @@ static func _road_tile(st: SurfaceTool, g: Grid, x: int, y: int) -> void:
 			var r := Rect2(o + Vector2(cuts[cx], cuts[cy]),
 				Vector2(cuts[cx + 1] - cuts[cx], cuts[cy + 1] - cuts[cy]))
 			if is_asphalt.call(cell):
-				_flat(st, r, ASPHALT_Y, COL_ASPHALT)
+				_flat(st, r, ASPHALT_Y, COL_JUNCTION if arms(mask).size() >= 3 else COL_ASPHALT)
 				continue
 			_flat(st, r, SIDEWALK_Y, COL_SIDEWALK)
 			# Curbs: only where this sidewalk cell actually steps down.
@@ -194,6 +204,9 @@ static func _markings(st: SurfaceTool, mask: int, o: Vector2) -> void:
 	elif count >= 3:
 		for bit in arms(mask):
 			_crosswalk(st, bit, o)
+			_stop_line(st, bit, o)
+		var mid := c - Vector2(MANHOLE_HALF, MANHOLE_HALF)
+		_flat(st, Rect2(mid + Vector2(0.55, 0.42), Vector2(MANHOLE_HALF, MANHOLE_HALF) * 2.0), MARK_Y, COL_MANHOLE)
 	if mask == (E | W):
 		for i in 2:
 			_flat(st, Rect2(o.x + 0.5 + i * 2.0 - DASH_LEN * 0.5 + 0.5, c.y - h, DASH_LEN, h * 2.0), MARK_Y, COL_MARK)
@@ -230,6 +243,19 @@ static func _crosswalk(st: SurfaceTool, bit: int, o: Vector2) -> void:
 			W: _flat(st, Rect2(o.x + 0.06, o.y + along, s - 0.12, ZEBRA_WIDTH), MARK_Y, COL_MARK)
 			S: _flat(st, Rect2(o.x + along, o.y + t - s + 0.06, ZEBRA_WIDTH, s - 0.12), MARK_Y, COL_MARK)
 			_: _flat(st, Rect2(o.x + along, o.y + 0.06, ZEBRA_WIDTH, s - 0.12), MARK_Y, COL_MARK)
+
+## Solid bar across the road just inside the zebra, where traffic waits.
+static func _stop_line(st: SurfaceTool, bit: int, o: Vector2) -> void:
+	var t: float = Defs.TILE_SIZE
+	var s: float = SIDEWALK
+	var near: float = s + STOP_LINE_INSET
+	var span: float = t - s * 2.0 - 0.16
+	var d: float = STOP_LINE_DEPTH
+	match bit:
+		E: _flat(st, Rect2(o.x + t - near - d, o.y + s + 0.08, d, span), MARK_Y, COL_MARK)
+		W: _flat(st, Rect2(o.x + near, o.y + s + 0.08, d, span), MARK_Y, COL_MARK)
+		S: _flat(st, Rect2(o.x + s + 0.08, o.y + t - near - d, span, d), MARK_Y, COL_MARK)
+		_: _flat(st, Rect2(o.x + s + 0.08, o.y + near, span, d), MARK_Y, COL_MARK)
 
 ## Centre line from the tile centre out to the edge on the arm's side.
 static func _arm_rect(bit: int, c: Vector2, h: float) -> Rect2:

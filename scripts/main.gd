@@ -75,6 +75,7 @@ func _apply_settings() -> void:
 	UiScale.apply(get_window(), s.ui_scale)
 	($CameraRig as CameraRig).edge_scroll = s.edge_scroll
 	GameSettings.apply_quality(s.quality, ($WorldEnvironment as WorldEnvironment).environment, $Sun)
+	($WorldLook as WorldLook).dof_allowed = GameSettings.features(s.quality)["dof"]
 	AudioServer.set_bus_volume_db(0, linear_to_db(s.volume))
 
 ## Input for the world and HUD stops while the pause menu is up; the world still draws.
@@ -107,10 +108,16 @@ func _start_demo() -> void:
 	rig.target_pitch = deg_to_rad(DEMO_PITCH_DEGREES)
 	# Nudged towards the camera so the near corner of the grid stays in frame.
 	var toward_camera := Vector3(sin(rig.target_yaw), 0.0, cos(rig.target_yaw)) * DEMO_FOCUS_SHIFT
-	rig.snap_to(_centre_of(area) + toward_camera, DEMO_CAMERA_DISTANCE)
+	var distance: float = DEMO_CAMERA_DISTANCE
+	for a in OS.get_cmdline_user_args():  # lets screenshots check a chosen zoom
+		if a.begins_with("--camera-distance="):
+			distance = float(a.substr(18))
+	rig.snap_to(_centre_of(area) + toward_camera, distance)
 
 func _build_demo(ticks: int) -> Rect2i:
+	($BuildingView as BuildingView).animate = false  # the demo appears already built
 	var result := DemoCity.build(GameSession, ticks)
+	($BuildingView as BuildingView).animate = true
 	for failure: String in result["failures"]:
 		push_warning("Demo: " + failure)
 	$UI/Toasts.clear()  # the build's milestones shouldn't clutter the finished picture
@@ -123,6 +130,7 @@ func _centre_of(area: Rect2i) -> Vector3:
 func _open_menu() -> void:
 	var area := _build_demo(MENU_TICKS)
 	GameSession.state.speed = 0
+	($TrafficView as TrafficView).keep_moving = true  # the menu backdrop stays alive
 	var rig: CameraRig = $CameraRig
 	rig.locked = true
 	rig.target_pitch = deg_to_rad(MENU_PITCH_DEGREES)
@@ -145,6 +153,7 @@ func _on_host() -> void:
 func _leave_menu() -> void:
 	GameSession.profile.save()
 	_in_menu = false
+	($TrafficView as TrafficView).keep_moving = false
 	$UI/MainMenu.visible = false
 	for n in _gameplay_nodes():
 		n.process_mode = Node.PROCESS_MODE_INHERIT

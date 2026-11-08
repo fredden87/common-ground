@@ -18,8 +18,12 @@ var _material: ShaderMaterial
 func _ready() -> void:
 	_material = ShaderMaterial.new()
 	_material.shader = load("res://shaders/zone_tile.gdshader")
+	add_to_group(WorldLook.NIGHT_LISTENERS)
 	GameSession.city_changed.connect(_on_city_changed)
 	GameSession.tiles_changed.connect(_on_tiles_changed)
+
+func set_night(amount: float) -> void:
+	_material.set_shader_parameter("brightness", lerpf(1.0, 0.3, amount))
 
 func _on_city_changed() -> void:
 	for inst: MeshInstance3D in _chunks.values():

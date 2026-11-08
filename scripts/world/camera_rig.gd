@@ -135,6 +135,10 @@ func step_smoothing(delta: float) -> void:
 	_distance = lerpf(_distance, target_distance, t)
 	_apply_transform()
 
+## The smoothed distance actually in use this frame (shadows and detail follow it).
+func current_distance() -> float:
+	return _distance
+
 func camera_offset() -> Vector3:
 	return Vector3(sin(_yaw) * cos(_pitch), sin(_pitch), cos(_yaw) * cos(_pitch)) * _distance
 
