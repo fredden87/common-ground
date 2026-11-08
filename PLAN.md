@@ -103,7 +103,7 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
 - [x] **3.7 Notifications.** 🎨 Toasts (milestone reached, no power, bankrupt warning).
 - [x] **3.8 Main menu.** 🎨 Title screen with animated city in the background (demo city,
   slow camera orbit), buttons Host / Join / Load / Settings / Quit, name + colour picker.
-- [ ] **3.9 Pause menu & settings.** Save, Load, Settings (volume, UI scale, edge scroll,
+- [x] **3.9 Pause menu & settings.** Save, Load, Settings (volume, UI scale, edge scroll,
   graphics quality: low/med/high toggling SSAO/shadows/glow), Quit to menu.
 - [ ] **3.10 Save/Load UI.** Save slots list with date & population.
 

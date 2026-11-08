@@ -76,7 +76,7 @@ func test_host_and_quit_emit() -> void:
 
 func test_unbuilt_options_are_disabled() -> void:
 	var r := _rig()
-	for n in ["%Join", "%Load", "%Settings"]:
+	for n in ["%Join", "%Load"]:
 		assert_true(r[0].get_node(n).disabled, n)
 	assert_true(not r[0].get_node("%Host").disabled)
 	_done(r)

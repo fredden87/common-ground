@@ -103,8 +103,6 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 focus_mode = 0
-tooltip_text = "Not available yet"
-disabled = true
 text = "Settings"
 
 [node name="Quit" type="Button" parent="Panel/Margin/Box"]
