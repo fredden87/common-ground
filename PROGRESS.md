@@ -2,11 +2,11 @@
 
 ## Current status
 Phases 1 and 2 complete: full tested simulation and a playable-by-input 3D world (camera,
-terrain, roads, zones, buildings, tools, previews). `--demo` builds a grown city. No UI yet,
-so money, demand and service tools can't be seen or reached in-game.
+terrain, roads, zones, buildings, tools, previews). `--demo` builds a grown city. Phase 3 under
+way: theme and HUD top bar exist; no toolbar yet, so service tools can't be reached in-game.
 
 ## Next up
-- PLAN.md task 3.2 (HUD top bar).
+- PLAN.md task 3.3 (Toolbar).
 
 ## Known issues
 - ToolController's Esc branch can't run in tests (needs a viewport); cancel() itself is tested.
@@ -159,6 +159,10 @@ so money, demand and service tools can't be seen or reached in-game.
 - UI theme: ui/theme.tres is the project default (`gui/theme/custom`), so Controls need no
   per-node styling. `UiScale.apply(window, value)` for the setting in 3.9.
 - Temporary screenshot code must go inside `_ready` of main.gd, not at the end of the file.
+- UI scenes: `session` var injectable, node lookups done in `_ready` (not @onready). In the
+  test runner the tree never delivers `_ready`, so tests instantiate the scene and call
+  `_ready()` themselves without adding it to the tree. HUD buttons use focus_mode none so
+  Space stays pause.
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -191,3 +195,4 @@ so money, demand and service tools can't be seen or reached in-game.
 - 2026-11-08: 2.11 BuildingView done (10 tests). Screenshot used real simulated growth with levels and abandonment forced for variety; abandoned tint replaced by true desaturation because multiply only turned them brown.
 - 2026-11-08: 2.12 DemoCity + `--demo` done (5 tests, sharing one build). Phase 2 complete.
 - 2026-11-08: 3.1 Theme + UiScale done (5 tests), reviewed with a temporary control gallery.
+- 2026-11-08: 3.2 HUD done (8 tests) and shown with live demo stats. Freed the demo tests' shared session, which caused a leak message at exit.

@@ -50,3 +50,9 @@ func test_area_has_no_water() -> void:
 	for y in range(a.position.y, a.end.y):
 		for x in range(a.position.x, a.end.x):
 			assert_true(s.state.grid.get_terrain(x, y) != Defs.Terrain.WATER)
+
+## Must stay last: frees the session the tests above share.
+func test_zz_release_shared_session() -> void:
+	if _session != null:
+		_session.free()
+		_session = null

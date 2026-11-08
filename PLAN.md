@@ -90,7 +90,7 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
 
 - [x] **3.1 Theme.** 🎨 `ui/theme.tres`: rounded panels, soft shadow, palette, font sizes,
   button states. UI scale setting.
-- [ ] **3.2 HUD top bar.** 🎨 Money (green/red), population, date, speed buttons
+- [x] **3.2 HUD top bar.** 🎨 Money (green/red), population, date, speed buttons
   (pause/1×/2×/4×, Space toggles pause), RCI demand bars.
 - [ ] **3.3 Toolbar.** 🎨 Bottom toolbar with grouped tool buttons, procedural icons
   (drawn via `_draw` or simple SVG strings generated at runtime), tooltips with cost &
