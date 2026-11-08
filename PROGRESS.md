@@ -2,10 +2,10 @@
 
 ## Current status
 Phases 1–3 complete: tested simulation, 3D world, full UI (menu, HUD, toolbar, info panel, overlays,
-budget, toasts, pause, settings, save slots). Single-player in play; `NetworkManager` + `Lobby` connect peers and hand joiners the city; commands aren't routed yet.
+budget, toasts, pause, settings, save slots). Single-player in play; `NetworkManager` + `Lobby` connect peers and hand joiners the city; `CommandRouter` shares commands. Simulation ticks aren't synced yet.
 
 ## Next up
-- PLAN.md task 4.3 (Command routing). Clients still run their own ticks until 4.4. The main menu's Join button is disabled until 4.10.
+- PLAN.md task 4.4 (Simulation sync): clients must stop running their own ticks. Also make time controls host-only on clients: HUD speed buttons, Space, Budget tax slider, and PauseMenu's speed changes (the host rejects them from clients, but the UI still offers them). The main menu's Join button is disabled until 4.10.
 
 ## Known issues
 - llvmpipe's shader compiler crashed (signal 11) when building shaders sampled a texture inside a helper function using a varying; inlining into fragment() fixed it. `tools/check.sh` doesn't render, so a shader crash can't fail the gate: always run a real screenshot after shader edits and confirm the "screenshot saved" line. Not tested on a real GPU.
@@ -215,6 +215,11 @@ budget, toasts, pause, settings, save slots). Single-player in play; `NetworkMan
   reject; player_joined/left broadcasts. `players` = id -> {name, color}; colour clashes get the next
   free one. Bump `Defs.PROTOCOL_VERSION` on incompatible changes. Snapshots go through
   `SaveSystem.city_from_dict` (validated) and `GameSession.install_city`.
+- CommandRouter (`GameSession.router`, set up by `connect_network(net)`): client `submit` sends a
+  request and returns "" (the result arrives later as command_applied or command_rejected); host
+  validates, applies, broadcasts {seq, cmd} to players in the lobby only. `player_id` is stamped by
+  the host from the connection, and never sent by clients (ENet ids are huge and would fail
+  `is_safe`, which bounds numbers so a forged line can't loop for billions of tiles).
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -259,3 +264,4 @@ budget, toasts, pause, settings, save slots). Single-player in play; `NetworkMan
 - 2026-11-08: 4.1 NetworkManager done (11 tests over loopback). 
 - 2026-11-08: Correction: a "freed while emitting" engine error first blamed on 4.1 was really 3.10's Delete button freeing itself during its `pressed` signal. Fixed (rebuild deferred); the unneeded network deferral was removed; check.sh now fails on that error.
 - 2026-11-08: 4.2 Lobby handshake done (9 tests over loopback). Found: crash on non-string message type, and rejection messages lost to an immediate disconnect.
+- 2026-11-08: 4.3 Command routing done (11 tests over loopback, 3 clean gate runs).

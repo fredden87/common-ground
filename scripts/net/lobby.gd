@@ -62,6 +62,9 @@ func _on_message(from: int, msg: Dictionary) -> void:
 			MSG_PLAYER_JOINED: _on_remote_join(msg)
 			MSG_PLAYER_LEFT: _on_remote_leave(msg)
 
+func _last_seq() -> int:
+	return session.router.last_seq if session.router != null else 0
+
 # --- Host ---------------------------------------------------------------------------------
 func _on_hello(from: int, msg: Dictionary) -> void:
 	if players.has(from):
@@ -77,7 +80,8 @@ func _on_hello(from: int, msg: Dictionary) -> void:
 	}
 	players[from] = info
 	var data := encode_snapshot(session.state)
-	net.send(from, {"type": MSG_WELCOME, "players": players, "snapshot": data["bytes"], "size": data["size"]})
+	net.send(from, {"type": MSG_WELCOME, "players": players, "snapshot": data["bytes"], "size": data["size"],
+		"seq": _last_seq()})
 	for id: int in net.peers():
 		if id != from:
 			net.send(id, {"type": MSG_PLAYER_JOINED, "id": from, "info": info})
@@ -113,6 +117,8 @@ func _on_welcome(msg: Dictionary) -> void:
 		return
 	players = msg["players"]
 	session.install_city(city)
+	if session.router != null and msg.get("seq") is int:
+		session.router.last_seq = msg["seq"]
 	players_changed.emit()
 	welcomed.emit()
 

@@ -15,13 +15,23 @@ var state: CityState = null
 var profile := PlayerProfile.new()
 var settings := GameSettings.new()
 var lobby: Lobby = null
+var net: Node = null             ## stays null in single-instance tests
+var router: CommandRouter = null
 var _accumulator: float = 0.0
 var _speed_before_pause: int = 1
 
 func _ready() -> void:
 	profile = PlayerProfile.load_from()
 	settings = GameSettings.load_from()
-	lobby = Lobby.new(NetworkManager, self)
+	connect_network(NetworkManager)
+
+func connect_network(network: Node) -> void:
+	net = network
+	lobby = Lobby.new(net, self)
+	router = CommandRouter.new(net, self)
+
+func _is_client() -> bool:
+	return net != null and net.is_online() and not net.is_host()
 
 func has_city() -> bool:
 	return state != null
@@ -60,18 +70,27 @@ func submit(cmd: Dictionary) -> String:
 	if state == null:
 		return "No city"
 	var c := cmd.duplicate()
+	if _is_client():
+		router.request(c)  # the answer arrives as an applied command, or command_rejected
+		return ""
 	c["player_id"] = Defs.LOCAL_PLAYER_ID
 	var err := Commands.validate(state, c)
 	if err != "":
 		command_rejected.emit(err, c)
 		return err
+	apply_and_announce(c)
+	if net != null and net.is_host():
+		router.broadcast(c)
+	return ""
+
+## Apply an already-accepted command and tell the world and UI.
+func apply_and_announce(c: Dictionary) -> void:
 	var changed := Commands.apply(state, c)
 	if changed.has_area():
 		tiles_changed.emit(changed)
 		buildings_edited.emit()
 	command_applied.emit(c)
 	stats_changed.emit()
-	return ""
 
 func toggle_pause() -> void:
 	if state == null:

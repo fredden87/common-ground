@@ -114,7 +114,7 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
 - [x] **4.2 Lobby/handshake.** On connect, client sends name/colour + protocol version;
   host replies with player list + **full snapshot** (compressed with
   `var_to_bytes` + `compress`); version mismatch rejected with message.
-- [ ] **4.3 Command routing.** GameSession.submit → if host: validate/apply/broadcast;
+- [x] **4.3 Command routing.** GameSession.submit → if host: validate/apply/broadcast;
   if client: `rpc_id(1, "request_command")`. Host broadcasts `apply_command(seq, cmd)`
   reliable; clients apply in order; rejection feedback to the requester only.
 - [ ] **4.4 Simulation sync.** Host ticks; broadcasts tick deltas reliably; clients apply;
