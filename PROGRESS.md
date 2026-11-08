@@ -1,11 +1,11 @@
 # Progress
 
 ## Current status
-Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState` (serialisation + checksum), `Commands` (road_line, bulldoze_rect, zone_rect, dezone_rect) exist with tests. No gameplay/rendering yet.
+Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState` (serialisation + checksum), `Commands` (road_line, bulldoze_rect, zone_rect, dezone_rect, place_building) exist with tests. No gameplay/rendering yet.
 
 ## Next up
-- PLAN.md task 1.6 (place_building) — put it in a new `scripts/sim/cmd_build.gd`
-  (`CmdBuild`) and dispatch from `Commands`, like `CmdZone`.
+- PLAN.md task 1.7 (Utilities networks + power_line command). Power line command can go in
+  `CmdBuild` or a new `CmdNet`; utilities in `scripts/sim/utilities.gd`.
 
 ## Known issues
 - (none)
@@ -40,6 +40,9 @@ Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState
   Dezone is free and also removes grown R/C/I buildings it touches (service buildings stay).
   Per-command logic lives in `Cmd*` helper classes; `Commands` is the dispatcher and exposes
   shared helpers `check_funds`, `buildings_in`, `cmd_rect`, `rect_from_corners`, `line_path`.
+- place_building `{btype, x, y}` (top-left). Footprint must be in bounds, dry, free of
+  buildings/roads/lines, and orthogonally touch a road; pump must touch water. Clears trees
+  (+$1 each) and zones. Stores `owner` = player_id on the building (for "Built by").
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -50,3 +53,4 @@ Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState
 - 2026-11-08: 1.3 CityState done (6 tests). 64-bit RNG state stored as string because JSON numbers are doubles.
 - 2026-11-08: 1.4 Commands (road_line, bulldoze_rect) done (8 tests).
 - 2026-11-08: 1.5 zone_rect/dezone_rect done in `CmdZone` (5 tests).
+- 2026-11-08: 1.6 place_building done in `CmdBuild` (6 tests).

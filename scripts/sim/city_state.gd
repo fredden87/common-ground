@@ -4,7 +4,7 @@ extends RefCounted
 
 const VERSION: int = 1
 const BUILDING_INT_FIELDS: Array[String] = [
-	"id", "type", "zone", "level", "x", "y", "w", "h", "pop", "jobs", "abandoned_days",
+	"id", "type", "zone", "level", "x", "y", "w", "h", "pop", "jobs", "abandoned_days", "owner",
 ]
 
 var seed_value: int = 0
