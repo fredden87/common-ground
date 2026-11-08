@@ -97,7 +97,7 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
   hotkey, locked tools greyed with unlock requirement.
 - [x] **3.4 Info panel.** 🎨 Click a building → panel with type, level, residents/jobs,
   power/water status, happiness breakdown.
-- [ ] **3.5 Overlays.** 🎨 Toggleable heatmaps: power, water, happiness, land value,
+- [x] **3.5 Overlays.** 🎨 Toggleable heatmaps: power, water, happiness, land value,
   pollution, service coverage (tile colour overlay shader driven by an ImageTexture).
 - [ ] **3.6 Budget panel.** 🎨 Tax slider, income/expense breakdown, 24-month line chart.
 - [ ] **3.7 Notifications.** 🎨 Toasts (milestone reached, no power, bankrupt warning).

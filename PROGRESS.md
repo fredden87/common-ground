@@ -3,12 +3,14 @@
 ## Current status
 Phases 1 and 2 complete: full tested simulation and a playable-by-input 3D world (camera,
 terrain, roads, zones, buildings, tools, previews). `--demo` builds a grown city. Phase 3 under
-way: theme, HUD top bar, toolbar and building info panel exist, so every tool can be reached in-game.
+way: theme, HUD top bar, toolbar, building info panel and map overlays exist, so every tool can be reached in-game.
 
 ## Next up
-- PLAN.md task 3.5 (Overlays).
+- PLAN.md task 3.6 (Budget panel).
 
 ## Known issues
+- llvmpipe's shader compiler crashed (signal 11) when building shaders sampled a texture inside a helper function using a varying; inlining into fragment() fixed it. `tools/check.sh` doesn't render, so a shader crash can't fail the gate: always run a real screenshot after shader edits and confirm the "screenshot saved" line. Not tested on a real GPU.
+- Balance note for 6.5: in the demo, plant pollution makes nearby housing unhappy and most industry sits in the red; happiness 50 is the bare level-up threshold.
 - ToolController's Esc branch can't run in tests (needs a viewport); cancel() itself is tested.
 - Camera input (keys/mouse) is only verified through its maths in unit tests; there's no display here to drive real input. Check by hand when a display is available.
 - Perf (for 6.4): on a pathological full 128² map (10.7k buildings) `Utilities.recompute`
@@ -170,6 +172,11 @@ way: theme, HUD top bar, toolbar and building info panel exist, so every tool ca
   `InfoData` builds the text. `Happiness.breakdown()` duplicates `building_happiness()` as an
   itemised list (a tick-speed path stays allocation-light); a test requires they agree, so
   change both together. 4.8 should add "Built by" to `InfoData.rows`.
+- Overlays: `OverlayView` (main.tscn) + `OverlayData.pixels(state, mode)` (RGBA per tile).
+  Refreshes at most every 0.5 s and only while a mode is on. The same texture goes to both
+  building shaders (`overlay_tiles/overlay_strength/map_size_world`), because buildings cover
+  the ground under them. Keep overlay sampling inline in `fragment()` (see Known issues).
+- `tools/screenshot.sh` deletes the output first, so a crash can't pass on a stale file.
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -205,3 +212,4 @@ way: theme, HUD top bar, toolbar and building info panel exist, so every tool ca
 - 2026-11-08: 3.2 HUD done (8 tests) and shown with live demo stats. Freed the demo tests' shared session, which caused a leak message at exit.
 - 2026-11-08: 3.3 Toolbar done (7 tests), reviewed by screenshot; redrew the bulldoze icon.
 - 2026-11-08: 3.4 Info panel done (11 tests), shown on a live demo building.
+- 2026-11-08: 3.5 Overlays done (13 tests). First version was a ground plane that buildings hid, so buildings now take the colour themselves.
