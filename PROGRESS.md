@@ -5,7 +5,7 @@ Phase 1 (pure simulation) complete and tested. Phase 2 started: `GameSession` au
 the city, ticks it and routes commands; main scene starts a new game and has a `CameraRig`. `TerrainView` draws ground, water and trees. No roads/buildings rendered yet.
 
 ## Next up
-- PLAN.md task 2.5 (Tile picking).
+- PLAN.md task 2.6 (Tool system + input).
 
 ## Known issues
 - Camera input (keys/mouse) is only verified through its maths in unit tests; there's no display here to drive real input. Check by hand when a display is available.
@@ -119,6 +119,9 @@ the city, ticks it and routes commands; main scene starts a new game and has a `
   renders everything pale.
 - Look (main.tscn): AgX, white 8, procedural sky, sky-independent ambient 0.75, sun 2.6 warm
   with shadows to 900 units, SSAO, light glow, faint fog, saturation 1.08, contrast 1.08.
+- TilePicker (main.tscn): `hovered` tile, `NO_TILE` = (-1,-1), signal hovered_changed; returns
+  NO_TILE while the mouse is over any Control. `tile_center()` / `world_to_tile()` are the
+  shared coordinate helpers.
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -142,3 +145,4 @@ the city, ticks it and routes commands; main scene starts a new game and has a `
 - 2026-11-08: 2.2 CameraRig done (6 tests). Framing checked by screenshot with a temporary test ground (not committed).
 - 2026-11-08: 2.3 TerrainView done (6 tests). Screenshot review: softened harsh water normals and staircased shores, extended shadow range to 900 so trees cast shadows at normal zoom.
 - 2026-11-08: 2.4 Lighting & environment done (3 screenshot rounds). The washed-out first result was an sRGB/linear mistake in the palette and vertex colours, not the lighting.
+- 2026-11-08: 2.5 TilePicker + hover highlight done (6 tests), placement checked by screenshot with a forced tile.
