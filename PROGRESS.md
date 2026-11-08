@@ -1,17 +1,22 @@
 # Progress
 
 ## Current status
-Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState` (serialisation + checksum), `Commands` (road_line, bulldoze_rect, zone_rect, dezone_rect, place_building, power_line) `Utilities` (power/water networks) and `Demand` (RCI) exist with tests. No gameplay/rendering yet.
+Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState` (serialisation + checksum), `Commands` (road_line, bulldoze_rect, zone_rect, dezone_rect, place_building, power_line) `Utilities` (power/water networks) `Demand` (RCI), `Simulation.tick` (growth/level/abandon → delta) exist with tests. No gameplay/rendering yet.
 
 ## Next up
-- PLAN.md task 1.9 (Growth: `scripts/sim/simulation.gd` `tick(state, rng) -> delta`).
-  Call `Utilities.recompute` + `Demand.update` in the tick. Pick pop/jobs per level in Defs.
+- PLAN.md task 1.10 (Happiness, services, pollution, land value). Write per-building
+  `happiness` (int 0–100, already a building field, default 60) each tick — growth already
+  reads it (level-up ≥50, distress <15). Likely a new `scripts/sim/happiness.gd` called
+  from `Simulation.tick` before the passes; keep simulation.gd < 400 lines.
 
 ## Known issues
 - Perf (for 6.4): on a pathological full 128² map (10.7k buildings) `Utilities.recompute`
   ≈65 ms and `CityState.checksum()` ≈155 ms (JSON of every building). recompute runs after
   every command. Before 4.4 consider a cheaper checksum (grid MD5 + packed building fields)
   and caching per-building rect/indices.
+- Tick ≈10 ms with ~400 buildings (spawn-candidate scan of all tiles + recompute). Fine for
+  now; 6.4 target is < 8 ms on a full map.
+- Growth is fast (pop ≈1000 by day 90 with 4 plants, no water). Balance in 6.5.
 
 ## Decisions
 - Godot 4.7.2, GDScript, Forward+ renderer. No external assets; all procedural.
@@ -56,6 +61,18 @@ Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState
 - Demand: `Demand.compute_from(pop, jobs_c, jobs_i, tax)` is pure; `Demand.update(state)`
   writes stats population/jobs_c/jobs_i/demand_r/c/i (floats −1..1). Constants in Defs
   (WORKER_RATIO 0.6, R_SLACK 40, …). Empty city: R=+1, I≈+0.75, C=0. Tax: −0.04/point above 9%.
+- Simulation: `Simulation.tick(state)` uses/stores `state.rng_state` (no rng param).
+  Order: day+1 → distress/abandon/collapse → spawn → level → recompute (if changed) →
+  Demand.update. Spawn: zoned empty tile, road within 3, a powered 4-neighbour, global spare
+  power ≥ need; chance 0.15+0.7·demand; caps in Defs. Level-up: powered+watered+happiness≥50,
+  chance 0.25·demand. Distress (unpowered or happiness<15) 30 days → abandoned (pop/jobs 0);
+  abandoned 90 days → removed (zone stays). Grown buildings get a `seed` field for visuals.
+  pop/jobs = Defs.GROWN_CAPACITY[type][level] (full immediately).
+  Delta keys: day, money, rng_state(str), stats, history, unlocked, next_id, added[],
+  updated[] (full building dicts), removed[ids], cleared_trees[tile idx], dirty[x,y,w,h]|[].
+  Monthly economy hook goes in tick (1.11).
+- Building fields: id,type,zone,level,x,y,w,h,pop,jobs,abandoned,abandoned_days,
+  distress_days,happiness,owner(placed),seed(grown).
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -69,3 +86,4 @@ Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState
 - 2026-11-08: 1.6 place_building done in `CmdBuild` (6 tests).
 - 2026-11-08: 1.7 Utilities + power_line (`CmdNet`) done (7 tests). Replaced Callable-per-tile flood fill with inline check (79→65 ms on worst case).
 - 2026-11-08: 1.8 Demand done (6 tests).
+- 2026-11-08: 1.9 Growth/Simulation.tick done (6 tests). Manual run: demand self-balances near 0, growth stops at power capacity.

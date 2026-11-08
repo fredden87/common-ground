@@ -65,6 +65,30 @@ const MONTHS_PER_YEAR: int = 12
 const TICK_SECONDS: float = 0.5  ## real seconds per game day at 1× speed
 const SPEEDS: Array[int] = [0, 1, 2, 4]
 
+# --- Growth -------------------------------------------------------------------------
+const MAX_LEVEL: int = 3
+## Residents (RES) or jobs (COM/IND) per level; index = level.
+const GROWN_CAPACITY: Dictionary = {
+	BType.RES: [0, 6, 18, 45],
+	BType.COM: [0, 4, 12, 30],
+	BType.IND: [0, 8, 20, 40],
+}
+const SPAWN_CAP_BASE: int = 4          ## max new buildings per tick…
+const SPAWN_CAP_PER_POP: int = 400     ## …+1 per this many residents
+const SPAWN_CAP_MAX: int = 12
+const LEVEL_CAP_BASE: int = 2
+const LEVEL_CAP_PER_POP: int = 1000
+const LEVEL_CAP_MAX: int = 6
+const SPAWN_ATTEMPTS_PER_CAP: int = 3  ## random candidate picks per allowed spawn
+const SPAWN_CHANCE_MIN: float = 0.15   ## chance = MIN + demand × SCALE
+const SPAWN_CHANCE_SCALE: float = 0.7
+const LEVEL_CHANCE_SCALE: float = 0.25
+const LEVEL_MIN_HAPPINESS: int = 50
+const DEFAULT_HAPPINESS: int = 60
+const DISTRESS_HAPPINESS: int = 15     ## below this counts as distress
+const DISTRESS_DAYS_TO_ABANDON: int = 30
+const ABANDONED_DAYS_TO_COLLAPSE: int = 90
+
 # --- Demand ---------------------------------------------------------------------
 const WORKER_RATIO: float = 0.6        ## share of residents who want a job
 const R_SLACK: float = 40.0            ## spare housing demand before jobs exist
