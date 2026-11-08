@@ -203,8 +203,8 @@ budget, toasts, pause, settings, save slots). Single-player in play; `NetworkMan
   joined_server, join_failed(reason), server_lost, peer_joined/left. Up to 4 players = host + 3
   clients (PLAN said "max 4 clients"; DESIGN's "up to 4 friends" won). Tests run real ENet on
   loopback: each instance `bind(SceneMultiplayer.new())` and is pumped with `api.poll()`.
-  Never free the peer inside its own signal (`_go_offline_from_signal`). An
-  "ERROR: Couldn't create an ENet host" line in test output is the port-in-use test.
+  An "ERROR: Couldn't create an ENet host" line in test output is the port-in-use test.
+- Never free a Control from inside its own signal: use `call_deferred` for list rebuilds.
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -246,4 +246,5 @@ budget, toasts, pause, settings, save slots). Single-player in play; `NetworkMan
 - 2026-11-08: 3.8 Main menu + PlayerProfile done (9 tests); Host transition confirmed in the real scene.
 - 2026-11-08: 3.9 Pause menu and settings done (10 tests). Gate caught a crash on a malformed settings file; fixed.
 - 2026-11-08: 3.10 Save slots done (10 tests); replaced the quicksave slot; real load path confirmed in the running scene. Phase 3 complete.
-- 2026-11-08: 4.1 NetworkManager done (11 tests over loopback). Engine log flagged freeing the peer during its own signal; teardown is now deferred.
+- 2026-11-08: 4.1 NetworkManager done (11 tests over loopback). 
+- 2026-11-08: Correction: a "freed while emitting" engine error first blamed on 4.1 was really 3.10's Delete button freeing itself during its `pressed` signal. Fixed (rebuild deferred); the unneeded network deferral was removed; check.sh now fails on that error.

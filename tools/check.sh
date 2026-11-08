@@ -8,7 +8,7 @@ echo "== import =="
 echo "== unit tests =="
 "$GODOT" --headless --path . -s res://tests/run_tests.gd 2>&1 | tee /tmp/cg_tests.log
 test "${PIPESTATUS[0]}" -eq 0 || exit 1
-if grep -E "SCRIPT ERROR|Parse Error" /tmp/cg_tests.log; then
+if grep -E "SCRIPT ERROR|Parse Error|freed or unreferenced" /tmp/cg_tests.log; then
   echo "Script errors during unit tests"; exit 1
 fi
 echo "== boot smoke (main scene runs 120 frames) =="

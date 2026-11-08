@@ -96,7 +96,7 @@ func _on_delete_pressed(button: Button, save_name: String) -> void:
 		button.text = DELETE_CONFIRM
 		return
 	SaveSystem.delete_save(save_name, save_dir)
-	_rebuild()
+	_rebuild.call_deferred()  # rebuilding frees this button, which is still emitting `pressed`
 
 static func describe(entry: Dictionary) -> String:
 	return "%s\n%s · Pop %s" % [entry["name"], HudScript.format_day(int(entry["day"])),
