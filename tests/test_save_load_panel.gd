@@ -101,6 +101,7 @@ func test_delete_needs_two_presses() -> void:
 	assert_eq(r[0].delete_buttons[0].text, "Sure?")
 	r[0].delete_buttons[0].pressed.emit()
 	assert_eq(SaveSystem.list_saves(DIR).size(), 0)
+	r[0]._rebuild()  # deferred in the game; the runner has no frame to flush it
 	assert_eq(r[0].slot_buttons.size(), 0)
 	assert_true(r[0].get_node("%Empty").visible)
 	_done(r)

@@ -92,19 +92,6 @@ func shutdown() -> void:
 	api.multiplayer_peer.close()
 	api.multiplayer_peer = null
 
-## These signals are emitted by the peer itself, so freeing it now would pull it out from
-## under its own emission. It's released a moment later, unless it has been replaced by then.
-func _go_offline_from_signal() -> void:
-	_peers.clear()
-	state = State.OFFLINE
-	_release_peer.call_deferred(api.multiplayer_peer)
-
-func _release_peer(peer: MultiplayerPeer) -> void:
-	if peer != null:
-		peer.close()
-	if api != null and api.multiplayer_peer == peer:
-		api.multiplayer_peer = null
-
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_PREDELETE:
 		shutdown()
@@ -136,9 +123,9 @@ func _on_connected() -> void:
 	joined_server.emit()
 
 func _on_connection_failed() -> void:
-	_go_offline_from_signal()
+	shutdown()
 	join_failed.emit(MSG_JOIN_FAILED)
 
 func _on_server_disconnected() -> void:
-	_go_offline_from_signal()
+	shutdown()
 	server_lost.emit()
