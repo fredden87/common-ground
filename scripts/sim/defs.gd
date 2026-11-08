@@ -65,6 +65,16 @@ const MONTHS_PER_YEAR: int = 12
 const TICK_SECONDS: float = 0.5  ## real seconds per game day at 1× speed
 const SPEEDS: Array[int] = [0, 1, 2, 4]
 
+# --- Demand ---------------------------------------------------------------------
+const WORKER_RATIO: float = 0.6        ## share of residents who want a job
+const R_SLACK: float = 40.0            ## spare housing demand before jobs exist
+const C_PER_RESIDENT: float = 0.25     ## commercial jobs wanted per resident
+const C_PER_IND_JOB: float = 0.15      ## commercial jobs wanted per industrial job
+const I_PER_WORKER: float = 0.5        ## industrial jobs wanted per worker
+const I_BASE: float = 15.0
+const DEMAND_MIN_SCALE: float = 20.0
+const TAX_DEMAND_PER_POINT: float = 0.04  ## demand shift per tax % away from default
+
 # --- Utilities ---------------------------------------------------------------
 const POWER_PLANT_CAPACITY: int = 400
 const WATER_PUMP_CAPACITY: int = 500
