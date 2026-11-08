@@ -45,7 +45,7 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
   over N ticks; no power → no growth; deterministic for same seed.
 - [x] **1.10 Happiness, services, pollution, land value.** Coverage radii, per-building
   happiness, pollution from industry, land value. *Done when:* tests for coverage effect.
-- [ ] **1.11 Economy.** Monthly income/expenses, tax rate effect on demand/happiness,
+- [x] **1.11 Economy.** Monthly income/expenses, tax rate effect on demand/happiness,
   history arrays (last 24 months) for charts. *Done when:* tests for monthly balance.
 - [ ] **1.12 Milestones & unlocks.** Population thresholds unlock tools; state stores
   unlocked set; commands validate unlocks. *Done when:* tests.

@@ -1,12 +1,11 @@
 # Progress
 
 ## Current status
-Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState` (serialisation + checksum), `Commands` (road_line, bulldoze_rect, zone_rect, dezone_rect, place_building, power_line) `Utilities` (power/water networks) `Demand` (RCI), `Simulation.tick` (growth/level/abandon → delta), `Happiness` (coverage/pollution/land value) exist with tests. No gameplay/rendering yet.
+Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState` (serialisation + checksum), `Commands` (road_line, bulldoze_rect, zone_rect, dezone_rect, place_building, power_line) `Utilities` (power/water networks) `Demand` (RCI), `Simulation.tick` (growth/level/abandon → delta), `Happiness` (coverage/pollution/land value), `Economy` (monthly budget) exist with tests. No gameplay/rendering yet.
 
 ## Next up
-- PLAN.md task 1.11 (Economy: monthly income/expenses, history). Hook into
-  `Simulation.tick` when `state.day % Defs.DAYS_PER_MONTH == 0`; new `scripts/sim/economy.gd`.
-  Note tax already affects demand (Demand) and happiness (Happiness).
+- PLAN.md task 1.12 (Milestones & unlocks): state.unlocked (Array[String]) already exists
+  and is serialised + in the delta. Gate `place_building` btypes in `CmdBuild.validate`.
 
 ## Known issues
 - Perf (for 6.4): on a pathological full 128² map (10.7k buildings) `Utilities.recompute`
@@ -80,6 +79,12 @@ Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState
   Services other than parks need power to cover. Near-water mask is cached per Grid
   instance (static var) — if terrain ever turns into water later, invalidate it.
   Packed arrays passed into static funcs are mutated in place (tests rely on it).
+- Economy: `Economy.monthly()` runs inside the tick on day%30==0 (after Demand.update).
+  Taxes: pop×$20 + jobs×$25 × tax%/100 (int division). Upkeep in Defs.UPKEEP + roads $1/2
+  tiles + lines $1/5 tiles. stats.last_budget = breakdown dict; history keys money/income/
+  expenses/population (≤24 entries); stats.bankrupt_months / stats.bankrupt (bool).
+  `Economy.estimate()` for UI projections. Commands `set_tax {rate}` / `set_speed {speed}`
+  exist; host-only restriction is the net layer's job (4.4).
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -95,3 +100,4 @@ Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState
 - 2026-11-08: 1.8 Demand done (6 tests).
 - 2026-11-08: 1.9 Growth/Simulation.tick done (6 tests). Manual run: demand self-balances near 0, growth stops at power capacity.
 - 2026-11-08: 1.10 Happiness/services/pollution/land value done (6 tests). Inlined disc stamping + cached water mask: 21→6.5 ms per update.
+- 2026-11-08: 1.11 Economy done (7 tests) + set_tax/set_speed commands.
