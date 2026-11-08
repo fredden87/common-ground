@@ -67,6 +67,9 @@ const SPEEDS: Array[int] = [0, 1, 2, 4]
 const MAX_TICKS_PER_FRAME: int = 3  ## after a long frame, drop backlog instead of spiralling
 const DEFAULT_SEED: int = 20261108
 const LOCAL_PLAYER_ID: int = 1
+const PLAYER_COLORS: Array[Color] = [
+	Color("e8604c"), Color("f0b43c"), Color("4cc38a"), Color("46a6e8"), Color("9a78e6"), Color("e873b4"),
+]
 
 # --- Growth -------------------------------------------------------------------------
 const MAX_LEVEL: int = 3

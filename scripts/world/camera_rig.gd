@@ -6,6 +6,7 @@ extends Node3D
 const PITCH_MIN: float = deg_to_rad(20.0)
 const PITCH_MAX: float = deg_to_rad(82.0)
 const DISTANCE_MIN: float = 24.0
+const START_DISTANCE: float = 240.0
 const DISTANCE_MAX: float = 460.0
 const ZOOM_STEP: float = 1.12
 const KEY_PAN_SPEED: float = 0.9      ## fraction of camera distance per second
@@ -17,10 +18,12 @@ const DRAG_THRESHOLD: float = 4.0     ## pixels before RMB counts as a pan, not 
 
 @export var edge_scroll: bool = false
 
+var locked: bool = false  ## ignores the player, e.g. behind the main menu
+
 var target_focus: Vector3 = Vector3.ZERO
 var target_yaw: float = deg_to_rad(35.0)
 var target_pitch: float = deg_to_rad(48.0)
-var target_distance: float = 240.0
+var target_distance: float = START_DISTANCE
 var map_size_world: float = Defs.MAP_SIZE * Defs.TILE_SIZE
 
 var _yaw: float = target_yaw
@@ -66,6 +69,8 @@ func orbit(yaw_delta: float, pitch_delta: float) -> void:
 	target_pitch = clampf(target_pitch + pitch_delta, PITCH_MIN, PITCH_MAX)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if locked:
+		return
 	if event is InputEventMouseButton and event.pressed:
 		match event.button_index:
 			MOUSE_BUTTON_WHEEL_UP: zoom(-1.0)
@@ -108,6 +113,11 @@ func _edge_axes() -> Vector2:
 	return v
 
 func _process(delta: float) -> void:
+	if not locked:
+		_player_movement(delta)
+	step_smoothing(delta)
+
+func _player_movement(delta: float) -> void:
 	var axes := _keyboard_axes() + _edge_axes()
 	if axes != Vector2.ZERO:
 		pan(axes.limit_length(1.0) * KEY_PAN_SPEED * target_distance * delta)
@@ -115,7 +125,6 @@ func _process(delta: float) -> void:
 		orbit(-KEY_ROTATE_SPEED * delta, 0.0)
 	if Input.is_physical_key_pressed(KEY_E):
 		orbit(KEY_ROTATE_SPEED * delta, 0.0)
-	step_smoothing(delta)
 
 ## Ease the actual camera toward the targets (frame-rate independent).
 func step_smoothing(delta: float) -> void:
