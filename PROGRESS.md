@@ -2,10 +2,10 @@
 
 ## Current status
 Phase 1 (pure simulation) complete and tested. Phase 2 started: `GameSession` autoload owns
-the city, ticks it and routes commands; main scene starts a new game and has a `CameraRig`. `TerrainView` draws ground, water and trees; `RoadView` draws roads and power lines. `ZoneView` tints empty zoned land. No buildings rendered yet.
+the city, ticks it and routes commands; main scene starts a new game and has a `CameraRig`. `TerrainView` draws ground, water and trees; `RoadView` draws roads and power lines. `ZoneView` tints empty zoned land. `BuildingFactory` makes every building mesh, but nothing places them in the world until 2.11.
 
 ## Next up
-- PLAN.md task 2.10 (Procedural buildings).
+- PLAN.md task 2.11 (World sync: draw buildings from state via `BuildingFactory.mesh_for`, MultiMesh per (type, level, variant); variant from `b["seed"]`).
 
 ## Known issues
 - ToolController's Esc branch can't run in tests (needs a viewport); cancel() itself is tested.
@@ -139,6 +139,13 @@ the city, ticks it and routes commands; main scene starts a new game and has a `
   show just the tiles that would really be zoned. Ghosts use depth_test_disabled, at Y 0.3.
 - ZoneView (main.tscn): per-chunk quads for zoned tiles with no building, diffed against a
   snapshot like RoadView, at Y 0.05. Mesh vertex colours are 8-bit, so tests need a tolerance.
+- BuildingFactory.mesh_for(btype, level, variant): cached ArrayMesh centred on its footprint,
+  Y=0, surface 0 body + surface 1 glass (every current shape has glass). Placed buildings ignore level/variant, use (type,1,0). `glass_material()` is
+  shared: set its `night_amount` (0..1) in 5.1. Glass vertex alpha = lit at night.
+  Pieces: BuildingParts; placed shapes: BuildingsPlaced.
+- Winding: Godot front faces are clockwise from outside, so (b-a)×(c-a) must oppose the
+  normal. Don't paper over it with cull_disabled, which also flips the normals.
+- check.sh now fails on SCRIPT ERROR during unit tests, not only during boot.
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -167,3 +174,4 @@ the city, ticks it and routes commands; main scene starts a new game and has a `
 - 2026-11-08: 2.7 RoadView done (8 tests), shapes reviewed by screenshot with temporary roads.
 - 2026-11-08: 2.8 BuildPreview done (7 tests). Screenshot review: smaller sharper label, stronger invalid red, quieter grid, violet demolish colour (the violet itself was not re-screenshotted).
 - 2026-11-08: 2.9 ZoneView done (5 tests), reviewed by screenshot with all three zones.
+- 2026-11-08: 2.10 BuildingFactory done (8 tests). Screenshot review found windows culled on half the walls (winding), fixed at source incl. roofs and curbs. A bad typed-array ternary slipped past assertions, so the gate now scans unit-test output too.
