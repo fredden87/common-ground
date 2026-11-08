@@ -27,7 +27,7 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
   `{type, player_id, ...}`. Implement `road_line` (straight/L from a→b), `bulldoze_rect`.
   Costs deducted; insufficient funds rejected; water rejected; trees cleared.
   *Done when:* tests for valid/invalid road placement, costs, bulldoze refunds nothing.
-- [ ] **1.5 Zoning commands.** `zone_rect` (R/C/I, only within 3 tiles of a road, skips
+- [x] **1.5 Zoning commands.** `zone_rect` (R/C/I, only within 3 tiles of a road, skips
   occupied), `dezone_rect`. *Done when:* tests incl. road-distance rule.
 - [ ] **1.6 Placeable buildings.** `place_building` for power plant, water pump (adjacent
   to water), police, fire, clinic, school, park; footprint checks; must touch a road.
