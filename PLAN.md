@@ -39,7 +39,7 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
   unpowered deterministically.
 - [x] **1.8 Demand (RCI).** `demand.gd` computing R/C/I in −1..1 from pop, jobs, stats.
   *Done when:* tests for empty city (R positive), job surplus, etc.
-- [ ] **1.9 Growth.** `simulation.gd` `tick(state, rng)`: date advance; spawn/level/abandon
+- [x] **1.9 Growth.** `simulation.gd` `tick(state, rng)`: date advance; spawn/level/abandon
   buildings per DESIGN rules with a per-tick cap; returns a **delta** (changed tiles,
   buildings added/removed/updated, stats). *Done when:* test: zoned + road + power → grows
   over N ticks; no power → no growth; deterministic for same seed.

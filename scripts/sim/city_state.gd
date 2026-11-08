@@ -4,7 +4,7 @@ extends RefCounted
 
 const VERSION: int = 1
 const BUILDING_INT_FIELDS: Array[String] = [
-	"id", "type", "zone", "level", "x", "y", "w", "h", "pop", "jobs", "abandoned_days", "owner",
+	"id", "type", "zone", "level", "x", "y", "w", "h", "pop", "jobs", "abandoned", "abandoned_days", "distress_days", "happiness", "owner",
 ]
 
 var seed_value: int = 0
@@ -50,7 +50,8 @@ func add_building(btype: int, r: Rect2i, extra: Dictionary = {}) -> int:
 	var b: Dictionary = {
 		"id": id, "type": btype, "zone": Defs.ZONE_FOR_BTYPE.get(btype, Defs.Zone.NONE),
 		"level": 1, "x": r.position.x, "y": r.position.y, "w": r.size.x, "h": r.size.y,
-		"pop": 0, "jobs": 0, "abandoned_days": 0,
+		"pop": 0, "jobs": 0, "abandoned": 0, "abandoned_days": 0, "distress_days": 0,
+		"happiness": Defs.DEFAULT_HAPPINESS,
 	}
 	b.merge(extra, true)
 	buildings[id] = b
