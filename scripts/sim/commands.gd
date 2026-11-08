@@ -9,6 +9,7 @@ const BULLDOZE_RECT := "bulldoze_rect"  ## x, y, w, h
 const ZONE_RECT := "zone_rect"          ## x, y, w, h, zone (Defs.Zone R/C/I)
 const DEZONE_RECT := "dezone_rect"      ## x, y, w, h
 const PLACE_BUILDING := "place_building"  ## btype (Defs.BType), x, y (top-left)
+const POWER_LINE := "power_line"        ## ax, ay, bx, by, [vertical_first]
 
 static func validate(state: CityState, cmd: Dictionary) -> String:
 	match str(cmd.get("type", "")):
@@ -22,9 +23,18 @@ static func validate(state: CityState, cmd: Dictionary) -> String:
 			return CmdZone.validate_dezone(state, cmd)
 		PLACE_BUILDING:
 			return CmdBuild.validate(state, cmd)
+		POWER_LINE:
+			return CmdNet.validate(state, cmd)
 	return "Unknown command"
 
+## Utility networks are recomputed after every command so power/water flags are always
+## consistent on every peer.
 static func apply(state: CityState, cmd: Dictionary) -> Rect2i:
+	var changed := _apply_inner(state, cmd)
+	Utilities.recompute(state)
+	return changed
+
+static func _apply_inner(state: CityState, cmd: Dictionary) -> Rect2i:
 	match str(cmd.get("type", "")):
 		ROAD_LINE:
 			return _apply_road_line(state, cmd)
@@ -36,6 +46,8 @@ static func apply(state: CityState, cmd: Dictionary) -> Rect2i:
 			return CmdZone.apply_dezone(state, cmd)
 		PLACE_BUILDING:
 			return CmdBuild.apply(state, cmd)
+		POWER_LINE:
+			return CmdNet.apply(state, cmd)
 	return Rect2i()
 
 ## Total $ cost the command would charge right now (for previews and validation).
@@ -49,6 +61,8 @@ static func cost(state: CityState, cmd: Dictionary) -> int:
 			return CmdZone.zone_cost(state, cmd)
 		PLACE_BUILDING:
 			return CmdBuild.build_cost(state, cmd)
+		POWER_LINE:
+			return CmdNet.line_cost(state, cmd)
 	return 0
 
 ## validate + apply in one go; returns the reason on failure ("" on success).

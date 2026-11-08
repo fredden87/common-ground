@@ -32,7 +32,7 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
 - [x] **1.6 Placeable buildings.** `place_building` for power plant, water pump (adjacent
   to water), police, fire, clinic, school, park; footprint checks; must touch a road.
   *Done when:* tests for footprint overlap, road adjacency, pump-water rule.
-- [ ] **1.7 Utilities networks.** `utilities.gd`: flood-fill power from plants through
+- [x] **1.7 Utilities networks.** `utilities.gd`: flood-fill power from plants through
   roads/power lines/buildings (adjacency), capacity vs. demand; water likewise from pumps
   through roads (pipes under roads). Add `power_line` command. Recompute on change.
   *Done when:* tests: connected building powered, disconnected not, over-capacity → some

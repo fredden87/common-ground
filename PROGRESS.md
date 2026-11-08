@@ -1,14 +1,16 @@
 # Progress
 
 ## Current status
-Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState` (serialisation + checksum), `Commands` (road_line, bulldoze_rect, zone_rect, dezone_rect, place_building) exist with tests. No gameplay/rendering yet.
+Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState` (serialisation + checksum), `Commands` (road_line, bulldoze_rect, zone_rect, dezone_rect, place_building, power_line) and `Utilities` (power/water networks) exist with tests. No gameplay/rendering yet.
 
 ## Next up
-- PLAN.md task 1.7 (Utilities networks + power_line command). Power line command can go in
-  `CmdBuild` or a new `CmdNet`; utilities in `scripts/sim/utilities.gd`.
+- PLAN.md task 1.8 (Demand RCI) in `scripts/sim/demand.gd`.
 
 ## Known issues
-- (none)
+- Perf (for 6.4): on a pathological full 128² map (10.7k buildings) `Utilities.recompute`
+  ≈65 ms and `CityState.checksum()` ≈155 ms (JSON of every building). recompute runs after
+  every command. Before 4.4 consider a cheaper checksum (grid MD5 + packed building fields)
+  and caching per-building rect/indices.
 
 ## Decisions
 - Godot 4.7.2, GDScript, Forward+ renderer. No external assets; all procedural.
@@ -43,6 +45,13 @@ Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState
 - place_building `{btype, x, y}` (top-left). Footprint must be in bounds, dry, free of
   buildings/roads/lines, and orthogonally touch a road; pump must touch water. Clears trees
   (+$1 each) and zones. Stores `owner` = player_id on the building (for "Built by").
+- Utilities: `Commands.apply()` always ends with `Utilities.recompute(state)` (also call it in
+  the tick). Power conducts via roads, power lines and building tiles (4-adjacency) from
+  plants; road/line tiles of a live network get power=1 even with no spare capacity.
+  Water: only *powered* pumps; flows through ROAD tiles only; buildings must touch a
+  watered road. Capacity per network allocated oldest-id-first. Usage in
+  `Defs.POWER_USE_*`/`WATER_USE_*` (grown = base×level). Stats: power_capacity/used,
+  water_capacity/used. Parks use no power/water.
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -54,3 +63,4 @@ Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState
 - 2026-11-08: 1.4 Commands (road_line, bulldoze_rect) done (8 tests).
 - 2026-11-08: 1.5 zone_rect/dezone_rect done in `CmdZone` (5 tests).
 - 2026-11-08: 1.6 place_building done in `CmdBuild` (6 tests).
+- 2026-11-08: 1.7 Utilities + power_line (`CmdNet`) done (7 tests). Replaced Callable-per-tile flood fill with inline check (79→65 ms on worst case).
