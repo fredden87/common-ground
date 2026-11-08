@@ -26,7 +26,7 @@ func test_buckets_remove_last_moves_nothing() -> void:
 	assert_eq(b.size(), 1)
 
 func test_key_uses_level_and_seed_for_grown() -> void:
-	assert_eq(BuildingView.bucket_key(_b(1, Defs.BType.RES, 0, 0, {"level": 3, "seed": 6})), Vector3i(Defs.BType.RES, 3, 2))
+	assert_eq(BuildingView.bucket_key(_b(1, Defs.BType.RES, 0, 0, {"level": 3, "seed": 6})), Vector3i(Defs.BType.RES, 3, 6 % BuildingFactory.VARIANTS))
 
 func test_key_is_fixed_for_placed() -> void:
 	assert_eq(BuildingView.bucket_key(_b(1, Defs.BType.POLICE, 0, 0, {"level": 2, "seed": 3})), Vector3i(Defs.BType.POLICE, 1, 0))

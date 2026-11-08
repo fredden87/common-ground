@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3]
+[gd_scene load_steps=28 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/camera_rig.gd" id="2"]
@@ -20,6 +20,10 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="18"]
 [ext_resource type="PackedScene" path="res://scenes/ui/settings_panel.tscn" id="19"]
 [ext_resource type="PackedScene" path="res://scenes/ui/save_load_panel.tscn" id="20"]
+[ext_resource type="Script" path="res://scripts/world/world_look.gd" id="21"]
+[ext_resource type="Script" path="res://scripts/world/street_lights.gd" id="22"]
+[ext_resource type="Script" path="res://scripts/world/traffic_view.gd" id="23"]
+[ext_resource type="Script" path="res://scripts/world/ambient_view.gd" id="24"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
 sky_top_color = Color(0.32, 0.5, 0.74, 1)
@@ -42,18 +46,23 @@ tonemap_white = 8.0
 ssao_enabled = true
 ssao_radius = 3.0
 ssao_intensity = 2.0
+ssil_enabled = true
+ssil_radius = 6.0
+ssil_intensity = 1.1
 glow_enabled = true
-glow_intensity = 0.35
-glow_bloom = 0.04
-glow_hdr_threshold = 1.2
+glow_intensity = 0.55
+glow_bloom = 0.05
+glow_hdr_threshold = 1.05
 fog_enabled = true
-fog_light_color = Color(0.86, 0.76, 0.62, 1)
-fog_density = 0.00022
-fog_aerial_perspective = 0.4
+fog_light_color = Color(0.96, 0.72, 0.52, 1)
+fog_density = 0.00045
+fog_aerial_perspective = 0.3
 fog_sky_affect = 0.0
+fog_height = 30.0
+fog_height_density = 0.0018
 adjustment_enabled = true
-adjustment_contrast = 1.14
-adjustment_saturation = 1.16
+adjustment_contrast = 1.06
+adjustment_saturation = 1.08
 
 [node name="Main" type="Node3D"]
 script = ExtResource("1")
@@ -69,6 +78,15 @@ script = ExtResource("6")
 
 [node name="BuildingView" type="Node3D" parent="."]
 script = ExtResource("9")
+
+[node name="StreetLights" type="Node3D" parent="."]
+script = ExtResource("22")
+
+[node name="TrafficView" type="Node3D" parent="."]
+script = ExtResource("23")
+
+[node name="AmbientView" type="Node3D" parent="."]
+script = ExtResource("24")
 
 [node name="OverlayView" type="Node3D" parent="."]
 script = ExtResource("13")
@@ -94,6 +112,9 @@ shadow_bias = 0.08
 shadow_normal_bias = 1.5
 shadow_blur = 1.6
 directional_shadow_max_distance = 900.0
+
+[node name="WorldLook" type="Node" parent="."]
+script = ExtResource("21")
 
 [node name="CameraRig" type="Node3D" parent="."]
 script = ExtResource("2")
