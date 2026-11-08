@@ -6,6 +6,8 @@ extends RefCounted
 
 const ROAD_LINE := "road_line"          ## ax, ay, bx, by, [vertical_first]
 const BULLDOZE_RECT := "bulldoze_rect"  ## x, y, w, h
+const ZONE_RECT := "zone_rect"          ## x, y, w, h, zone (Defs.Zone R/C/I)
+const DEZONE_RECT := "dezone_rect"      ## x, y, w, h
 
 static func validate(state: CityState, cmd: Dictionary) -> String:
 	match str(cmd.get("type", "")):
@@ -13,6 +15,10 @@ static func validate(state: CityState, cmd: Dictionary) -> String:
 			return _validate_road_line(state, cmd)
 		BULLDOZE_RECT:
 			return _validate_bulldoze(state, cmd)
+		ZONE_RECT:
+			return CmdZone.validate_zone(state, cmd)
+		DEZONE_RECT:
+			return CmdZone.validate_dezone(state, cmd)
 	return "Unknown command"
 
 static func apply(state: CityState, cmd: Dictionary) -> Rect2i:
@@ -21,6 +27,10 @@ static func apply(state: CityState, cmd: Dictionary) -> Rect2i:
 			return _apply_road_line(state, cmd)
 		BULLDOZE_RECT:
 			return _apply_bulldoze(state, cmd)
+		ZONE_RECT:
+			return CmdZone.apply_zone(state, cmd)
+		DEZONE_RECT:
+			return CmdZone.apply_dezone(state, cmd)
 	return Rect2i()
 
 ## Total $ cost the command would charge right now (for previews and validation).
@@ -30,6 +40,8 @@ static func cost(state: CityState, cmd: Dictionary) -> int:
 			return _road_cost(state, road_path(cmd))
 		BULLDOZE_RECT:
 			return _bulldoze_cost(state, cmd_rect(cmd))
+		ZONE_RECT:
+			return CmdZone.zone_cost(state, cmd)
 	return 0
 
 ## validate + apply in one go; returns the reason on failure ("" on success).
@@ -78,7 +90,7 @@ static func _append_segment(out: Array[Vector2i], from: Vector2i, to: Vector2i) 
 			break
 		p += step
 
-static func _check_funds(state: CityState, c: int) -> String:
+static func check_funds(state: CityState, c: int) -> String:
 	return "" if c <= state.money else "Not enough money (need $%d)" % c
 
 # --- road_line -------------------------------------------------------------------
@@ -94,7 +106,7 @@ static func _validate_road_line(state: CityState, cmd: Dictionary) -> String:
 			return "Blocked by a building"
 	if _road_cost(state, path) == 0:
 		return "Road already there"
-	return _check_funds(state, _road_cost(state, path))
+	return check_funds(state, _road_cost(state, path))
 
 static func _road_cost(state: CityState, path: Array[Vector2i]) -> int:
 	var g := state.grid
@@ -126,7 +138,7 @@ static func _validate_bulldoze(state: CityState, cmd: Dictionary) -> String:
 		return "Out of bounds"
 	if not _has_anything(state, r):
 		return "Nothing to bulldoze"
-	return _check_funds(state, _bulldoze_cost(state, r))
+	return check_funds(state, _bulldoze_cost(state, r))
 
 static func _has_anything(state: CityState, r: Rect2i) -> bool:
 	var g := state.grid
@@ -138,7 +150,7 @@ static func _has_anything(state: CityState, r: Rect2i) -> bool:
 	return false
 
 ## Building ids touched by rect r.
-static func _buildings_in(state: CityState, r: Rect2i) -> Array[int]:
+static func buildings_in(state: CityState, r: Rect2i) -> Array[int]:
 	var ids: Array[int] = []
 	for y in range(r.position.y, r.end.y):
 		for x in range(r.position.x, r.end.x):
@@ -157,7 +169,7 @@ static func _bulldoze_cost(state: CityState, r: Rect2i) -> int:
 			if g.get_building(x, y) == 0 and (g.get_net(x, y) != Defs.Net.NONE \
 					or g.get_terrain(x, y) == Defs.Terrain.TREES):
 				tiles += 1
-	for id in _buildings_in(state, r):
+	for id in buildings_in(state, r):
 		var br := state.building_rect(id)
 		tiles += br.size.x * br.size.y
 	return tiles * Defs.COST_BULLDOZE
@@ -167,7 +179,7 @@ static func _apply_bulldoze(state: CityState, cmd: Dictionary) -> Rect2i:
 	var r := g.clip(cmd_rect(cmd))
 	state.money -= _bulldoze_cost(state, r)
 	var changed := r
-	for id in _buildings_in(state, r):
+	for id in buildings_in(state, r):
 		changed = changed.merge(state.remove_building(id))
 	for y in range(r.position.y, r.end.y):
 		for x in range(r.position.x, r.end.x):

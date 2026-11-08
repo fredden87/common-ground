@@ -1,11 +1,11 @@
 # Progress
 
 ## Current status
-Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState` (serialisation + checksum), `Commands` (road_line, bulldoze_rect) exist with tests. No gameplay/rendering yet.
+Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState` (serialisation + checksum), `Commands` (road_line, bulldoze_rect, zone_rect, dezone_rect) exist with tests. No gameplay/rendering yet.
 
 ## Next up
-- PLAN.md task 1.5 (zone_rect / dezone_rect) — add to `Commands` (split into
-  `scripts/sim/cmd_*.gd` helpers if commands.gd nears 400 lines; it's ~200 now).
+- PLAN.md task 1.6 (place_building) — put it in a new `scripts/sim/cmd_build.gd`
+  (`CmdBuild`) and dispatch from `Commands`, like `CmdZone`.
 
 ## Known issues
 - (none)
@@ -35,6 +35,11 @@ Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState
   Bulldoze: $2 per road/line/tree tile + $2 per footprint tile of every building touched;
   zone-only tiles are free; whole building removed if any of its tiles is in the rect.
   Roads clear zone & trees on their tiles; roads may overwrite power lines.
+- Zoning: Manhattan distance ≤3 to a road; skips road/line/water/building tiles and tiles
+  already that zone; trees may be zoned (growth clears them later). Rezoning charges $5.
+  Dezone is free and also removes grown R/C/I buildings it touches (service buildings stay).
+  Per-command logic lives in `Cmd*` helper classes; `Commands` is the dispatcher and exposes
+  shared helpers `check_funds`, `buildings_in`, `cmd_rect`, `rect_from_corners`, `line_path`.
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -44,3 +49,4 @@ Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState
 - 2026-11-08: 1.2 Rng & MapGen done (6 tests). First river version drifted diagonally across the map; added mean reversion.
 - 2026-11-08: 1.3 CityState done (6 tests). 64-bit RNG state stored as string because JSON numbers are doubles.
 - 2026-11-08: 1.4 Commands (road_line, bulldoze_rect) done (8 tests).
+- 2026-11-08: 1.5 zone_rect/dezone_rect done in `CmdZone` (5 tests).
