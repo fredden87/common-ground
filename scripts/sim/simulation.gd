@@ -20,6 +20,8 @@ static func tick(state: CityState) -> Dictionary:
 	if not (ctx["added"].is_empty() and ctx["updated"].is_empty() and ctx["removed"].is_empty()):
 		Utilities.recompute(state)
 	Demand.update(state)
+	if Economy.is_month_end(state):
+		Economy.monthly(state)
 	state.rng_state = rng.get_state()
 	return _make_delta(state, ctx)
 

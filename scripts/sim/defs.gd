@@ -132,6 +132,19 @@ const I_BASE: float = 15.0
 const DEMAND_MIN_SCALE: float = 20.0
 const TAX_DEMAND_PER_POINT: float = 0.04  ## demand shift per tax % away from default
 
+# --- Economy (monthly) ---------------------------------------------------------------
+const TAXABLE_PER_RESIDENT: int = 20    ## $ taxable income / resident / month
+const TAXABLE_PER_JOB: int = 25         ## $ taxable income / job / month
+const UPKEEP_ROAD_TILES_PER_DOLLAR: int = 2
+const UPKEEP_LINE_TILES_PER_DOLLAR: int = 5
+const UPKEEP: Dictionary = {
+	BType.POWER_PLANT: 300, BType.WATER_PUMP: 200, BType.POLICE: 150, BType.FIRE: 150,
+	BType.CLINIC: 200, BType.SCHOOL: 250, BType.PARK: 30,
+}
+const HISTORY_MONTHS: int = 24
+const BANKRUPT_THRESHOLD: int = -10000
+const BANKRUPT_MONTHS: int = 3
+
 # --- Utilities ---------------------------------------------------------------
 const POWER_PLANT_CAPACITY: int = 400
 const WATER_PUMP_CAPACITY: int = 500
