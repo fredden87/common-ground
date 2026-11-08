@@ -3,10 +3,10 @@
 ## Current status
 Phases 1 and 2 complete: full tested simulation and a playable-by-input 3D world (camera,
 terrain, roads, zones, buildings, tools, previews). `--demo` builds a grown city. Phase 3 under
-way: theme and HUD top bar exist; no toolbar yet, so service tools can't be reached in-game.
+way: theme, HUD top bar and toolbar exist, so every tool can be reached in-game.
 
 ## Next up
-- PLAN.md task 3.3 (Toolbar).
+- PLAN.md task 3.4 (Info panel).
 
 ## Known issues
 - ToolController's Esc branch can't run in tests (needs a viewport); cancel() itself is tested.
@@ -163,6 +163,9 @@ way: theme and HUD top bar exist; no toolbar yet, so service tools can't be reac
   test runner the tree never delivers `_ready`, so tests instantiate the scene and call
   `_ready()` themselves without adding it to the tree. HUD buttons use focus_mode none so
   Space stays pause.
+- Toolbar (scenes/ui/toolbar.tscn): buttons generated from `ToolbarData.groups()` (costs read
+  from Defs; a test ties hotkey labels to ToolController.HOTKEYS). Icons are `ToolIcons.draw`.
+  Lock state only recomputed when `state.unlocked` grows.
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -196,3 +199,4 @@ way: theme and HUD top bar exist; no toolbar yet, so service tools can't be reac
 - 2026-11-08: 2.12 DemoCity + `--demo` done (5 tests, sharing one build). Phase 2 complete.
 - 2026-11-08: 3.1 Theme + UiScale done (5 tests), reviewed with a temporary control gallery.
 - 2026-11-08: 3.2 HUD done (8 tests) and shown with live demo stats. Freed the demo tests' shared session, which caused a leak message at exit.
+- 2026-11-08: 3.3 Toolbar done (7 tests), reviewed by screenshot; redrew the bulldoze icon.

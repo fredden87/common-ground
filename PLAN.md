@@ -92,7 +92,7 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
   button states. UI scale setting.
 - [x] **3.2 HUD top bar.** 🎨 Money (green/red), population, date, speed buttons
   (pause/1×/2×/4×, Space toggles pause), RCI demand bars.
-- [ ] **3.3 Toolbar.** 🎨 Bottom toolbar with grouped tool buttons, procedural icons
+- [x] **3.3 Toolbar.** 🎨 Bottom toolbar with grouped tool buttons, procedural icons
   (drawn via `_draw` or simple SVG strings generated at runtime), tooltips with cost &
   hotkey, locked tools greyed with unlock requirement.
 - [ ] **3.4 Info panel.** 🎨 Click a building → panel with type, level, residents/jobs,
