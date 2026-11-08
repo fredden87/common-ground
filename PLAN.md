@@ -76,7 +76,7 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
   building footprint; red when invalid (with reason tooltip), cost label near cursor.
 - [x] **2.9 Zone overlay.** 🎨 Zoned-but-empty tiles shown as tinted soft squares (R green,
   C blue, I yellow).
-- [ ] **2.10 Procedural buildings.** 🎨 `building_factory.gd`: generates varied meshes per
+- [x] **2.10 Procedural buildings.** 🎨 `building_factory.gd`: generates varied meshes per
   zone & level (R: houses → townhouses → apartments; C: shops → offices → glass tower;
   I: sheds → factories with chimneys) from seed; window material with emission mask.
   Service buildings & power plant/pump with distinct recognisable shapes.

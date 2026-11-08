@@ -32,7 +32,6 @@ var _material: StandardMaterial3D
 
 func _ready() -> void:
 	_material = MeshUtil.vertex_color_material()
-	_material.cull_mode = BaseMaterial3D.CULL_DISABLED
 	GameSession.city_changed.connect(_on_city_changed)
 	GameSession.tiles_changed.connect(_on_tiles_changed)
 
@@ -124,7 +123,9 @@ static func build_chunk(g: Grid, chunk: Vector2i) -> ArrayMesh:
 static func _quad(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, n: Vector3, col: Color) -> void:
 	st.set_color(col)
 	st.set_normal(n)
-	for v in [a, b, c, a, c, d]:
+	# Godot's front faces are clockwise, i.e. the winding's cross product points inward.
+	var order: Array = [a, b, c, a, c, d] if (b - a).cross(c - a).dot(n) < 0.0 else [a, c, b, a, d, c]
+	for v in order:
 		st.add_vertex(v)
 
 static func _flat(st: SurfaceTool, r: Rect2, y: float, col: Color) -> void:
