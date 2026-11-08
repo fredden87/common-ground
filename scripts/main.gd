@@ -2,6 +2,8 @@ extends Node3D
 ## Entry point. Normally opens the menu over a demo city; `--demo` jumps straight to that
 ## city in-game and `--newgame` straight to an empty one.
 
+const SAVE_LOAD_SAVE: int = 0  ## SaveLoadPanel.Mode.SAVE; that scene has no class_name
+const SAVE_LOAD_LOAD: int = 1
 const DEMO_CAMERA_DISTANCE: float = 240.0
 const DEMO_FOCUS_SHIFT: float = 22.0
 const DEMO_PITCH_DEGREES: float = 40.0
@@ -23,17 +25,50 @@ func _wire_menus() -> void:
 	pause.settings_requested.connect(_open_settings)
 	pause.quit_requested.connect(_quit_to_menu)
 	$UI/MainMenu.settings_requested.connect(_open_settings)
+	$UI/MainMenu.load_requested.connect(_open_save_load.bind(SAVE_LOAD_LOAD))
+	pause.save_requested.connect(_open_save_load.bind(SAVE_LOAD_SAVE))
+	pause.load_requested.connect(_open_save_load.bind(SAVE_LOAD_LOAD))
+	var saves: Node = $UI/SaveLoadPanel
+	saves.closed.connect(_on_dialog_closed)
+	saves.saved.connect(_on_saved)
+	saves.loaded.connect(_on_loaded)
 	$UI/SettingsPanel.changed.connect(_apply_settings)
 	$UI/SettingsPanel.closed.connect(_on_settings_closed)
 
 func _open_settings() -> void:
-	# The pause menu would otherwise catch Esc too, while it's under the settings dialog.
-	$UI/PauseMenu.process_mode = Node.PROCESS_MODE_DISABLED
+	_cover_pause_menu()
 	$UI/SettingsPanel.open(GameSession.settings)
 
 func _on_settings_closed() -> void:
 	GameSession.settings.save()
+	_on_dialog_closed()
+
+## While a dialog is over it, the pause menu mustn't catch Esc or show through the panel.
+func _cover_pause_menu() -> void:
+	$UI/PauseMenu.process_mode = Node.PROCESS_MODE_DISABLED
+	$UI/PauseMenu.modulate.a = 0.0
+
+func _on_dialog_closed() -> void:
+	$UI/PauseMenu.modulate.a = 1.0
 	$UI/PauseMenu.process_mode = Node.PROCESS_MODE_DISABLED if _in_menu else Node.PROCESS_MODE_INHERIT
+	if not _in_menu:
+		$UI/PauseMenu.refresh_load()
+
+func _open_save_load(mode: int) -> void:
+	_cover_pause_menu()
+	var record: int = $UI/PauseMenu.resume_speed if mode == SAVE_LOAD_SAVE else -1
+	$UI/SaveLoadPanel.open(mode, record)
+
+func _on_saved(save_name: String) -> void:
+	$UI/Toasts._push(Notifier.toast("Saved \"%s\"." % save_name, Notifier.Kind.INFO))
+
+func _on_loaded() -> void:
+	if _in_menu:
+		_leave_menu()
+	else:
+		_on_dialog_closed()
+		$UI/PauseMenu.close_after_load()
+	_frame_whole_map()
 
 func _apply_settings() -> void:
 	var s: GameSettings = GameSession.settings
@@ -103,6 +138,11 @@ func _open_menu() -> void:
 	_in_menu = true
 
 func _on_host() -> void:
+	_leave_menu()
+	GameSession.new_game()
+	_frame_whole_map()
+
+func _leave_menu() -> void:
 	GameSession.profile.save()
 	_in_menu = false
 	$UI/MainMenu.visible = false
@@ -110,9 +150,10 @@ func _on_host() -> void:
 		n.process_mode = Node.PROCESS_MODE_INHERIT
 	for n: CanvasItem in [$UI/Hud, $UI/Toolbar, $UI/OverlayBar, $UI/Toasts]:
 		n.visible = true
-	GameSession.new_game()
+	($CameraRig as CameraRig).locked = false
+
+func _frame_whole_map() -> void:
 	var rig: CameraRig = $CameraRig
-	rig.locked = false
 	var world: float = Defs.MAP_SIZE * Defs.TILE_SIZE
 	rig.target_pitch = deg_to_rad(DEMO_PITCH_DEGREES)
 	rig.snap_to(Vector3(world * 0.5, 0.0, world * 0.5), CameraRig.START_DISTANCE)

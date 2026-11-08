@@ -65,4 +65,9 @@ static func format_money(n: int) -> String:
 	return ("-$" if n < 0 else "$") + format_number(absi(n))
 
 static func format_date(state: CityState) -> String:
-	return "%s %d, Year %d" % [MONTHS[state.month()], state.day_of_month() + 1, state.year() + 1]
+	return format_day(state.day)
+
+static func format_day(day: int) -> String:
+	var per_year: int = Defs.DAYS_PER_MONTH * Defs.MONTHS_PER_YEAR
+	var month: int = (day / Defs.DAYS_PER_MONTH) % Defs.MONTHS_PER_YEAR
+	return "%s %d, Year %d" % [MONTHS[month], day % Defs.DAYS_PER_MONTH + 1, day / per_year + 1]

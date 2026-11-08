@@ -105,7 +105,6 @@ func _pause() -> Array:
 	return [m, session]
 
 func _done(r: Array) -> void:
-	_rm(SaveSystem.path_for("quicksave", DIR))
 	r[0].free()
 	r[1].free()
 
@@ -134,29 +133,32 @@ func test_a_paused_game_stays_paused() -> void:
 	assert_eq(r[1].state.speed, 0)
 	_done(r)
 
-func test_save_then_load_restores_and_keeps_speed() -> void:
+func test_load_button_needs_a_save() -> void:
 	var r := _pause()
-	r[1].submit({"type": Commands.SET_SPEED, "speed": 2})
 	r[0].open()
-	assert_true(r[0].get_node("%Load").disabled, "nothing saved yet")
-	r[0].get_node("%Save").pressed.emit()
-	assert_eq(r[0].get_node("%Status").text, "City saved.")
+	assert_true(r[0].get_node("%Load").disabled)
+	r[1].save_game("one", DIR)
+	r[0].refresh_load()
 	assert_true(not r[0].get_node("%Load").disabled)
-	assert_eq(r[1].state.speed, 0, "saving doesn't unpause")
-	var money: int = r[1].state.money
-	r[1].state.money = 5
-	r[0].get_node("%Load").pressed.emit()
-	assert_eq(r[1].state.money, money)
-	assert_eq(r[1].state.speed, 2, "the save keeps the running speed")
-	assert_true(not r[0].visible)
+	SaveSystem.delete_save("one", DIR)
+	_done(r)
+
+func test_close_after_load_keeps_the_loaded_speed() -> void:
+	var r := _pause()
+	r[1].submit({"type": Commands.SET_SPEED, "speed": 4})
+	r[0].open()
+	r[0].close_after_load()
+	assert_eq(r[1].state.speed, 0, "doesn't reapply the old city's speed")
 	_done(r)
 
 func test_buttons_emit() -> void:
 	var r := _pause()
 	var got: Array = []
 	r[0].settings_requested.connect(func() -> void: got.append("s"))
+	r[0].save_requested.connect(func() -> void: got.append("v"))
 	r[0].quit_requested.connect(func() -> void: got.append("q"))
 	r[0].get_node("%Settings").pressed.emit()
+	r[0].get_node("%Save").pressed.emit()
 	r[0].get_node("%Quit").pressed.emit()
-	assert_eq(got, ["s", "q"])
+	assert_eq(got, ["s", "v", "q"])
 	_done(r)
