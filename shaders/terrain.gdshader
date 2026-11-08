@@ -7,8 +7,8 @@ uniform float map_size_world = 512.0;
 uniform float tile_size = 4.0;
 uniform bool show_grid = false;
 
-const vec3 GRASS_A = vec3(0.36, 0.52, 0.20);
-const vec3 GRASS_B = vec3(0.47, 0.58, 0.24);
+const vec3 GRASS_A = vec3(0.40, 0.55, 0.26);
+const vec3 GRASS_B = vec3(0.45, 0.58, 0.27);
 const vec3 GRASS_DRY = vec3(0.60, 0.61, 0.31);
 const vec3 SAND = vec3(0.78, 0.70, 0.50);
 const vec3 WATER_SHALLOW = vec3(0.20, 0.52, 0.56);
@@ -80,6 +80,9 @@ void fragment() {
 		float w = fwidth(d) * 1.2;
 		ALBEDO = mix(ALBEDO, vec3(1.0), (1.0 - smoothstep(0.03, 0.03 + w, d)) * 0.28);
 	}
+
+	// The palette above is authored in sRGB; lighting needs linear.
+	ALBEDO = pow(ALBEDO, vec3(2.2));
 
 	// Land beyond the buildable map recedes so the playable edge reads clearly.
 	vec2 outside = max(max(-p, p - vec2(map_size_world)), vec2(0.0));

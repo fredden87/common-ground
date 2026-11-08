@@ -45,5 +45,6 @@ static func blob(radius: float, height: float, segments: int = 8, rings: int = 4
 static func vertex_color_material() -> StandardMaterial3D:
 	var mat := StandardMaterial3D.new()
 	mat.vertex_color_use_as_albedo = true
+	mat.vertex_color_is_srgb = true
 	mat.roughness = 0.9
 	return mat
