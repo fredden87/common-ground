@@ -1,10 +1,11 @@
 # Progress
 
 ## Current status
-Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState` (serialisation + checksum) exist with tests. No gameplay/rendering yet.
+Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState` (serialisation + checksum), `Commands` (road_line, bulldoze_rect) exist with tests. No gameplay/rendering yet.
 
 ## Next up
-- PLAN.md task 1.4 (Command framework: road_line, bulldoze_rect).
+- PLAN.md task 1.5 (zone_rect / dezone_rect) — add to `Commands` (split into
+  `scripts/sim/cmd_*.gd` helpers if commands.gd nears 400 lines; it's ~200 now).
 
 ## Known issues
 - (none)
@@ -27,6 +28,13 @@ Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState
   int id. `to_dict()` is JSON-safe (layers base64, buildings as id-sorted list, rng_state as
   string). `checksum()` = md5 of canonical JSON (sorted keys, whole floats→int), so it
   matches after a JSON round-trip. Keep sim numbers ints where possible.
+- Commands: dict `{type, player_id, ...}` with int fields only (RPC/JSON-safe). Rects are
+  `x,y,w,h`; lines `ax,ay,bx,by,vertical_first` (L-shape: horizontal leg first by default).
+  `Commands.cost()` gives preview price; `try_apply()` = validate+apply. apply() returns the
+  dirty rect (grown by 1 for roads so neighbour road masks refresh).
+  Bulldoze: $2 per road/line/tree tile + $2 per footprint tile of every building touched;
+  zone-only tiles are free; whole building removed if any of its tiles is in the rect.
+  Roads clear zone & trees on their tiles; roads may overwrite power lines.
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -35,3 +43,4 @@ Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState
 - 2026-11-08: 1.1 Defs & Grid done (7 tests). Hardened test runner against broken test files; removed orphan `tests/test_zz_bad.gd.uid`.
 - 2026-11-08: 1.2 Rng & MapGen done (6 tests). First river version drifted diagonally across the map; added mean reversion.
 - 2026-11-08: 1.3 CityState done (6 tests). 64-bit RNG state stored as string because JSON numbers are doubles.
+- 2026-11-08: 1.4 Commands (road_line, bulldoze_rect) done (8 tests).
