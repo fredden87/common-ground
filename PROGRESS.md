@@ -1,21 +1,21 @@
 # Progress
 
 ## Current status
-Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState` (serialisation + checksum), `Commands` (road_line, bulldoze_rect, zone_rect, dezone_rect, place_building, power_line) `Utilities` (power/water networks) `Demand` (RCI), `Simulation.tick` (growth/level/abandon → delta) exist with tests. No gameplay/rendering yet.
+Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState` (serialisation + checksum), `Commands` (road_line, bulldoze_rect, zone_rect, dezone_rect, place_building, power_line) `Utilities` (power/water networks) `Demand` (RCI), `Simulation.tick` (growth/level/abandon → delta), `Happiness` (coverage/pollution/land value) exist with tests. No gameplay/rendering yet.
 
 ## Next up
-- PLAN.md task 1.10 (Happiness, services, pollution, land value). Write per-building
-  `happiness` (int 0–100, already a building field, default 60) each tick — growth already
-  reads it (level-up ≥50, distress <15). Likely a new `scripts/sim/happiness.gd` called
-  from `Simulation.tick` before the passes; keep simulation.gd < 400 lines.
+- PLAN.md task 1.11 (Economy: monthly income/expenses, history). Hook into
+  `Simulation.tick` when `state.day % Defs.DAYS_PER_MONTH == 0`; new `scripts/sim/economy.gd`.
+  Note tax already affects demand (Demand) and happiness (Happiness).
 
 ## Known issues
 - Perf (for 6.4): on a pathological full 128² map (10.7k buildings) `Utilities.recompute`
   ≈65 ms and `CityState.checksum()` ≈155 ms (JSON of every building). recompute runs after
   every command. Before 4.4 consider a cheaper checksum (grid MD5 + packed building fields)
   and caching per-building rect/indices.
-- Tick ≈10 ms with ~400 buildings (spawn-candidate scan of all tiles + recompute). Fine for
-  now; 6.4 target is < 8 ms on a full map.
+- Tick ≈17 ms with ~400 buildings (Happiness.update ≈6.5 ms, spawn-candidate scan of all
+  tiles, Utilities.recompute). 6.4 target is < 8 ms on a full map — consider running
+  Happiness every N days (deterministic on `day`) and incremental candidate lists.
 - Growth is fast (pop ≈1000 by day 90 with 4 plants, no water). Balance in 6.5.
 
 ## Decisions
@@ -73,6 +73,13 @@ Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState
   Monthly economy hook goes in tick (1.11).
 - Building fields: id,type,zone,level,x,y,w,h,pop,jobs,abandoned,abandoned_days,
   distress_days,happiness,owner(placed),seed(grown).
+- Happiness: `Happiness.update(state)` runs at the start of each tick: rebuilds derived
+  layers `state.coverage` (Defs.Cover bitmask), `state.pollution` (0–255),
+  `state.land_value` (0–100) — NOT serialised; call `Happiness.compute_layers()` after load
+  / on clients for overlays — and writes per-building `happiness` + stats.happiness (avg).
+  Services other than parks need power to cover. Near-water mask is cached per Grid
+  instance (static var) — if terrain ever turns into water later, invalidate it.
+  Packed arrays passed into static funcs are mutated in place (tests rely on it).
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -87,3 +94,4 @@ Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState
 - 2026-11-08: 1.7 Utilities + power_line (`CmdNet`) done (7 tests). Replaced Callable-per-tile flood fill with inline check (79→65 ms on worst case).
 - 2026-11-08: 1.8 Demand done (6 tests).
 - 2026-11-08: 1.9 Growth/Simulation.tick done (6 tests). Manual run: demand self-balances near 0, growth stops at power capacity.
+- 2026-11-08: 1.10 Happiness/services/pollution/land value done (6 tests). Inlined disc stamping + cached water mask: 21→6.5 ms per update.

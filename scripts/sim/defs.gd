@@ -89,6 +89,39 @@ const DISTRESS_HAPPINESS: int = 15     ## below this counts as distress
 const DISTRESS_DAYS_TO_ABANDON: int = 30
 const ABANDONED_DAYS_TO_COLLAPSE: int = 90
 
+# --- Happiness / services / pollution / land value -------------------------------
+## Coverage bitmask bits (CityState.coverage layer).
+enum Cover { POLICE = 1, FIRE = 2, CLINIC = 4, SCHOOL = 8, PARK = 16 }
+const SERVICE_COVER: Dictionary = {
+	BType.POLICE: Cover.POLICE, BType.FIRE: Cover.FIRE, BType.CLINIC: Cover.CLINIC,
+	BType.SCHOOL: Cover.SCHOOL, BType.PARK: Cover.PARK,
+}
+const SERVICE_RADIUS: Dictionary = {
+	BType.POLICE: 12, BType.FIRE: 12, BType.CLINIC: 10, BType.SCHOOL: 10, BType.PARK: 6,
+}
+const COVER_BONUS: Dictionary = {
+	Cover.POLICE: 8, Cover.FIRE: 6, Cover.CLINIC: 8, Cover.SCHOOL: 8, Cover.PARK: 10,
+}
+const HAPPINESS_BASE: int = 50
+const HAPPINESS_TAX_PER_POINT: int = 2   ## −2 per tax % above default (+2 per % below)
+const HAPPINESS_NO_POWER: int = 25
+const HAPPINESS_NO_WATER: int = 10
+const POLLUTION_HAPPINESS_DIV: int = 4   ## happiness −= pollution / DIV (halved for IND)
+## Pollution emitted at source; falls off linearly to 0 at radius.
+const POLLUTION_IND_PER_LEVEL: int = 30
+const POLLUTION_IND_RADIUS: int = 6
+const POLLUTION_PLANT: int = 120
+const POLLUTION_PLANT_RADIUS: int = 9
+const LAND_BASE: int = 30
+const LAND_PARK_BONUS: int = 25
+const LAND_COM_BONUS: int = 3            ## per commercial building within LAND_COM_RADIUS
+const LAND_COM_RADIUS: int = 4
+const LAND_COM_MAX: int = 15
+const LAND_WATER_BONUS: int = 15         ## within LAND_WATER_RADIUS of water
+const LAND_WATER_RADIUS: int = 3
+const LAND_COVER_BONUS: int = 4          ## per service type covering the tile
+const LAND_POLLUTION_DIV: int = 3
+
 # --- Demand ---------------------------------------------------------------------
 const WORKER_RATIO: float = 0.6        ## share of residents who want a job
 const R_SLACK: float = 40.0            ## spare housing demand before jobs exist
