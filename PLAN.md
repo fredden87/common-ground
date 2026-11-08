@@ -68,7 +68,7 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
   SSAO, glow, fog; DirectionalLight3D with soft shadows tuned for the map size.
   *Done when:* screenshot looks warm and clean, no shadow acne.
 - [x] **2.5 Tile picking.** Mouse ray → ground plane → tile coords; hover highlight quad.
-- [ ] **2.6 Tool system + input.** Tool state machine (none, road, zone R/C/I, dezone,
+- [x] **2.6 Tool system + input.** Tool state machine (none, road, zone R/C/I, dezone,
   bulldoze, power line, place X). Drag start/end, Esc cancels, RMB cancels. Hotkeys 1–9.
 - [ ] **2.7 Road rendering.** 🎨 Auto-tiled road meshes (end, straight, corner, T, cross)
   with lane markings & sidewalk, rebuilt per changed chunk (16×16 chunks).

@@ -5,9 +5,10 @@ Phase 1 (pure simulation) complete and tested. Phase 2 started: `GameSession` au
 the city, ticks it and routes commands; main scene starts a new game and has a `CameraRig`. `TerrainView` draws ground, water and trees. No roads/buildings rendered yet.
 
 ## Next up
-- PLAN.md task 2.6 (Tool system + input).
+- PLAN.md task 2.7 (Road rendering).
 
 ## Known issues
+- ToolController's Esc branch can't run in tests (needs a viewport); cancel() itself is tested.
 - Camera input (keys/mouse) is only verified through its maths in unit tests; there's no display here to drive real input. Check by hand when a display is available.
 - Perf (for 6.4): on a pathological full 128² map (10.7k buildings) `Utilities.recompute`
   ≈65 ms and `CityState.checksum()` ≈155 ms (JSON of every building). recompute runs after
@@ -122,6 +123,11 @@ the city, ticks it and routes commands; main scene starts a new game and has a `
 - TilePicker (main.tscn): `hovered` tile, `NO_TILE` = (-1,-1), signal hovered_changed; returns
   NO_TILE while the mouse is over any Control. `tile_center()` / `world_to_tile()` are the
   shared coordinate helpers.
+- ToolController (main.tscn): tool/btype state, `set_tool()`, `current_command()` (feeds 2.8
+  previews), signals tool_changed / drag_changed. Hotkeys: 1 road, 2/3/4 zone R/C/I, 5 dezone,
+  6 bulldoze, 7 power line, 8 plant, 9 pump; services need the toolbar (3.3). L-shapes take
+  the longer leg first. Placement centres the footprint on the cursor. Esc is only consumed
+  while a tool is active, leaving it free for the pause menu (3.9).
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -146,3 +152,4 @@ the city, ticks it and routes commands; main scene starts a new game and has a `
 - 2026-11-08: 2.3 TerrainView done (6 tests). Screenshot review: softened harsh water normals and staircased shores, extended shadow range to 900 so trees cast shadows at normal zoom.
 - 2026-11-08: 2.4 Lighting & environment done (3 screenshot rounds). The washed-out first result was an sRGB/linear mistake in the palette and vertex colours, not the lighting.
 - 2026-11-08: 2.5 TilePicker + hover highlight done (6 tests), placement checked by screenshot with a forced tile.
+- 2026-11-08: 2.6 ToolController done (9 tests driving it with real input events).
