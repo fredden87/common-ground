@@ -111,7 +111,7 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
 
 - [x] **4.1 NetworkManager autoload.** ENet host(port, max 4 clients)/join(ip, port),
   peer connect/disconnect signals, clean shutdown, errors surfaced to UI.
-- [ ] **4.2 Lobby/handshake.** On connect, client sends name/colour + protocol version;
+- [x] **4.2 Lobby/handshake.** On connect, client sends name/colour + protocol version;
   host replies with player list + **full snapshot** (compressed with
   `var_to_bytes` + `compress`); version mismatch rejected with message.
 - [ ] **4.3 Command routing.** GameSession.submit → if host: validate/apply/broadcast;

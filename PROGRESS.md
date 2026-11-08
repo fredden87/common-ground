@@ -2,10 +2,10 @@
 
 ## Current status
 Phases 1–3 complete: tested simulation, 3D world, full UI (menu, HUD, toolbar, info panel, overlays,
-budget, toasts, pause, settings, save slots). Single-player in play; `NetworkManager` can host and join, but nothing is sent over it yet.
+budget, toasts, pause, settings, save slots). Single-player in play; `NetworkManager` + `Lobby` connect peers and hand joiners the city; commands aren't routed yet.
 
 ## Next up
-- PLAN.md task 4.2 (Lobby/handshake). The main menu's Join button is still disabled until 4.10; Host is a local new game.
+- PLAN.md task 4.3 (Command routing). Clients still run their own ticks until 4.4. The main menu's Join button is disabled until 4.10.
 
 ## Known issues
 - llvmpipe's shader compiler crashed (signal 11) when building shaders sampled a texture inside a helper function using a varying; inlining into fragment() fixed it. `tools/check.sh` doesn't render, so a shader crash can't fail the gate: always run a real screenshot after shader edits and confirm the "screenshot saved" line. Not tested on a real GPU.
@@ -205,6 +205,16 @@ budget, toasts, pause, settings, save slots). Single-player in play; `NetworkMan
   loopback: each instance `bind(SceneMultiplayer.new())` and is pumped with `api.poll()`.
   An "ERROR: Couldn't create an ENet host" line in test output is the port-in-use test.
 - Never free a Control from inside its own signal: use `call_deferred` for list rebuilds.
+- Net messages: `NetworkManager.send(peer, dict, reliable)` / signal message_received(from, dict),
+  raw packets via SceneMultiplayer.send_bytes (no RPC paths, so several peers can share a test
+  process; bytes_to_var never decodes objects). Treat every field as untrusted and check its
+  type before comparing (an int `type` used to crash the handler). Test APIs need
+  `root_path = ^"/root"`. `kick_after_flush` uses peer_disconnect_later: a plain disconnect drops
+  queued packets.
+- Lobby (`GameSession.lobby`): hello → welcome {players, snapshot, size} (var_to_bytes + zstd) or
+  reject; player_joined/left broadcasts. `players` = id -> {name, color}; colour clashes get the next
+  free one. Bump `Defs.PROTOCOL_VERSION` on incompatible changes. Snapshots go through
+  `SaveSystem.city_from_dict` (validated) and `GameSession.install_city`.
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -248,3 +258,4 @@ budget, toasts, pause, settings, save slots). Single-player in play; `NetworkMan
 - 2026-11-08: 3.10 Save slots done (10 tests); replaced the quicksave slot; real load path confirmed in the running scene. Phase 3 complete.
 - 2026-11-08: 4.1 NetworkManager done (11 tests over loopback). 
 - 2026-11-08: Correction: a "freed while emitting" engine error first blamed on 4.1 was really 3.10's Delete button freeing itself during its `pressed` signal. Fixed (rebuild deferred); the unneeded network deferral was removed; check.sh now fails on that error.
+- 2026-11-08: 4.2 Lobby handshake done (9 tests over loopback). Found: crash on non-string message type, and rejection messages lost to an immediate disconnect.
