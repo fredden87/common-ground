@@ -140,7 +140,7 @@ the city, ticks it and routes commands; main scene starts a new game and has a `
 - ZoneView (main.tscn): per-chunk quads for zoned tiles with no building, diffed against a
   snapshot like RoadView, at Y 0.05. Mesh vertex colours are 8-bit, so tests need a tolerance.
 - BuildingFactory.mesh_for(btype, level, variant): cached ArrayMesh centred on its footprint,
-  Y=0, surface 0 body + surface 1 glass (every current shape has glass). Placed buildings ignore level/variant, use (type,1,0). `glass_material()` is
+  Y=0, surface 0 body + surface 1 glass (the park has no glass surface, so check get_surface_count()). Placed buildings ignore level/variant, use (type,1,0). `glass_material()` is
   shared: set its `night_amount` (0..1) in 5.1. Glass vertex alpha = lit at night.
   Pieces: BuildingParts; placed shapes: BuildingsPlaced.
 - Winding: Godot front faces are clockwise from outside, so (b-a)×(c-a) must oppose the
