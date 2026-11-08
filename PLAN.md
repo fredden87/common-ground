@@ -11,7 +11,7 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
 
 ## Phase 1 — Simulation core (pure, headless, tested)
 
-- [ ] **1.1 Defs & Grid.** `scripts/sim/defs.gd` (tile types, zone types, costs, map size
+- [x] **1.1 Defs & Grid.** `scripts/sim/defs.gd` (tile types, zone types, costs, map size
   128, building footprints) and `grid.gd` (typed packed arrays per layer: terrain, road,
   zone, building_id, power, water; `in_bounds`, `get/set`, neighbours).
   *Done when:* tests cover bounds, set/get, neighbours.
