@@ -1,6 +1,8 @@
 extends PanelContainer
 ## Top bar: money, population, date, game speed and RCI demand.
 
+signal budget_pressed
+
 const COL_MONEY := Color("8fe39a")
 const COL_DEBT := Color("ff8a7a")
 const MONTHS: Array[String] = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -26,6 +28,7 @@ func _ready() -> void:
 	for speed: int in _speed_buttons:
 		var button: Button = _speed_buttons[speed]
 		button.pressed.connect(_on_speed_pressed.bind(speed))
+	%Budget.pressed.connect(budget_pressed.emit)
 	refresh()
 
 func _on_speed_pressed(speed: int) -> void:
