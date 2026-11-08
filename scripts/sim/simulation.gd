@@ -12,6 +12,8 @@ static func tick(state: CityState) -> Dictionary:
 	rng.set_state(state.rng_state)
 	var ctx := {"added": {}, "updated": {}, "removed": [], "cleared_trees": [], "dirty": Rect2i()}
 	state.day += 1
+	for id in Happiness.update(state):
+		ctx["updated"][id] = true
 	_distress_pass(state, ctx)
 	_spawn_pass(state, rng, ctx)
 	_level_pass(state, rng, ctx)

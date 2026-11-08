@@ -43,7 +43,7 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
   buildings per DESIGN rules with a per-tick cap; returns a **delta** (changed tiles,
   buildings added/removed/updated, stats). *Done when:* test: zoned + road + power → grows
   over N ticks; no power → no growth; deterministic for same seed.
-- [ ] **1.10 Happiness, services, pollution, land value.** Coverage radii, per-building
+- [x] **1.10 Happiness, services, pollution, land value.** Coverage radii, per-building
   happiness, pollution from industry, land value. *Done when:* tests for coverage effect.
 - [ ] **1.11 Economy.** Monthly income/expenses, tax rate effect on demand/happiness,
   history arrays (last 24 months) for charts. *Done when:* tests for monthly balance.

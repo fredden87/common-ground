@@ -20,6 +20,10 @@ var stats: Dictionary = {}    ## derived numbers (population, jobs, demand…)
 var history: Dictionary = {}  ## name -> Array of monthly values
 var unlocked: Array[String] = []
 var rng_state: int = 0
+## Derived per-tile layers (not serialised; rebuilt by Happiness.compute_layers).
+var coverage := PackedByteArray()    ## Defs.Cover bitmask
+var pollution := PackedByteArray()   ## 0..255
+var land_value := PackedByteArray()  ## 0..100
 
 ## A fresh city on a generated map.
 static func create(seed_v: int, w: int = Defs.MAP_SIZE, h: int = Defs.MAP_SIZE) -> CityState:
