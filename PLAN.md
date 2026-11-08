@@ -61,7 +61,7 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
   (local path for now), signals. Register in `project.godot`. Boot smoke still clean.
 - [x] **2.2 Camera rig.** 🎨 Orbit/pan/zoom (WASD/arrows, mouse drag MMB/RMB, wheel zoom,
   Q/E rotate, edge scroll toggle), smooth interpolation, clamped to map.
-- [ ] **2.3 Terrain rendering.** 🎨 Ground mesh with grass shader (subtle noise variation
+- [x] **2.3 Terrain rendering.** 🎨 Ground mesh with grass shader (subtle noise variation
   + optional grid lines when a tool is active), water tiles with animated water shader,
   trees via MultiMesh (2–3 procedural tree shapes, random scale/rotation).
 - [ ] **2.4 Lighting & environment baseline.** 🎨 WorldEnvironment: procedural sky, AgX,
