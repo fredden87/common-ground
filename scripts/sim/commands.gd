@@ -8,6 +8,7 @@ const ROAD_LINE := "road_line"          ## ax, ay, bx, by, [vertical_first]
 const BULLDOZE_RECT := "bulldoze_rect"  ## x, y, w, h
 const ZONE_RECT := "zone_rect"          ## x, y, w, h, zone (Defs.Zone R/C/I)
 const DEZONE_RECT := "dezone_rect"      ## x, y, w, h
+const PLACE_BUILDING := "place_building"  ## btype (Defs.BType), x, y (top-left)
 
 static func validate(state: CityState, cmd: Dictionary) -> String:
 	match str(cmd.get("type", "")):
@@ -19,6 +20,8 @@ static func validate(state: CityState, cmd: Dictionary) -> String:
 			return CmdZone.validate_zone(state, cmd)
 		DEZONE_RECT:
 			return CmdZone.validate_dezone(state, cmd)
+		PLACE_BUILDING:
+			return CmdBuild.validate(state, cmd)
 	return "Unknown command"
 
 static func apply(state: CityState, cmd: Dictionary) -> Rect2i:
@@ -31,6 +34,8 @@ static func apply(state: CityState, cmd: Dictionary) -> Rect2i:
 			return CmdZone.apply_zone(state, cmd)
 		DEZONE_RECT:
 			return CmdZone.apply_dezone(state, cmd)
+		PLACE_BUILDING:
+			return CmdBuild.apply(state, cmd)
 	return Rect2i()
 
 ## Total $ cost the command would charge right now (for previews and validation).
@@ -42,6 +47,8 @@ static func cost(state: CityState, cmd: Dictionary) -> int:
 			return _bulldoze_cost(state, cmd_rect(cmd))
 		ZONE_RECT:
 			return CmdZone.zone_cost(state, cmd)
+		PLACE_BUILDING:
+			return CmdBuild.build_cost(state, cmd)
 	return 0
 
 ## validate + apply in one go; returns the reason on failure ("" on success).
