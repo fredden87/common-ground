@@ -82,7 +82,7 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
   Service buildings & power plant/pump with distinct recognisable shapes.
 - [x] **2.11 World sync from signals.** World updates only changed chunks/buildings on
   `tiles_changed` / delta signals; no full rebuilds per tick. Abandoned buildings greyed.
-- [ ] **2.12 Demo city.** `--demo` user arg (see `tools/screenshot.sh`) generates a
+- [x] **2.12 Demo city.** `--demo` user arg (see `tools/screenshot.sh`) generates a
   representative grown city via commands + fast ticks, and frames the camera nicely.
   Used for all later screenshots. 🎨
 
