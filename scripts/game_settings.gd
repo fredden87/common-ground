@@ -26,6 +26,8 @@ static func features(q: int) -> Dictionary:
 		"shadows": q >= Quality.MEDIUM,
 		"glow": q >= Quality.MEDIUM,
 		"ssao": q >= Quality.HIGH,
+		"ssil": q >= Quality.HIGH,
+		"dof": q >= Quality.HIGH,
 	}
 
 static func apply_quality(q: int, env: Environment, sun: DirectionalLight3D) -> void:
@@ -33,6 +35,7 @@ static func apply_quality(q: int, env: Environment, sun: DirectionalLight3D) -> 
 	sun.shadow_enabled = f["shadows"]
 	env.glow_enabled = f["glow"]
 	env.ssao_enabled = f["ssao"]
+	env.ssil_enabled = f["ssil"]
 
 func save(path: String = DEFAULT_PATH) -> bool:
 	var file := FileAccess.open(path, FileAccess.WRITE)

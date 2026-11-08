@@ -21,6 +21,12 @@ func count_in(key: Variant) -> int:
 func ids_in(key: Variant) -> Array:
 	return _slots.get(key, [])
 
+## Which slot id currently occupies; −1 if it isn't tracked.
+func slot_of(id: int) -> int:
+	if not _where.has(id):
+		return -1
+	return (_slots[_where[id]] as Array).find(id)
+
 func ids() -> Array:
 	return _where.keys()
 
