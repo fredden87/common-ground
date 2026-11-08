@@ -129,3 +129,16 @@ func duplicate_grid() -> Grid:
 	g.power = power.duplicate()
 	g.water = water.duplicate()
 	return g
+
+## Stable hex digest of every layer (MD5; order fixed).
+func checksum() -> String:
+	var ctx := HashingContext.new()
+	ctx.start(HashingContext.HASH_MD5)
+	ctx.update(PackedInt32Array([width, height]).to_byte_array())
+	ctx.update(terrain)
+	ctx.update(net)
+	ctx.update(zone)
+	ctx.update(building.to_byte_array())
+	ctx.update(power)
+	ctx.update(water)
+	return ctx.finish().hex_encode()
