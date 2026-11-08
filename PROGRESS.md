@@ -2,10 +2,10 @@
 
 ## Current status
 Phase 1 (pure simulation) complete and tested. Phase 2 started: `GameSession` autoload owns
-the city, ticks it and routes commands; main scene starts a new game and has a `CameraRig`. No terrain/buildings rendered yet.
+the city, ticks it and routes commands; main scene starts a new game and has a `CameraRig`. `TerrainView` draws ground, water and trees. No roads/buildings rendered yet.
 
 ## Next up
-- PLAN.md task 2.3 (Terrain rendering).
+- PLAN.md task 2.4 (Lighting & environment).
 
 ## Known issues
 - Camera input (keys/mouse) is only verified through its maths in unit tests; there's no display here to drive real input. Check by hand when a display is available.
@@ -108,6 +108,12 @@ the city, ticks it and routes commands; main scene starts a new game and has a `
   distance)` for framing, `edge_scroll` export is off by default (settings toggle in 3.9).
   RMB under 4 px of travel is deliberately not a pan so 2.6 can treat it as "cancel".
   Uses `_unhandled_input`, so UI gets input first.
+- TerrainView: single plane (5× map size) + shaders/terrain.gdshader; RG8 per-tile data texture
+  (R water, G shore distance), built once per city because water never changes. Trees: 3
+  MultiMesh variants, placement hashed from city seed + tile; rebuilt only if a changed rect
+  really altered a tree tile. `set_grid_visible(bool)` for 2.6. Water visually rounds tile
+  corners a little, so its drawn edge isn't exactly the tile edge.
+  `MeshUtil.add(st, primitive, xform, color)` composes vertex-coloured meshes (use in 2.10).
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -129,3 +135,4 @@ the city, ticks it and routes commands; main scene starts a new game and has a `
 - 2026-11-08: 1.14 SaveSystem done (4 tests). Phase 1 complete, 81 tests.
 - 2026-11-08: 2.1 GameSession done (8 tests); confirmed the autoload ticks in the real main scene (day 5 after 400 frames).
 - 2026-11-08: 2.2 CameraRig done (6 tests). Framing checked by screenshot with a temporary test ground (not committed).
+- 2026-11-08: 2.3 TerrainView done (6 tests). Screenshot review: softened harsh water normals and staircased shores, extended shadow range to 900 so trees cast shadows at normal zoom.
