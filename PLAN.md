@@ -59,7 +59,7 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
 
 - [x] **2.1 GameSession autoload.** Owns CityState, timer-driven ticks by speed, `submit()`
   (local path for now), signals. Register in `project.godot`. Boot smoke still clean.
-- [ ] **2.2 Camera rig.** 🎨 Orbit/pan/zoom (WASD/arrows, mouse drag MMB/RMB, wheel zoom,
+- [x] **2.2 Camera rig.** 🎨 Orbit/pan/zoom (WASD/arrows, mouse drag MMB/RMB, wheel zoom,
   Q/E rotate, edge scroll toggle), smooth interpolation, clamped to map.
 - [ ] **2.3 Terrain rendering.** 🎨 Ground mesh with grass shader (subtle noise variation
   + optional grid lines when a tool is active), water tiles with animated water shader,

@@ -2,12 +2,13 @@
 
 ## Current status
 Phase 1 (pure simulation) complete and tested. Phase 2 started: `GameSession` autoload owns
-the city, ticks it and routes commands; main scene starts a new game. No rendering yet.
+the city, ticks it and routes commands; main scene starts a new game and has a `CameraRig`. No terrain/buildings rendered yet.
 
 ## Next up
-- PLAN.md task 2.2 (Camera rig).
+- PLAN.md task 2.3 (Terrain rendering).
 
 ## Known issues
+- Camera input (keys/mouse) is only verified through its maths in unit tests; there's no display here to drive real input. Check by hand when a display is available.
 - Perf (for 6.4): on a pathological full 128² map (10.7k buildings) `Utilities.recompute`
   ≈65 ms and `CityState.checksum()` ≈155 ms (JSON of every building). recompute runs after
   every command. Before 4.4 consider a cheaper checksum (grid MD5 + packed building fields)
@@ -102,6 +103,11 @@ the city, ticks it and routes commands; main scene starts a new game. No renderi
   command_applied, command_rejected(reason, cmd), milestone_reached(name). At most
   Defs.MAX_TICKS_PER_FRAME ticks per frame, excess backlog dropped. Tests instantiate the
   script directly (`load(...).new()`), so they don't touch the autoload.
+- World coords: tile (x,y) spans world x..x+4, z = y..y+4; ground at Y=0; map is 512×512.
+- CameraRig (in main.tscn, child Camera3D fov 40): rig position = focus. `snap_to(focus,
+  distance)` for framing, `edge_scroll` export is off by default (settings toggle in 3.9).
+  RMB under 4 px of travel is deliberately not a pan so 2.6 can treat it as "cancel".
+  Uses `_unhandled_input`, so UI gets input first.
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -122,3 +128,4 @@ the city, ticks it and routes commands; main scene starts a new game. No renderi
 - 2026-11-08: 1.13 apply_delta done (3 tests). Mirror test found a real desync: abandoned_days never entered the delta; fixed.
 - 2026-11-08: 1.14 SaveSystem done (4 tests). Phase 1 complete, 81 tests.
 - 2026-11-08: 2.1 GameSession done (8 tests); confirmed the autoload ticks in the real main scene (day 5 after 400 frames).
+- 2026-11-08: 2.2 CameraRig done (6 tests). Framing checked by screenshot with a temporary test ground (not committed).
