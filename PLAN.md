@@ -49,7 +49,7 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
   history arrays (last 24 months) for charts. *Done when:* tests for monthly balance.
 - [x] **1.12 Milestones & unlocks.** Population thresholds unlock tools; state stores
   unlocked set; commands validate unlocks. *Done when:* tests.
-- [ ] **1.13 Delta apply.** `apply_delta(state, delta)` so clients can mirror host
+- [x] **1.13 Delta apply.** `apply_delta(state, delta)` so clients can mirror host
   results exactly. *Done when:* test: host state after tick == client state after delta
   (checksums equal) across 200 ticks with random commands.
 - [ ] **1.14 Save/Load.** `save_system.gd`: write/read `user://saves/*.json` with version

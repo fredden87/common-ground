@@ -68,6 +68,8 @@ static func _distress_pass(state: CityState, ctx: Dictionary) -> void:
 				_touch(ctx, state.remove_building(id))
 				ctx["removed"].append(id)
 				ctx["updated"].erase(id)
+			else:
+				ctx["updated"][id] = true  # abandoned_days must reach clients
 			continue
 		var distressed: bool = not g.is_powered(int(b["x"]), int(b["y"])) \
 				or int(b["happiness"]) < Defs.DISTRESS_HAPPINESS
@@ -167,6 +169,33 @@ static func _level_pass(state: CityState, rng: Rng, ctx: Dictionary) -> void:
 		done += 1
 
 # --- Delta ---------------------------------------------------------------------
+## Mirror a host tick on a client. Removals run first: a tile freed by a collapse can
+## be regrown in the same tick. Stats are set last so they match the host exactly.
+static func apply_delta(state: CityState, delta: Dictionary) -> void:
+	var g := state.grid
+	for id in delta["removed"]:
+		state.remove_building(int(id))
+	for raw in delta["added"]:
+		var b: Dictionary = (raw as Dictionary).duplicate(true)
+		var id: int = int(b["id"])
+		state.buildings[id] = b
+		for y in range(int(b["y"]), int(b["y"]) + int(b["h"])):
+			for x in range(int(b["x"]), int(b["x"]) + int(b["w"])):
+				g.set_building(x, y, id)
+	for raw in delta["updated"]:
+		var b: Dictionary = (raw as Dictionary).duplicate(true)
+		state.buildings[int(b["id"])] = b
+	for i in delta["cleared_trees"]:
+		g.terrain[int(i)] = Defs.Terrain.GRASS
+	state.day = int(delta["day"])
+	state.money = int(delta["money"])
+	state.next_id = int(delta["next_id"])
+	state.rng_state = str(delta["rng_state"]).to_int()
+	state.unlocked.assign(delta["unlocked"])
+	state.history = (delta["history"] as Dictionary).duplicate(true)
+	Utilities.recompute(state)
+	state.stats = (delta["stats"] as Dictionary).duplicate(true)
+
 static func _make_delta(state: CityState, ctx: Dictionary) -> Dictionary:
 	var added: Array = []
 	for id in ctx["added"]:

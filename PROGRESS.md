@@ -4,11 +4,7 @@
 Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState` (serialisation + checksum), `Commands` (road_line, bulldoze_rect, zone_rect, dezone_rect, place_building, power_line) `Utilities` (power/water networks) `Demand` (RCI), `Simulation.tick` (growth/level/abandon → delta), `Happiness` (coverage/pollution/land value), `Economy` (monthly budget), `Milestones` exist with tests. No gameplay/rendering yet.
 
 ## Next up
-- PLAN.md task 1.13 (Delta apply): `Simulation.apply_delta(state, delta)` — set scalars,
-  replace/add/remove building dicts (+ stamp/clear grid.building), clear trees, then
-  `Utilities.recompute`. Test: host vs mirror checksums over 200 ticks with random commands.
-  Beware: from_dict-normalised ints vs. delta dicts (delta travels via RPC as Variant, so
-  ints stay ints; JSON only for saves).
+- PLAN.md task 1.14 (Save/Load).
 
 ## Known issues
 - Perf (for 6.4): on a pathological full 128² map (10.7k buildings) `Utilities.recompute`
@@ -93,6 +89,9 @@ Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState
   stats.milestone = highest index reached (−1/absent = none). `Milestones.update()` runs in
   the tick after Demand; delta["milestones"] lists names reached that tick (for toasts).
   Tests that place locked services call `Milestones.unlock_all(s)`.
+- Delta rule: any building field changed in a tick MUST put the id in ctx.updated, or clients
+  drift (test_delta caught abandoned_days doing this). `Simulation.apply_delta()` applies
+  removed→added→updated, recomputes utilities, then copies host stats last.
 - Test runner reports test files that fail to load/compile as failures.
 - Host-authoritative listen server, commands in, deltas/snapshots out (see DESIGN.md).
 
@@ -110,3 +109,4 @@ Phase 1 in progress. `Defs`, `Grid` (+`checksum()`), `Rng`, `MapGen`, `CityState
 - 2026-11-08: 1.10 Happiness/services/pollution/land value done (6 tests). Inlined disc stamping + cached water mask: 21→6.5 ms per update.
 - 2026-11-08: 1.11 Economy done (7 tests) + set_tax/set_speed commands.
 - 2026-11-08: 1.12 Milestones & unlocks done (3 tests); existing tests now unlock_all where they place services.
+- 2026-11-08: 1.13 apply_delta done (3 tests). Mirror test found a real desync: abandoned_days never entered the delta; fixed.
