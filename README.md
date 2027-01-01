@@ -105,6 +105,8 @@ UI / input → GameSession.submit(cmd) → host validates and applies → broadc
 | `tests/` | Unit tests, including network tests over loopback |
 | `tools/` | Verification gate and off-screen screenshots |
 
+This layout is about to change: the code will move from these layer folders to one folder per feature (`features/roads/`, `features/economy/` and so on), with shared code in `core/` and the parts that connect everything in `app/`. See the [migration plan](docs/vertical-slice-migration.md).
+
 ## Development
 
 ```bash
@@ -127,6 +129,7 @@ The project is being built by an autonomous Claude Code loop, working through th
 | [`PROGRESS.md`](PROGRESS.md) | Current state and notes from each iteration |
 | [`CLAUDE.md`](CLAUDE.md) | Architecture and code conventions |
 | [`LOOP.md`](LOOP.md) | Prompt for each iteration of the build loop |
+| [`docs/vertical-slice-migration.md`](docs/vertical-slice-migration.md) | Plan for moving to feature folders |
 
 ## Roadmap
 
@@ -135,7 +138,8 @@ The project is being built by an autonomous Claude Code loop, working through th
 | 1 | Simulation core | ✅ Done |
 | 2 | Playable single-player in 3D | ✅ Done |
 | 3 | UI and game flow | ✅ Done |
-| 4 | Multiplayer | 🚧 In progress: networking, lobby and command routing done |
+| 3B | Move to feature folders (vertical slices) | ⏭️ Next |
+| 4 | Multiplayer | 🚧 Partly done: networking, lobby and command routing work; the rest follows 3B |
 | 5 | Life and visual polish | Planned |
 | 6 | Game feel and quality | Planned |
 | 7 | Release builds | Planned |

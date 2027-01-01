@@ -5,7 +5,8 @@ Phases 1–3 complete: tested simulation, 3D world, full UI (menu, HUD, toolbar,
 budget, toasts, pause, settings, save slots). Single-player in play; `NetworkManager` + `Lobby` connect peers and hand joiners the city; `CommandRouter` shares commands. Simulation ticks aren't synced yet.
 
 ## Next up
-- PLAN.md task 4.4 (Simulation sync): clients must stop running their own ticks. Also make time controls host-only on clients: HUD speed buttons, Space, Budget tax slider, and PauseMenu's speed changes (the host rejects them from clients, but the UI still offers them). The main menu's Join button is disabled until 4.10.
+- PLAN.md Phase 3B (vertical slice migration) comes before the rest of Phase 4. Start with 3B.1: `test_many_commands_from_everyone_stay_in_order` is flaky on `main` (failed 5 of 8 runs), so a red gate may be just that test. Stop after 3B.4 for the user's layout review.
+- After Phase 3B: PLAN.md task 4.4 (Simulation sync): clients must stop running their own ticks. Also make time controls host-only on clients: HUD speed buttons, Space, Budget tax slider, and PauseMenu's speed changes (the host rejects them from clients, but the UI still offers them). The main menu's Join button is disabled until 4.10.
 
 ## Known issues
 - llvmpipe's shader compiler crashed (signal 11) when building shaders sampled a texture inside a helper function using a varying; inlining into fragment() fixed it. `tools/check.sh` doesn't render, so a shader crash can't fail the gate: always run a real screenshot after shader edits and confirm the "screenshot saved" line. Not tested on a real GPU.

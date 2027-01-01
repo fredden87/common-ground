@@ -107,6 +107,43 @@ Milestone order is deliberate: **playable early, then multiplayer, then polish.*
   graphics quality: low/med/high toggling SSAO/shadows/glow), Quit to menu.
 - [x] **3.10 Save/Load UI.** Save slots list with date & population.
 
+## Phase 3B — Vertical slice migration
+
+Move from layer folders to flat feature slices: `features/<name>/` holds a feature's sim, view, UI,
+shaders and tests together. Rules, file map and details: `docs/vertical-slice-migration.md`; read it
+before each task. No behaviour changes. Moves (3B.3–3B.9) contain no logic edits.
+
+- [ ] **3B.1 Fix the flaky ordering test.** `test_many_commands_from_everyone_stay_in_order` fails
+  about half its runs. Find out whether the test or `CommandRouter` is wrong, and fix that.
+  Done when: 30 runs in a row pass.
+- [ ] **3B.2 Safety net.** Test runner searches `tests/`, `core/`, `features/` and `app/` recursively,
+  and fails below a minimum test count. Add a golden test: fixed seed + scripted commands + 200 ticks
+  → recorded checksum. Update the file map with files added since it was written.
+  Done when: a deliberately hidden test file and a changed RNG call each fail the gate.
+- [ ] **3B.3 `core/` and `app/`.** Move the shared files, autoload, main scene and theme.
+  Done when: boot smoke passes and a screenshot matches the one from before. 🎨
+- [ ] **3B.4 Pilot slice: economy.** Move sim, budget UI, scene and tests. Adjust the rules if
+  something feels wrong. Done when: the user has reviewed the layout; don't start 3B.5 before that.
+- [ ] **3B.5 Simple slices.** terrain, zoning, utilities, growth. One commit per slice. 🎨
+- [ ] **3B.6 Panel slices.** progression, saves, settings, inspector. One commit per slice. 🎨
+- [ ] **3B.7 World slices.** roads, traffic, atmosphere. One commit per slice. 🎨
+- [ ] **3B.8 Connected slices.** buildings, happiness, build_tools. One commit per slice. 🎨
+- [ ] **3B.9 Multiplayer slice.** Includes the `NetworkManager` autoload path.
+  Done when: `scripts/`, `scenes/`, `shaders/` and `ui/` are gone.
+- [ ] **3B.10 Break dependency cycles.** `ViewGroups` in core; city creation moves to `MapGen`.
+  Done when: `core` uses no feature and no two features depend on each other. 🎨
+- [ ] **3B.11 Split commands.** `RoadCommand`, `BulldozeCommand` and `CommandUtil` leave
+  `commands.gd`, which keeps only types and dispatch. Done when: golden checksum is unchanged.
+- [ ] **3B.12 Split growth.** `Growth` leaves `simulation.gd`; tick order stays in one place.
+  Done when: golden checksum is unchanged.
+- [ ] **3B.13 Move single-slice constants** out of `Defs`. Done when: values and golden checksum
+  are unchanged.
+- [ ] **3B.14 Boundary check.** Split the two mixed test files, then add `tools/check_boundaries.sh`
+  to the gate: `# layer: sim` purity, allowed dependencies, no cycles.
+  Done when: a deliberate violation of each rule fails the gate.
+- [ ] **3B.15 Docs.** Update `CLAUDE.md` (architecture, conventions, where constants live),
+  `README.md` and `LOOP.md`, and paths in open `PLAN.md` tasks.
+
 ## Phase 4 — Multiplayer (the core promise)
 
 - [x] **4.1 NetworkManager autoload.** ENet host(port, max 4 clients)/join(ip, port),
