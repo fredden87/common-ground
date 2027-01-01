@@ -165,7 +165,7 @@ budget, toasts, pause, settings, save slots). Single-player in play; `NetworkMan
   test runner the tree never delivers `_ready`, so tests instantiate the scene and call
   `_ready()` themselves without adding it to the tree. HUD buttons use focus_mode none so
   Space stays pause.
-- Toolbar (scenes/ui/toolbar.tscn): buttons generated from `ToolbarData.groups()` (costs read
+- Toolbar (features/build_tools/toolbar.tscn): buttons generated from `ToolbarData.groups()` (costs read
   from Defs; a test ties hotkey labels to ToolController.HOTKEYS). Icons are `ToolIcons.draw`.
   Lock state only recomputed when `state.unlocked` grows.
 - Info panel: clicking with no tool active emits `ToolController.inspect_requested(tile)`.

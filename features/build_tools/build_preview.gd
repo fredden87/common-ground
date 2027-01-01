@@ -25,7 +25,7 @@ func _ready() -> void:
 	var quad := PlaneMesh.new()
 	quad.size = Vector2.ONE * Defs.TILE_SIZE
 	var mat := ShaderMaterial.new()
-	mat.shader = load("res://shaders/ghost_tile.gdshader")
+	mat.shader = load("res://features/build_tools/ghost_tile.gdshader")
 	quad.material = mat
 	_multimesh = MultiMesh.new()
 	_multimesh.transform_format = MultiMesh.TRANSFORM_3D

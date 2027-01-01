@@ -15,7 +15,7 @@ func _ready() -> void:
 	var quad := PlaneMesh.new()
 	quad.size = Vector2.ONE * Defs.TILE_SIZE
 	var mat := ShaderMaterial.new()
-	mat.shader = load("res://shaders/tile_highlight.gdshader")
+	mat.shader = load("res://features/build_tools/tile_highlight.gdshader")
 	_highlight = MeshInstance3D.new()
 	_highlight.mesh = quad
 	_highlight.material_override = mat

@@ -7,7 +7,7 @@ func _rig() -> Array:
 	session.new_game(3, 32, 32)
 	var tools := ToolController.new()
 	tools.session = session
-	var bar: Node = load("res://scenes/ui/toolbar.tscn").instantiate()
+	var bar: Node = load("res://features/build_tools/toolbar.tscn").instantiate()
 	bar.session = session
 	bar.tools = tools
 	bar._ready()
