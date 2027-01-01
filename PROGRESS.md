@@ -9,7 +9,7 @@ Phase 3B is complete: code is grouped by feature in `core/`, `app/` and `feature
 - PLAN.md task 4.4 (Simulation sync): clients must stop running their own ticks. Also make time controls host-only on clients: HUD speed buttons, Space, Budget tax slider, and PauseMenu's speed changes (the host rejects them from clients, but the UI still offers them). The main menu's Join button is disabled until 4.10.
 
 ## Known issues
-- llvmpipe's shader compiler crashed (signal 11) when building shaders sampled a texture inside a helper function using a varying; inlining into fragment() fixed it. `tools/check.sh` doesn't render, so a shader crash can't fail the gate: always run a real screenshot after shader edits and confirm the "screenshot saved" line. Not tested on a real GPU.
+- llvmpipe's shader compiler crashed (signal 11) when building shaders sampled a texture inside a helper function using a varying; inlining into fragment() fixed it. `tools/check.sh` doesn't render, so a shader crash can't fail the gate: always run a real screenshot after shader edits and confirm the "screenshot saved" line. The user has run a macOS build on a MacBook Pro and reports that it works; no other real GPU has been tried.
 - Balance note for 6.5: in the demo, plant pollution makes nearby housing unhappy and most industry sits in the red; happiness 50 is the bare level-up threshold.
 - ToolController's Esc branch can't run in tests (needs a viewport); cancel() itself is tested.
 - Camera input (keys/mouse) is only verified through its maths in unit tests; there's no display here to drive real input. Check by hand when a display is available.
@@ -21,6 +21,10 @@ Phase 3B is complete: code is grouped by feature in `core/`, `app/` and `feature
   tiles, Utilities.recompute). 6.4 target is < 8 ms on a full map — consider running
   Happiness every N days (deterministic on `day`) and incremental candidate lists.
 - Growth is fast (pop ≈1000 by day 90 with 4 plants, no water). Balance in 6.5.
+- Export notes (for 7.1), from a macOS build made by hand with Godot 4.8 standard (nothing about it is in the repo yet):
+  a universal macOS export needs `rendering/textures/vram_compression/import_etc2_astc=true`; leave out
+  `tests/`, `tools/`, `docs/` and the `test_*.gd` files inside the feature folders; the build is only ad-hoc signed, so macOS blocks
+  it until the user allows it under Privacy & Security. The .NET editor can't export to the web, and a web build is untested.
 
 ## Decisions
 - Godot 4.7.2, GDScript, Forward+ renderer. No external assets; all procedural.
@@ -283,3 +287,4 @@ Phase 3B is complete: code is grouped by feature in `core/`, `app/` and `feature
 - 2027-01-01: 3B.13 Constants that only one slice uses moved from `Defs` to that slice's class: `Growth`, `Demand`, `Happiness`, `Economy`, `Milestones`, `Utilities`, `Lobby` and the NetworkManager script. Values and golden checksum unchanged.
 - 2027-01-01: 3B.14 Boundary check in the gate (`tools/check_boundaries.sh`, rules in `tools/boundary_rules.gd`): layer dependencies, no circles between features, and purity of the files marked `# layer: sim`. A deliberate violation of each rule failed the gate. `test_living_world.gd` and `test_settings_pause.gd` split by feature.
 - 2027-01-01: 3B.15 Docs updated: `CLAUDE.md` (folders, dependency rules, layers, where constants and tests live), `README.md`, `LOOP.md` and the migration document. The open tasks in PLAN.md held no old paths.
+- 2027-01-01: Docs follow-up to 3B: notes from the first macOS build, which the user ran on a real Mac, and two wording fixes in `CLAUDE.md` and the migration document.

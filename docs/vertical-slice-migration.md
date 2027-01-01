@@ -53,7 +53,7 @@ added to the map. It imported, booted without errors and rendered the demo city.
 5. Commit. Never mix a move with a logic change; that keeps `git log --follow` and reverts useful.
 
 ## File map
-Made from the files at `587b094` and checked again in 3B.2: every file that existed then is listed. 3B.2 added
+Made from the files at `587b094` and checked again in 3B.2: every file that moved is listed. 3B.2 added
 `tests/test_golden.gd`. It covers many slices, so it stays in `tests/` with `run_tests.gd`,
 `test_case.gd` and `test_sanity.gd`. Files that later tasks added are in "Code changes after the moves" or next
 to the code they belong to.

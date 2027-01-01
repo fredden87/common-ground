@@ -26,7 +26,8 @@ Code is grouped by feature, not by layer. Everything for a feature sits flat in 
 **Dependencies** (checked by `tools/check_boundaries.sh`, part of the gate):
 - `core` uses neither features nor `app`. `app` may use everything.
 - A feature may use `core`, other features (never in a circle) and only `GameSession` and `Commands`
-  from `app`. Connections between a feature and the HUD or menus are made in `app/main.gd`.
+  from `app`. A feature never reaches into the HUD or a menu: `app/main.gd` connects
+  their signals (the HUD may embed a feature's widget, as it does with the demand bars).
 - Test files may use anything, but they still count when looking for circles between features.
 
 **Layers inside a feature:**
