@@ -68,3 +68,18 @@ func test_tree_meshes_have_geometry() -> void:
 		var m := TerrainView.tree_mesh(v)
 		assert_eq(m.get_surface_count(), 1)
 		assert_true(m.get_aabb().size.y > 4.0, "variant %d tall enough" % v)
+
+func test_usage_map_marks_built_tiles() -> void:
+	var g := Grid.new(16, 16)
+	g.set_net(3, 5, Defs.Net.ROAD)
+	g.set_building(9, 9, 42)
+	var img := TerrainView.usage_image(g)
+	assert_true(img.get_pixel(3, 5).r > 0.9, "road")
+	assert_true(img.get_pixel(9, 9).r > 0.9, "building")
+	assert_true(img.get_pixel(0, 0).r < 0.1, "open ground")
+
+func test_far_trees_are_simpler() -> void:
+	for v in TerrainView.TREE_VARIANTS:
+		var near: int = (TerrainView.tree_mesh(v).surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
+		var far: int = (TerrainView.tree_mesh(v, true).surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
+		assert_true(far < near)

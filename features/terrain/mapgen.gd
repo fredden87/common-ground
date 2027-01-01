@@ -1,3 +1,4 @@
+# layer: sim
 class_name MapGen
 extends RefCounted
 ## Seeded procedural terrain: one meandering river, one lake, tree clusters.

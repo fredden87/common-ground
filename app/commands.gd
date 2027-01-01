@@ -1,3 +1,4 @@
+# layer: sim
 class_name Commands
 extends RefCounted
 ## Player actions. A command is a JSON/RPC-safe Dictionary {type, player_id, ...ints}.

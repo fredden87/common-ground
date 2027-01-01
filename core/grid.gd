@@ -1,3 +1,4 @@
+# layer: sim
 class_name Grid
 extends RefCounted
 ## Tile layers stored as flat packed arrays, index = y * width + x.

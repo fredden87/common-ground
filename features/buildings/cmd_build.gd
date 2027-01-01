@@ -1,3 +1,4 @@
+# layer: sim
 class_name CmdBuild
 extends RefCounted
 ## place_building {btype, x, y}: power plant, water pump, services, park. Used via Commands.

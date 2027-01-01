@@ -75,3 +75,28 @@ func test_windows_on_all_four_walls() -> void:
 	for n: Vector3 in a[Mesh.ARRAY_NORMAL]:
 		seen[Vector3i(n.round())] = true
 	assert_eq(seen.size(), 4, str(seen.keys()))
+
+func test_far_meshes_are_lighter_but_same_size() -> void:
+	for level in [1, 3]:
+		var near := BuildingFactory.mesh_for(Defs.BType.COM, level, 0)
+		var far := BuildingFactory.mesh_for(Defs.BType.COM, level, 0, true)
+		assert_true(far.get_surface_count() == 2, "still has windows for night")
+		var near_verts: int = (near.surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
+		var far_verts: int = (far.surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
+		assert_true(far_verts < near_verts)
+		assert_true(absf(near.get_aabb().size.y - far.get_aabb().size.y) < 0.8, "same silhouette")
+
+func test_body_faces_outward_on_chamfered_walls() -> void:
+	var m := BuildingFactory.mesh_for(Defs.BType.COM, 2, 1)
+	var a: Array = m.surface_get_arrays(0)
+	var verts: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+	var normals: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
+	var indices: Variant = a[Mesh.ARRAY_INDEX]
+	if indices == null:
+		for t in range(0, verts.size(), 3):
+			assert_true((verts[t + 1] - verts[t]).cross(verts[t + 2] - verts[t]).dot(normals[t]) <= 0.0001)
+
+func test_new_house_plans_build() -> void:
+	for v in [4, 5]:
+		for level in [1, 2]:
+			assert_true(BuildingFactory.mesh_for(Defs.BType.RES, level, v).get_aabb().size.y > 2.0)

@@ -7,7 +7,7 @@ extends SceneTree
 const ROOTS: Array[String] = ["res://tests", "res://core", "res://features", "res://app"]
 ## The exact number of tests, so that even one file going missing in a move is noticed.
 ## Raise it when you add tests; lower it only when you delete tests on purpose.
-const MIN_TESTS: int = 323
+const MIN_TESTS: int = 332
 
 var _failures: Array[String] = []
 var _current := ""

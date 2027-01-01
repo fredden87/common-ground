@@ -1,3 +1,4 @@
+# layer: sim
 class_name Demand
 extends RefCounted
 ## RCI demand in −1..1 from population, jobs and tax rate.

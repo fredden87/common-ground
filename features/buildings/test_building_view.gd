@@ -117,3 +117,13 @@ func test_abandoning_is_tracked() -> void:
 	v.sync_all()
 	assert_true(not v._abandoned.has(id))
 	_done(r)
+
+func test_rise_scale_ends_at_full_size() -> void:
+	assert_true(BuildingView.rise_scale(0.0).y < 0.1)
+	assert_true(BuildingView.rise_scale(1.0).is_equal_approx(Vector3.ONE))
+
+func test_weathering_is_stable_and_abandoned_is_worst() -> void:
+	var b := {"id": 5, "seed": 77}
+	assert_eq(BuildingView.instance_custom(b, false), BuildingView.instance_custom(b, false))
+	assert_eq(BuildingView.instance_custom(b, true).g, 1.0)
+	assert_true(BuildingView.instance_custom(b, false).g <= 0.7)

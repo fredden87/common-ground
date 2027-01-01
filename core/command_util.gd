@@ -1,3 +1,4 @@
+# layer: sim
 class_name CommandUtil
 extends RefCounted
 ## Helpers shared by the command classes: rectangles, drag paths, funds and buildings in an area.

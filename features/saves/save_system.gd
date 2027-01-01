@@ -1,3 +1,4 @@
+# layer: sim
 class_name SaveSystem
 extends RefCounted
 ## Whole-city saves as JSON files: <dir>/<name>.json. Written via a temp file so a crash

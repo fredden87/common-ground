@@ -1,3 +1,4 @@
+# layer: sim
 class_name CmdNet
 extends RefCounted
 ## power_line {ax, ay, bx, by, vertical_first}. Roads already conduct, so road tiles are

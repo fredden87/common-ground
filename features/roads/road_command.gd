@@ -1,3 +1,4 @@
+# layer: sim
 class_name RoadCommand
 extends RefCounted
 ## road_line {ax, ay, bx, by, vertical_first}. Used via Commands.

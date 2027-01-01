@@ -1,3 +1,4 @@
+# layer: sim
 class_name Milestones
 extends RefCounted
 ## Population milestones → permanent unlocks stored in state.unlocked.

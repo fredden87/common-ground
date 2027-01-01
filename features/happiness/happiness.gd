@@ -1,3 +1,4 @@
+# layer: sim
 class_name Happiness
 extends RefCounted
 ## Service coverage, pollution and land value layers, and per-building happiness.

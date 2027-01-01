@@ -1,3 +1,4 @@
+# layer: sim
 class_name Simulation
 extends RefCounted
 ## Host-side daily tick. Returns a delta that clients apply with Simulation.apply_delta() to

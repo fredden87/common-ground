@@ -1,3 +1,4 @@
+# layer: sim
 class_name CmdZone
 extends RefCounted
 ## zone_rect {x,y,w,h,zone} and dezone_rect {x,y,w,h}. Used via Commands.

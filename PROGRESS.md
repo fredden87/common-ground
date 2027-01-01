@@ -63,7 +63,7 @@ budget, toasts, pause, settings, save slots). Single-player in play; `NetworkMan
   `Defs.POWER_USE_GROWN` and `Utilities.POWER_USE_PLACED`/`WATER_USE_*` (grown = base×level). Stats: power_capacity/used,
   water_capacity/used. Parks use no power/water.
 - Demand: `Demand.compute_from(pop, jobs_c, jobs_i, tax)` is pure; `Demand.update(state)`
-  writes stats population/jobs_c/jobs_i/demand_r/c/i (floats −1..1). Constants in Defs
+  writes stats population/jobs_c/jobs_i/demand_r/c/i (floats −1..1). Constants in `Demand`
   (WORKER_RATIO 0.6, R_SLACK 40, …). Empty city: R=+1, I≈+0.75, C=0. Tax: −0.04/point above 9%.
 - Simulation: `Simulation.tick(state)` uses/stores `state.rng_state` (no rng param). The distress,
   spawn and level passes are in `Growth`; `tick` only fixes their order.
@@ -281,3 +281,4 @@ budget, toasts, pause, settings, save slots). Single-player in play; `NetworkMan
 - 2027-01-01: 3B.11 `RoadCommand` (roads), `BulldozeCommand` (build_tools) and `CommandUtil` (core) split out of `commands.gd`, which keeps the types and the dispatch. Golden checksum unchanged.
 - 2027-01-01: 3B.12 `Growth` (features/growth) split out of `simulation.gd`: the distress, spawn and level passes. `Simulation.tick` still holds the order in one list. Golden checksum unchanged.
 - 2027-01-01: 3B.13 Constants that only one slice uses moved from `Defs` to that slice's class: `Growth`, `Demand`, `Happiness`, `Economy`, `Milestones`, `Utilities`, `Lobby` and the NetworkManager script. Values and golden checksum unchanged.
+- 2027-01-01: 3B.14 Boundary check in the gate (`tools/check_boundaries.sh`, rules in `tools/boundary_rules.gd`): layer dependencies, no circles between features, and purity of the files marked `# layer: sim`. A deliberate violation of each rule failed the gate. `test_living_world.gd` and `test_settings_pause.gd` split by feature.

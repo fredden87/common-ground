@@ -1,3 +1,4 @@
+# layer: sim
 class_name BulldozeCommand
 extends RefCounted
 ## bulldoze_rect {x, y, w, h}. Used via Commands.

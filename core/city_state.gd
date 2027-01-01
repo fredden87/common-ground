@@ -1,3 +1,4 @@
+# layer: sim
 class_name CityState
 extends RefCounted
 ## All authoritative game data. Serialisable to a JSON-safe Dictionary.

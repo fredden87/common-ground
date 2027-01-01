@@ -5,7 +5,7 @@ Co-op multiplayer city builder in **Godot 4.7 (GDScript)**. Read `DESIGN.md` for
 
 ## Commands
 - Full gate (MUST pass before every commit): `tools/check.sh`
-  (import → unit tests → 120-frame boot smoke → multiplayer smoke if `tools/mp_smoke.sh` exists)
+  (import → unit tests → boundary check → 120-frame boot smoke → multiplayer smoke if `tools/mp_smoke.sh` exists)
 - Unit tests only: `godot --headless --path . -s res://tests/run_tests.gd`
 - Screenshot (real Forward+ render, off-screen): `tools/screenshot.sh screenshots/x.png 120 --demo`
   then **view the PNG with the Read tool**. Use this for every visual/UI task.

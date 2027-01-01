@@ -1,3 +1,4 @@
+# layer: sim
 class_name Rng
 extends RefCounted
 ## Deterministic seeded RNG (PCG32 via RandomNumberGenerator). State is serialisable

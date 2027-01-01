@@ -1,3 +1,4 @@
+# layer: sim
 class_name Utilities
 extends RefCounted
 ## Derives grid.power / grid.water and utility stats from the network layout.

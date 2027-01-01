@@ -1,3 +1,4 @@
+# layer: sim
 class_name Economy
 extends RefCounted
 ## Monthly budget: taxes in, upkeep out, 24-month history, bankruptcy warning.

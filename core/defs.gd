@@ -1,3 +1,4 @@
+# layer: sim
 class_name Defs
 extends RefCounted
 ## Constants that several slices share. A constant only one slice uses lives in that slice's sim

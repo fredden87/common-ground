@@ -21,8 +21,10 @@ tools/      unchanged
 ### Rules
 1. **Dependencies:** `app` may use everything. A feature may use `core`, other features (no cycles)
    and only two things from `app`: `GameSession` and `Commands`. `core` uses neither features nor `app`.
+   Test files may use anything, but they still count when looking for cycles between features.
+   `tools/check_boundaries.sh` enforces rules 1 and 2; the exact rules are in `tools/boundary_rules.gd`.
 2. **Pure sim stays pure.** Flat folders don't show which files are simulation, so each sim file
-   carries the comment `# layer: sim` near the top. A marked file extends `RefCounted`, uses no nodes,
+   carries the comment `# layer: sim` on its first line. A marked file extends `RefCounted`, uses no nodes,
    rendering, networking or autoloads, and refers only to other marked classes. `Simulation` and
    `Commands` must be marked, so everything they reach is covered too.
 3. **Tick order is explicit.** `Simulation.tick` stays one readable list in `app/`. Slices never
@@ -109,6 +111,7 @@ since is `tests/test_golden.gd`. It covers many slices, so it stays in `tests/` 
 - Of the candidates, these stay in `Defs` because another slice's tests use them: `HAPPINESS_BASE`,
   `HAPPINESS_NO_POWER`, `HAPPINESS_NO_WATER`, `POWER_PLANT_CAPACITY` (inspector) and `MAX_TAX_RATE` (growth).
 - `BTYPE_FOR_ZONE` stays too, although only growth uses it: it is the inverse of `ZONE_FOR_BTYPE`.
+  So does `COST_BULLDOZE` (build_tools): all tool costs are kept together.
 - Enums, map and tile size, footprints, costs, `UPKEEP`, `SERVICE_RADIUS` and `POWER_USE_GROWN` stay in
   `Defs`: several slices use them. Values never change here.
 
