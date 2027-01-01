@@ -29,8 +29,8 @@ var _dirty: bool = false
 var _since_sync: float = 0.0
 
 func _ready() -> void:
-	add_to_group(WorldLook.NIGHT_LISTENERS)
-	add_to_group(WorldLook.FAR_LISTENERS)
+	add_to_group(ViewGroups.NIGHT_LISTENERS)
+	add_to_group(ViewGroups.FAR_LISTENERS)
 	_material = ShaderMaterial.new()
 	_material.shader = load("res://features/traffic/vehicle.gdshader")
 	_car_mesh = _multimesh(VehicleMeshes.car(), MAX_CARS).multimesh

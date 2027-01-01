@@ -55,8 +55,8 @@ func _rig() -> Array:
 	hud._ready()
 	var panel: Node = load("res://features/economy/budget_panel.tscn").instantiate()
 	panel.session = session
-	panel.hud = hud
 	panel._ready()
+	hud.budget_pressed.connect(panel.toggle)  # as main does
 	return [panel, hud, session]
 
 func _done(r: Array) -> void:

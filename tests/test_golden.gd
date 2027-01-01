@@ -37,7 +37,7 @@ func _run(ticks: int) -> void:
 
 ## Generated map, then a cleared site with one pond for the pump; the rest keeps its trees.
 func _prepare() -> void:
-	_state = CityState.create(SEED, SIZE, SIZE)
+	_state = MapGen.new_city(SEED, SIZE, SIZE)
 	_state.money = 200000
 	for y in range(4, 34):
 		for x in range(4, 44):

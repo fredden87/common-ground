@@ -33,7 +33,7 @@ func _seeded_town(host: CityState) -> void:
 	Commands.apply(host, {"type": Commands.ZONE_RECT, "x": 24, "y": 29, "w": 18, "h": 3, "zone": Defs.Zone.I})
 
 func test_mirror_matches_host_over_200_ticks() -> void:
-	var host := CityState.create(2024, 64, 64)
+	var host := MapGen.new_city(2024, 64, 64)
 	host.money = 5000000
 	_seeded_town(host)
 	var mirror := CityState.from_dict(host.to_dict())
@@ -71,7 +71,7 @@ func test_collapse_and_regrow_in_delta() -> void:
 	assert_eq(mirror.checksum(), host.checksum())
 
 func test_delta_does_not_alias_host() -> void:
-	var host := CityState.create(5, 32, 32)
+	var host := MapGen.new_city(5, 32, 32)
 	var mirror := CityState.from_dict(host.to_dict())
 	var d := Simulation.tick(host)
 	Simulation.apply_delta(mirror, d)

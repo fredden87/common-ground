@@ -37,7 +37,7 @@ func has_city() -> bool:
 	return state != null
 
 func new_game(seed_value: int = Defs.DEFAULT_SEED, w: int = Defs.MAP_SIZE, h: int = Defs.MAP_SIZE) -> void:
-	_install(CityState.create(seed_value, w, h))
+	_install(MapGen.new_city(seed_value, w, h))
 
 ## Returns "" on success, else a reason. Current city is untouched on failure.
 func load_game(save_name: String, dir: String = SaveSystem.DEFAULT_DIR) -> String:

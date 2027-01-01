@@ -20,7 +20,7 @@ var _rising: Dictionary = {}     ## id -> seconds since it appeared
 var _far_view: bool = false
 
 func _ready() -> void:
-	add_to_group(WorldLook.FAR_LISTENERS)
+	add_to_group(ViewGroups.FAR_LISTENERS)
 	session = GameSession
 	session.city_changed.connect(_on_city_changed)
 	session.ticked.connect(apply_delta)

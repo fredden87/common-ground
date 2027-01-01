@@ -24,11 +24,6 @@ func _done(r: Array) -> void:
 	r[0].free()
 	r[1].free()
 
-func test_day_format() -> void:
-	var hud := preload("res://app/hud.gd")
-	assert_eq(hud.format_day(0), "Jan 1, Year 1")
-	assert_eq(hud.format_day(30 * 12 + 30 * 2 + 11), "Mar 12, Year 2")
-
 func test_describe() -> void:
 	var script: Script = load("res://features/saves/save_load_panel.gd")
 	assert_eq(script.describe({"name": "Oslo", "day": 40, "population": 2649}), "Oslo\nFeb 11, Year 1 · Pop 2,649")

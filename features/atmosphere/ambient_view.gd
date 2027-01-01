@@ -29,7 +29,7 @@ var _clock: float = 0.0
 var _map_centre: Vector3
 
 func _ready() -> void:
-	add_to_group(WorldLook.NIGHT_LISTENERS)
+	add_to_group(ViewGroups.NIGHT_LISTENERS)
 	var world: float = Defs.MAP_SIZE * Defs.TILE_SIZE
 	_map_centre = Vector3(world * 0.5, 0.0, world * 0.5)
 	_smoke_mat = _puff_material(true, Color(0.86, 0.84, 0.82), 0.5)

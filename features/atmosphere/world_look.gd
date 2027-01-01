@@ -2,10 +2,8 @@ class_name WorldLook
 extends Node
 ## Runs the sky: advances time of day, poses the sun, tints the environment, fits shadows
 ## and depth of field to the zoom, and tells the world when it's night or zoomed far out.
-## Nodes in NIGHT_LISTENERS get set_night(amount), those in FAR_LISTENERS set_far_view(on).
+## Nodes in ViewGroups.NIGHT_LISTENERS get set_night(amount), those in FAR_LISTENERS set_far_view(on).
 
-const NIGHT_LISTENERS: StringName = &"night_listeners"
-const FAR_LISTENERS: StringName = &"far_view_listeners"
 const REFRESH_SECONDS: float = 0.5
 const NIGHT_EPSILON: float = 0.004
 
@@ -72,7 +70,7 @@ func _apply_time() -> void:
 	if absf(night - _night) > NIGHT_EPSILON:
 		_night = night
 		BuildingFactory.glass_material().set_shader_parameter("night_amount", night)
-		get_tree().call_group(NIGHT_LISTENERS, "set_night", night)
+		get_tree().call_group(ViewGroups.NIGHT_LISTENERS, "set_night", night)
 
 func _fit_to_camera() -> void:
 	var distance: float = _rig.current_distance()
@@ -82,7 +80,7 @@ func _fit_to_camera() -> void:
 	var far: bool = far_view_after(_far_view, distance)
 	if far != _far_view:
 		_far_view = far
-		get_tree().call_group(FAR_LISTENERS, "set_far_view", far)
+		get_tree().call_group(ViewGroups.FAR_LISTENERS, "set_far_view", far)
 	_fit_depth_of_field(distance)
 
 func _fit_depth_of_field(distance: float) -> void:

@@ -46,7 +46,7 @@ func _join(c: Dictionary, others: Array) -> bool:
 	return _pump(others + [c], func() -> bool: return not got.is_empty())
 
 func test_snapshot_roundtrip_matches() -> void:
-	var s := CityState.create(9, 48, 48)
+	var s := MapGen.new_city(9, 48, 48)
 	s.money = 777
 	s.add_building(Defs.BType.RES, Rect2i(3, 3, 1, 1), {"pop": 6})
 	var data := Lobby.encode_snapshot(s)
@@ -54,7 +54,7 @@ func test_snapshot_roundtrip_matches() -> void:
 	assert_eq(Lobby.decode_snapshot(data["bytes"], data["size"]).checksum(), s.checksum())
 
 func test_bad_snapshots_are_refused() -> void:
-	var s := CityState.create(9, 32, 32)
+	var s := MapGen.new_city(9, 32, 32)
 	var data := Lobby.encode_snapshot(s)
 	assert_true(Lobby.decode_snapshot(data["bytes"], Lobby.MAX_SNAPSHOT_BYTES + 1) == null, "absurd size")
 	assert_true(Lobby.decode_snapshot(data["bytes"], 0) == null)

@@ -22,7 +22,7 @@ var _dirty: bool = false
 var _since: float = 0.0
 
 func _ready() -> void:
-	add_to_group(WorldLook.NIGHT_LISTENERS)
+	add_to_group(ViewGroups.NIGHT_LISTENERS)
 	_post_mat = ShaderMaterial.new()
 	_post_mat.shader = load("res://features/roads/street_lamp.gdshader")
 	_pool_mat = ShaderMaterial.new()

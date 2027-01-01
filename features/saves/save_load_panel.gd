@@ -8,7 +8,6 @@ signal loaded
 
 enum Mode { SAVE, LOAD }
 
-const HudScript := preload("res://app/hud.gd")
 const DELETE_TEXT := "Delete"
 const DELETE_CONFIRM := "Sure?"
 const DEFAULT_NAME := "My City"
@@ -99,8 +98,8 @@ func _on_delete_pressed(button: Button, save_name: String) -> void:
 	_rebuild.call_deferred()  # rebuilding frees this button, which is still emitting `pressed`
 
 static func describe(entry: Dictionary) -> String:
-	return "%s\n%s · Pop %s" % [entry["name"], HudScript.format_day(int(entry["day"])),
-		HudScript.format_number(int(entry["population"]))]
+	return "%s\n%s · Pop %s" % [entry["name"], TextFormat.day(int(entry["day"])),
+		TextFormat.number(int(entry["population"]))]
 
 func _rebuild() -> void:
 	var list: VBoxContainer = %Slots

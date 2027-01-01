@@ -32,6 +32,7 @@ func _wire_menus() -> void:
 	saves.closed.connect(_on_dialog_closed)
 	saves.saved.connect(_on_saved)
 	saves.loaded.connect(_on_loaded)
+	$UI/Hud.budget_pressed.connect($UI/BudgetPanel.toggle)
 	$UI/SettingsPanel.changed.connect(_apply_settings)
 	$UI/SettingsPanel.closed.connect(_on_settings_closed)
 

@@ -25,14 +25,6 @@ var coverage := PackedByteArray()    ## Defs.Cover bitmask
 var pollution := PackedByteArray()   ## 0..255
 var land_value := PackedByteArray()  ## 0..100
 
-## A fresh city on a generated map.
-static func create(seed_v: int, w: int = Defs.MAP_SIZE, h: int = Defs.MAP_SIZE) -> CityState:
-	var s := CityState.new()
-	s.seed_value = seed_v
-	s.grid = MapGen.generate(seed_v, w, h)
-	s.rng_state = Rng.new(seed_v ^ 0x5eed).get_state()
-	return s
-
 func _init() -> void:
 	grid = Grid.new()
 

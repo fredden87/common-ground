@@ -49,3 +49,10 @@ func test_checksum_changes_on_edit() -> void:
 	var before := g.checksum()
 	g.set_zone(3, 3, Defs.Zone.R)
 	assert_true(g.checksum() != before)
+
+func test_new_city_uses_the_generated_map() -> void:
+	var s := MapGen.new_city(42, 48, 40)
+	assert_eq(s.seed_value, 42)
+	assert_eq(s.grid.checksum(), MapGen.generate(42, 48, 40).checksum())
+	assert_eq(s.checksum(), MapGen.new_city(42, 48, 40).checksum(), "same seed, same city")
+	assert_true(s.rng_state != MapGen.new_city(43, 48, 40).rng_state, "the seed sets the RNG")

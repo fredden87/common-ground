@@ -35,7 +35,7 @@ budget, toasts, pause, settings, save slots). Single-player in play; `NetworkMan
 - `MapGen.generate(seed)`: mean-reverting meandering river (edge to edge, off-centre band),
   noisy-ellipse lake in a quadrant grown until ≥6% water (seeds give 6–8%), tree clusters
   (~7% of tiles), map centre mostly clear. `Grid.checksum()` = MD5 hex of all layers.
-- `CityState`: `create(seed)` generates map; `add_building(btype, rect, extra)` /
+- `CityState`: `MapGen.new_city(seed)` makes a fresh city on a generated map; `add_building(btype, rect, extra)` /
   `remove_building(id)` keep `grid.building` in sync — always use them. `buildings` keyed by
   int id. `to_dict()` is JSON-safe (layers base64, buildings as id-sorted list, rng_state as
   string). `checksum()` = md5 of canonical JSON (sorted keys, whole floats→int), so it
@@ -276,3 +276,4 @@ budget, toasts, pause, settings, save slots). Single-player in play; `NetworkMan
 - 2027-01-01: 3B.7 Moved roads, traffic and atmosphere with their shaders, one slice at a time with a gate run after each. Demo and menu renders are pixel-identical after every move.
 - 2027-01-01: 3B.8 Moved buildings, happiness and build_tools with their shaders, one slice at a time with a gate run after each. Demo and menu renders are pixel-identical after every move.
 - 2027-01-01: 3B.9 Moved multiplayer to `features/multiplayer/`, including the NetworkManager autoload path. `scripts/`, `scenes/`, `shaders/` and `ui/` are gone.
+- 2027-01-01: 3B.10 Dependency cycles removed: `ViewGroups` (core) holds the group names, `MapGen.new_city` replaces `CityState.create`, `TextFormat` (core) holds the number and date text, and main connects the HUD's budget button to the budget panel. Core uses no feature and no two features depend on each other. Renders pixel-identical.

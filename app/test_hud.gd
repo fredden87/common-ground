@@ -14,23 +14,6 @@ func _done(r: Array) -> void:
 	r[0].free()
 	r[1].free()
 
-func test_format_number() -> void:
-	assert_eq(HudScript.format_number(0), "0")
-	assert_eq(HudScript.format_number(999), "999")
-	assert_eq(HudScript.format_number(1000), "1,000")
-	assert_eq(HudScript.format_number(1234567), "1,234,567")
-	assert_eq(HudScript.format_number(-4500), "-4,500")
-
-func test_format_money() -> void:
-	assert_eq(HudScript.format_money(50000), "$50,000")
-	assert_eq(HudScript.format_money(-1200), "-$1,200")
-
-func test_format_date() -> void:
-	var s := CityState.new()
-	assert_eq(HudScript.format_date(s), "Jan 1, Year 1")
-	s.day = 30 * 12 + 30 * 2 + 11
-	assert_eq(HudScript.format_date(s), "Mar 12, Year 2")
-
 func test_shows_state_and_turns_red_in_debt() -> void:
 	var r := _hud()
 	var hud: Node = r[0]

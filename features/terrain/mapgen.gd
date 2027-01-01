@@ -7,6 +7,14 @@ const MIN_WATER_FRACTION: float = 0.06
 const MAX_WATER_FRACTION: float = 0.11
 const CLEAR_RADIUS_FRACTION: float = 0.12  ## keep the map centre fairly tree-free
 
+## A fresh city on a generated map.
+static func new_city(seed_value: int, w: int = Defs.MAP_SIZE, h: int = Defs.MAP_SIZE) -> CityState:
+	var s := CityState.new()
+	s.seed_value = seed_value
+	s.grid = generate(seed_value, w, h)
+	s.rng_state = Rng.new(seed_value ^ 0x5eed).get_state()
+	return s
+
 static func generate(seed_value: int, w: int = Defs.MAP_SIZE, h: int = Defs.MAP_SIZE) -> Grid:
 	var g := Grid.new(w, h)
 	var rng := Rng.new(seed_value)

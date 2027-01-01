@@ -1,7 +1,7 @@
 extends TestCase
 
 func _sample() -> CityState:
-	var s := CityState.create(77, 32, 32)
+	var s := MapGen.new_city(77, 32, 32)
 	s.money = 12345
 	s.day = 95
 	s.tax_rate = 11
@@ -22,7 +22,7 @@ func test_date_helpers() -> void:
 	assert_eq(s.day_of_month(), 7)
 
 func test_add_remove_building_stamps_grid() -> void:
-	var s := CityState.create(1, 32, 32)
+	var s := MapGen.new_city(1, 32, 32)
 	var id := s.add_building(Defs.BType.POWER_PLANT, Rect2i(2, 2, 3, 3))
 	assert_eq(s.grid.get_building(4, 4), id)
 	assert_eq(s.building_at(3, 3)["type"], Defs.BType.POWER_PLANT)

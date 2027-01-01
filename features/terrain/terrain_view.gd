@@ -21,7 +21,7 @@ var _usage_dirty: bool = false
 var _since_usage: float = 0.0
 
 func _ready() -> void:
-	add_to_group(WorldLook.FAR_LISTENERS)
+	add_to_group(ViewGroups.FAR_LISTENERS)
 	_build_nodes()
 	GameSession.city_changed.connect(_on_city_changed)
 	GameSession.tiles_changed.connect(_on_tiles_changed)

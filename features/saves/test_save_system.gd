@@ -11,7 +11,7 @@ func _clear() -> void:
 			DirAccess.remove_absolute("%s/%s" % [DIR, f])
 
 func _grown() -> CityState:
-	var s := CityState.create(31, 48, 48)
+	var s := MapGen.new_city(31, 48, 48)
 	s.money = 1000000
 	for y in range(20, 28):
 		for x in range(10, 40):
