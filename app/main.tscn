@@ -20,10 +20,10 @@
 [ext_resource type="PackedScene" path="res://app/pause_menu.tscn" id="18"]
 [ext_resource type="PackedScene" path="res://features/settings/settings_panel.tscn" id="19"]
 [ext_resource type="PackedScene" path="res://features/saves/save_load_panel.tscn" id="20"]
-[ext_resource type="Script" path="res://scripts/world/world_look.gd" id="21"]
+[ext_resource type="Script" path="res://features/atmosphere/world_look.gd" id="21"]
 [ext_resource type="Script" path="res://features/roads/street_lights.gd" id="22"]
 [ext_resource type="Script" path="res://features/traffic/traffic_view.gd" id="23"]
-[ext_resource type="Script" path="res://scripts/world/ambient_view.gd" id="24"]
+[ext_resource type="Script" path="res://features/atmosphere/ambient_view.gd" id="24"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
 sky_top_color = Color(0.32, 0.5, 0.74, 1)

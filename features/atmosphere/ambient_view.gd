@@ -46,7 +46,7 @@ func _ready() -> void:
 
 func _puff_material(looping: bool, tint: Color, opacity: float) -> ShaderMaterial:
 	var mat := ShaderMaterial.new()
-	mat.shader = load("res://shaders/puff.gdshader")
+	mat.shader = load("res://features/atmosphere/puff.gdshader")
 	mat.set_shader_parameter("looping", looping)
 	mat.set_shader_parameter("tint", tint)
 	mat.set_shader_parameter("opacity", opacity)
@@ -71,7 +71,7 @@ func _puff_layer(count: int, mat: Material) -> MultiMesh:
 
 func _build_birds() -> void:
 	var mat := ShaderMaterial.new()
-	mat.shader = load("res://shaders/bird.gdshader")
+	mat.shader = load("res://features/atmosphere/bird.gdshader")
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for s: float in [-1.0, 1.0]:
