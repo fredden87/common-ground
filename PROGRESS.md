@@ -65,7 +65,8 @@ budget, toasts, pause, settings, save slots). Single-player in play; `NetworkMan
 - Demand: `Demand.compute_from(pop, jobs_c, jobs_i, tax)` is pure; `Demand.update(state)`
   writes stats population/jobs_c/jobs_i/demand_r/c/i (floats −1..1). Constants in Defs
   (WORKER_RATIO 0.6, R_SLACK 40, …). Empty city: R=+1, I≈+0.75, C=0. Tax: −0.04/point above 9%.
-- Simulation: `Simulation.tick(state)` uses/stores `state.rng_state` (no rng param).
+- Simulation: `Simulation.tick(state)` uses/stores `state.rng_state` (no rng param). The distress,
+  spawn and level passes are in `Growth`; `tick` only fixes their order.
   Order: day+1 → distress/abandon/collapse → spawn → level → recompute (if changed) →
   Demand.update. Spawn: zoned empty tile, road within 3, a powered 4-neighbour, global spare
   power ≥ need; chance 0.15+0.7·demand; caps in Defs. Level-up: powered+watered+happiness≥50,
@@ -278,3 +279,4 @@ budget, toasts, pause, settings, save slots). Single-player in play; `NetworkMan
 - 2027-01-01: 3B.9 Moved multiplayer to `features/multiplayer/`, including the NetworkManager autoload path. `scripts/`, `scenes/`, `shaders/` and `ui/` are gone.
 - 2027-01-01: 3B.10 Dependency cycles removed: `ViewGroups` (core) holds the group names, `MapGen.new_city` replaces `CityState.create`, `TextFormat` (core) holds the number and date text, and main connects the HUD's budget button to the budget panel. Core uses no feature and no two features depend on each other. Renders pixel-identical.
 - 2027-01-01: 3B.11 `RoadCommand` (roads), `BulldozeCommand` (build_tools) and `CommandUtil` (core) split out of `commands.gd`, which keeps the types and the dispatch. Golden checksum unchanged.
+- 2027-01-01: 3B.12 `Growth` (features/growth) split out of `simulation.gd`: the distress, spawn and level passes. `Simulation.tick` still holds the order in one list. Golden checksum unchanged.
