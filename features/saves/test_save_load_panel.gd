@@ -13,7 +13,7 @@ func _rig() -> Array:
 	_clear()
 	var session: Node = load("res://app/game_session.gd").new()
 	session.new_game(3, 24, 24)
-	var p: Node = load("res://scenes/ui/save_load_panel.tscn").instantiate()
+	var p: Node = load("res://features/saves/save_load_panel.tscn").instantiate()
 	p.session = session
 	p.save_dir = DIR
 	p._ready()
@@ -30,7 +30,7 @@ func test_day_format() -> void:
 	assert_eq(hud.format_day(30 * 12 + 30 * 2 + 11), "Mar 12, Year 2")
 
 func test_describe() -> void:
-	var script: Script = load("res://scripts/ui/save_load_panel.gd")
+	var script: Script = load("res://features/saves/save_load_panel.gd")
 	assert_eq(script.describe({"name": "Oslo", "day": 40, "population": 2649}), "Oslo\nFeb 11, Year 1 · Pop 2,649")
 
 func test_saves_named_slot_and_lists_it() -> void:
