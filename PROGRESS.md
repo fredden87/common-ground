@@ -5,7 +5,7 @@ Phases 1–3 complete: tested simulation, 3D world, full UI (menu, HUD, toolbar,
 budget, toasts, pause, settings, save slots). Single-player in play; `NetworkManager` + `Lobby` connect peers and hand joiners the city; `CommandRouter` shares commands. Simulation ticks aren't synced yet.
 
 ## Next up
-- PLAN.md Phase 3B (vertical slice migration) comes before the rest of Phase 4. Start with 3B.1: `test_many_commands_from_everyone_stay_in_order` is flaky on `main` (failed 5 of 8 runs), so a red gate may be just that test. Stop after 3B.4 for the user's layout review.
+- PLAN.md Phase 3B (vertical slice migration) comes before the rest of Phase 4. Done: 3B.1. Stop after 3B.4 for the user's layout review.
 - After Phase 3B: PLAN.md task 4.4 (Simulation sync): clients must stop running their own ticks. Also make time controls host-only on clients: HUD speed buttons, Space, Budget tax slider, and PauseMenu's speed changes (the host rejects them from clients, but the UI still offers them). The main menu's Join button is disabled until 4.10.
 
 ## Known issues
@@ -267,3 +267,4 @@ budget, toasts, pause, settings, save slots). Single-player in play; `NetworkMan
 - 2026-11-08: 4.2 Lobby handshake done (9 tests over loopback). Found: crash on non-string message type, and rejection messages lost to an immediate disconnect.
 - 2026-11-08: 4.3 Command routing done (11 tests over loopback, 3 clean gate runs).
 - 2026-11-08: Graphics overhaul: day/night cycle with golden-hour start, SSIL, colour-grade LUT, surface-style shaders with weathering, new house plans and lot props, street lamps, traffic and pedestrians, smoke, birds, cloud shadows, build-rise animation, depth of field, far-view LOD meshes, warm UI theme. The ground is flat, so bare soil and rock follow noise rather than slope. Time of day is local to each player (cosmetic).
+- 2027-01-01: 3B.1 Flaky ordering test fixed (30 clean runs). The test was wrong, not `CommandRouter`: commands from different players race to the host, so the number of refused bulldozes varies. It now waits until every command is either applied or refused.

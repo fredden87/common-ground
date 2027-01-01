@@ -113,7 +113,7 @@ Move from layer folders to flat feature slices: `features/<name>/` holds a featu
 shaders and tests together. Rules, file map and details: `docs/vertical-slice-migration.md`; read it
 before each task. No behaviour changes. Moves (3B.3–3B.9) contain no logic edits.
 
-- [ ] **3B.1 Fix the flaky ordering test.** `test_many_commands_from_everyone_stay_in_order` fails
+- [x] **3B.1 Fix the flaky ordering test.** `test_many_commands_from_everyone_stay_in_order` fails
   about half its runs. Find out whether the test or `CommandRouter` is wrong, and fix that.
   Done when: 30 runs in a row pass.
 - [ ] **3B.2 Safety net.** Test runner searches `tests/`, `core/`, `features/` and `app/` recursively,

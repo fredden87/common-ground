@@ -83,16 +83,29 @@ func test_host_command_reaches_clients() -> void:
 
 func test_many_commands_from_everyone_stay_in_order() -> void:
 	var p := _table(2)
+	var rejected: Array = []
+	for peer: Dictionary in p:
+		peer["s"].command_rejected.connect(func(r: String, _c: Dictionary) -> void: rejected.append(r))
 	var c := 0
+	var sent := 0
 	for y in range(1, 37, 3):
 		p[c % 3]["s"].submit(_road(y))
 		c += 1
-		# Same-tile conflicts: a zone and a bulldoze from different players.
+		# Same-tile conflicts: a road and a bulldoze from different players.
 		p[(c + 1) % 3]["s"].submit({"type": Commands.BULLDOZE_RECT, "x": 10, "y": y, "w": 2, "h": 1})
-	assert_true(_settled(p, 18), "all arrive (%d)" % p[0]["s"].router.last_seq)
-	_pump(p, func() -> bool: return p[0]["s"].router.last_seq == p[1]["s"].router.last_seq and p[1]["s"].router.last_seq == p[2]["s"].router.last_seq)
+		sent += 2
+	# Players' messages race each other to the host, so a bulldoze may arrive before the road it
+	# targets and be refused. How many are refused varies; that each gets one answer does not.
+	var host: CommandRouter = p[0]["s"].router
+	assert_true(_pump(p, func() -> bool: return host.last_seq + rejected.size() == sent),
+		"all answered (%d applied, %d refused of %d)" % [host.last_seq, rejected.size(), sent])
+	for why: String in rejected:
+		assert_eq(why, "Nothing to bulldoze")
+	assert_true(_settled(p, host.last_seq), "all arrive (%d)" % host.last_seq)
 	_assert_in_sync(p)
-	assert_eq(p[1]["s"].router.out_of_order, 0)
+	for peer: Dictionary in p:
+		assert_eq(peer["s"].router.last_seq, host.last_seq)
+		assert_eq(peer["s"].router.out_of_order, 0)
 	_free(p)
 
 func test_rejection_goes_only_to_the_requester() -> void:
