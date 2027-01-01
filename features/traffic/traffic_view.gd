@@ -32,7 +32,7 @@ func _ready() -> void:
 	add_to_group(WorldLook.NIGHT_LISTENERS)
 	add_to_group(WorldLook.FAR_LISTENERS)
 	_material = ShaderMaterial.new()
-	_material.shader = load("res://shaders/vehicle.gdshader")
+	_material.shader = load("res://features/traffic/vehicle.gdshader")
 	_car_mesh = _multimesh(VehicleMeshes.car(), MAX_CARS).multimesh
 	_truck_mesh = _multimesh(VehicleMeshes.truck(), MAX_CARS).multimesh
 	_walker_node = _multimesh(VehicleMeshes.walker(), MAX_WALKERS)
