@@ -24,9 +24,9 @@ var _since: float = 0.0
 func _ready() -> void:
 	add_to_group(WorldLook.NIGHT_LISTENERS)
 	_post_mat = ShaderMaterial.new()
-	_post_mat.shader = load("res://shaders/street_lamp.gdshader")
+	_post_mat.shader = load("res://features/roads/street_lamp.gdshader")
 	_pool_mat = ShaderMaterial.new()
-	_pool_mat.shader = load("res://shaders/lamp_glow.gdshader")
+	_pool_mat.shader = load("res://features/roads/lamp_glow.gdshader")
 	var quad := PlaneMesh.new()
 	quad.size = Vector2.ONE * POOL_SIZE
 	_posts = _instance(post_mesh(), _post_mat)

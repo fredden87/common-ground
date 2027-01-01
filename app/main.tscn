@@ -5,7 +5,7 @@
 [ext_resource type="Script" path="res://features/terrain/terrain_view.gd" id="3"]
 [ext_resource type="Script" path="res://scripts/world/tile_picker.gd" id="4"]
 [ext_resource type="Script" path="res://scripts/world/tool_controller.gd" id="5"]
-[ext_resource type="Script" path="res://scripts/world/road_view.gd" id="6"]
+[ext_resource type="Script" path="res://features/roads/road_view.gd" id="6"]
 [ext_resource type="Script" path="res://scripts/world/build_preview.gd" id="7"]
 [ext_resource type="Script" path="res://features/zoning/zone_view.gd" id="8"]
 [ext_resource type="Script" path="res://scripts/world/building_view.gd" id="9"]
@@ -21,7 +21,7 @@
 [ext_resource type="PackedScene" path="res://features/settings/settings_panel.tscn" id="19"]
 [ext_resource type="PackedScene" path="res://features/saves/save_load_panel.tscn" id="20"]
 [ext_resource type="Script" path="res://scripts/world/world_look.gd" id="21"]
-[ext_resource type="Script" path="res://scripts/world/street_lights.gd" id="22"]
+[ext_resource type="Script" path="res://features/roads/street_lights.gd" id="22"]
 [ext_resource type="Script" path="res://scripts/world/traffic_view.gd" id="23"]
 [ext_resource type="Script" path="res://scripts/world/ambient_view.gd" id="24"]
 

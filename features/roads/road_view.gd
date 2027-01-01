@@ -45,7 +45,7 @@ var _material: ShaderMaterial
 
 func _ready() -> void:
 	_material = ShaderMaterial.new()
-	_material.shader = load("res://shaders/road.gdshader")
+	_material.shader = load("res://features/roads/road.gdshader")
 	GameSession.city_changed.connect(_on_city_changed)
 	GameSession.tiles_changed.connect(_on_tiles_changed)
 

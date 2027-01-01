@@ -83,6 +83,9 @@ since is `tests/test_golden.gd`. It covers many slices, so it stays in `tests/` 
   to `core/view_groups.gd` (`ViewGroups`). This removes buildings ↔ atmosphere.
 - `CityState.create` calls `MapGen`, so `core` depends on `terrain`. Move it to
   `MapGen.new_city(seed, w, h)` and update the callers: `GameSession` and four test files.
+- Two panels use `app/hud`, which rule 1 forbids (found in 3B.4). `budget_panel.gd` connects to the HUD's
+  budget button: `app/main.gd` makes that connection instead. `save_load_panel.gd` borrows the HUD's date
+  and number text: move it to `core/text_format.gd` (`TextFormat`).
 - The info panel is its own slice, `inspector`, because it reads build_tools, happiness and utilities.
   Inside `buildings` it would create two more cycles.
 
