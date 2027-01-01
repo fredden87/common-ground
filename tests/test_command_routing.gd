@@ -94,13 +94,16 @@ func test_many_commands_from_everyone_stay_in_order() -> void:
 		# Same-tile conflicts: a road and a bulldoze from different players.
 		p[(c + 1) % 3]["s"].submit({"type": Commands.BULLDOZE_RECT, "x": 10, "y": y, "w": 2, "h": 1})
 		sent += 2
-	# Players' messages race each other to the host, so a bulldoze may arrive before the road it
-	# targets and be refused. How many are refused varies; that each gets one answer does not.
+	# A bulldoze validated before its road reached the host is refused. That is certain when the host
+	# bulldozes a client's road, and a race when one client bulldozes the other's. So the number
+	# refused varies, but every command gets exactly one answer.
 	var host: CommandRouter = p[0]["s"].router
 	assert_true(_pump(p, func() -> bool: return host.last_seq + rejected.size() == sent),
 		"all answered (%d applied, %d refused of %d)" % [host.last_seq, rejected.size(), sent])
 	for why: String in rejected:
 		assert_eq(why, "Nothing to bulldoze")
+	# Certain: 12 roads, and 4 bulldozes of the host's own roads. They make the checksum depend on order.
+	assert_true(host.last_seq >= 16, "some bulldozes accepted (%d applied)" % host.last_seq)
 	assert_true(_settled(p, host.last_seq), "all arrive (%d)" % host.last_seq)
 	_assert_in_sync(p)
 	for peer: Dictionary in p:

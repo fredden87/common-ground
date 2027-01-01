@@ -51,8 +51,9 @@ added to the map. It imported, booted without errors and rendered the demo city.
 5. Commit. Never mix a move with a logic change; that keeps `git log --follow` and reverts useful.
 
 ## File map
-Made from the files at `587b094`. Files added since then are placed by rule 4, and the map is updated
-in 3B.2 before anything moves.
+Made from the files at `587b094` and checked again in 3B.2: every file is listed. The only file added
+since is `tests/test_golden.gd`. It covers many slices, so it stays in `tests/` with `run_tests.gd`,
+`test_case.gd` and `test_sanity.gd`.
 
 | To | From |
 |---|---|
@@ -113,7 +114,7 @@ in 3B.2 before anything moves.
 | Risk | Guard |
 |---|---|
 | Desync from changed order or RNG use | Golden checksum test from 3B.2, never updated during Phase 3B |
-| Tests silently not found after a move | Runner fails below a minimum test count |
+| Tests silently not found after a move | Runner fails below `MIN_TESTS` in `tests/run_tests.gd`, which is the exact count |
 | A shader path breaks only when rendering | Screenshot for every slice with shaders or views |
 | Sim code starts using nodes | `# layer: sim` check in the gate (3B.14) |
 | Conflicts with feature work | No feature branches open during the moves (3B.3 to 3B.9) |
