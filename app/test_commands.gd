@@ -12,14 +12,14 @@ func _doze(x: int, y: int, w: int, h: int) -> Dictionary:
 	return {"type": Commands.BULLDOZE_RECT, "player_id": 1, "x": x, "y": y, "w": w, "h": h}
 
 func test_line_path_straight_and_l() -> void:
-	var p := Commands.line_path(Vector2i(1, 1), Vector2i(4, 1))
+	var p := CommandUtil.line_path(Vector2i(1, 1), Vector2i(4, 1))
 	assert_eq(p.size(), 4)
-	var l := Commands.line_path(Vector2i(1, 1), Vector2i(3, 4))
+	var l := CommandUtil.line_path(Vector2i(1, 1), Vector2i(3, 4))
 	assert_eq(l.size(), 6)  # 3 horizontal + 3 more vertical, corner not duplicated
 	assert_eq(l[2], Vector2i(3, 1), "horizontal first")
-	var lv := Commands.line_path(Vector2i(1, 1), Vector2i(3, 4), true)
+	var lv := CommandUtil.line_path(Vector2i(1, 1), Vector2i(3, 4), true)
 	assert_eq(lv[3], Vector2i(1, 4), "vertical first")
-	assert_eq(Commands.line_path(Vector2i(2, 2), Vector2i(2, 2)).size(), 1)
+	assert_eq(CommandUtil.line_path(Vector2i(2, 2), Vector2i(2, 2)).size(), 1)
 
 func test_road_placement_and_cost() -> void:
 	var s := _flat()

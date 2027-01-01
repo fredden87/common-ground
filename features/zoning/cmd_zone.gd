@@ -19,23 +19,23 @@ static func zone_tiles(state: CityState, r: Rect2i, zone: int) -> Array[Vector2i
 	return out
 
 static func zone_cost(state: CityState, cmd: Dictionary) -> int:
-	return zone_tiles(state, Commands.cmd_rect(cmd), int(cmd.get("zone", 0))).size() * Defs.COST_ZONE
+	return zone_tiles(state, CommandUtil.cmd_rect(cmd), int(cmd.get("zone", 0))).size() * Defs.COST_ZONE
 
 static func validate_zone(state: CityState, cmd: Dictionary) -> String:
 	var z: int = int(cmd.get("zone", 0))
 	if z != Defs.Zone.R and z != Defs.Zone.C and z != Defs.Zone.I:
 		return "Invalid zone type"
-	var r := state.grid.clip(Commands.cmd_rect(cmd))
+	var r := state.grid.clip(CommandUtil.cmd_rect(cmd))
 	if r.size.x <= 0 or r.size.y <= 0:
 		return "Out of bounds"
 	var n := zone_tiles(state, r, z).size()
 	if n == 0:
 		return "Nothing to zone (must be within %d tiles of a road)" % Defs.ZONE_ROAD_DISTANCE
-	return Commands.check_funds(state, n * Defs.COST_ZONE)
+	return CommandUtil.check_funds(state, n * Defs.COST_ZONE)
 
 static func apply_zone(state: CityState, cmd: Dictionary) -> Rect2i:
 	var z: int = int(cmd.get("zone", 0))
-	var r := state.grid.clip(Commands.cmd_rect(cmd))
+	var r := state.grid.clip(CommandUtil.cmd_rect(cmd))
 	var tiles := zone_tiles(state, r, z)
 	state.money -= tiles.size() * Defs.COST_ZONE
 	for p in tiles:
@@ -45,14 +45,14 @@ static func apply_zone(state: CityState, cmd: Dictionary) -> Rect2i:
 ## Grown (R/C/I) building ids touched by r.
 static func _grown_in(state: CityState, r: Rect2i) -> Array[int]:
 	var ids: Array[int] = []
-	for id in Commands.buildings_in(state, r):
+	for id in CommandUtil.buildings_in(state, r):
 		if Defs.is_grown(int(state.buildings[id]["type"])):
 			ids.append(id)
 	return ids
 
 static func validate_dezone(state: CityState, cmd: Dictionary) -> String:
 	var g := state.grid
-	var r := g.clip(Commands.cmd_rect(cmd))
+	var r := g.clip(CommandUtil.cmd_rect(cmd))
 	if r.size.x <= 0 or r.size.y <= 0:
 		return "Out of bounds"
 	for y in range(r.position.y, r.end.y):
@@ -63,7 +63,7 @@ static func validate_dezone(state: CityState, cmd: Dictionary) -> String:
 
 static func apply_dezone(state: CityState, cmd: Dictionary) -> Rect2i:
 	var g := state.grid
-	var r := g.clip(Commands.cmd_rect(cmd))
+	var r := g.clip(CommandUtil.cmd_rect(cmd))
 	var changed := r
 	for id in _grown_in(state, r):
 		var br := state.remove_building(id)

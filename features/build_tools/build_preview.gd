@@ -92,17 +92,17 @@ static func preview_tiles(state: CityState, cmd: Dictionary) -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
 	match str(cmd.get("type", "")):
 		Commands.ROAD_LINE, Commands.POWER_LINE:
-			for p in Commands.road_path(cmd):
+			for p in CommandUtil.road_path(cmd):
 				if g.in_bounds_v(p):
 					out.append(p)
 			return out
 		Commands.ZONE_RECT:
-			out = CmdZone.zone_tiles(state, Commands.cmd_rect(cmd), int(cmd["zone"]))
+			out = CmdZone.zone_tiles(state, CommandUtil.cmd_rect(cmd), int(cmd["zone"]))
 			if not out.is_empty():
 				return out
-			return _rect_tiles(g, Commands.cmd_rect(cmd))
+			return _rect_tiles(g, CommandUtil.cmd_rect(cmd))
 		Commands.DEZONE_RECT, Commands.BULLDOZE_RECT:
-			return _rect_tiles(g, Commands.cmd_rect(cmd))
+			return _rect_tiles(g, CommandUtil.cmd_rect(cmd))
 		Commands.PLACE_BUILDING:
 			return _rect_tiles(g, CmdBuild.footprint_rect(cmd))
 	return out

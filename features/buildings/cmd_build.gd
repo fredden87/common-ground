@@ -43,7 +43,7 @@ static func validate(state: CityState, cmd: Dictionary) -> String:
 		return "Must be next to a road"
 	if btype == Defs.BType.WATER_PUMP and not g.rect_touches_water(r):
 		return "Water pump must be next to water"
-	return Commands.check_funds(state, build_cost(state, cmd))
+	return CommandUtil.check_funds(state, build_cost(state, cmd))
 
 static func apply(state: CityState, cmd: Dictionary) -> Rect2i:
 	var btype: int = int(cmd.get("btype", 0))

@@ -158,7 +158,7 @@ static func _connect_pump(session: Node, a: Rect2i, spot: Vector2i) -> bool:
 	return false
 
 static func _path_hits(road: Dictionary, r: Rect2i) -> bool:
-	for p in Commands.road_path(road):
+	for p in CommandUtil.road_path(road):
 		if r.has_point(p):
 			return true
 	return false

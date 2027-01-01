@@ -50,8 +50,8 @@ budget, toasts, pause, settings, save slots). Single-player in play; `NetworkMan
 - Zoning: Manhattan distance ≤3 to a road; skips road/line/water/building tiles and tiles
   already that zone; trees may be zoned (growth clears them later). Rezoning charges $5.
   Dezone is free and also removes grown R/C/I buildings it touches (service buildings stay).
-  Per-command logic lives in `Cmd*` helper classes; `Commands` is the dispatcher and exposes
-  shared helpers `check_funds`, `buildings_in`, `cmd_rect`, `rect_from_corners`, `line_path`.
+  Per-command logic lives in `Cmd*`, `RoadCommand` and `BulldozeCommand`; `Commands` is only the
+  dispatcher. `CommandUtil` (core) has the shared helpers `check_funds`, `buildings_in`, `cmd_rect`, `rect_from_corners`, `line_path`.
 - place_building `{btype, x, y}` (top-left). Footprint must be in bounds, dry, free of
   buildings/roads/lines, and orthogonally touch a road; pump must touch water. Clears trees
   (+$1 each) and zones. Stores `owner` = player_id on the building (for "Built by").
@@ -277,3 +277,4 @@ budget, toasts, pause, settings, save slots). Single-player in play; `NetworkMan
 - 2027-01-01: 3B.8 Moved buildings, happiness and build_tools with their shaders, one slice at a time with a gate run after each. Demo and menu renders are pixel-identical after every move.
 - 2027-01-01: 3B.9 Moved multiplayer to `features/multiplayer/`, including the NetworkManager autoload path. `scripts/`, `scenes/`, `shaders/` and `ui/` are gone.
 - 2027-01-01: 3B.10 Dependency cycles removed: `ViewGroups` (core) holds the group names, `MapGen.new_city` replaces `CityState.create`, `TextFormat` (core) holds the number and date text, and main connects the HUD's budget button to the budget panel. Core uses no feature and no two features depend on each other. Renders pixel-identical.
+- 2027-01-01: 3B.11 `RoadCommand` (roads), `BulldozeCommand` (build_tools) and `CommandUtil` (core) split out of `commands.gd`, which keeps the types and the dispatch. Golden checksum unchanged.

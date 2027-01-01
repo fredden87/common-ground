@@ -72,7 +72,7 @@ func _play() -> void:
 	_do({"type": Commands.SET_SPEED, "speed": 2})
 	# Bulldoze factories and the road beside them, then lay an L-shaped detour.
 	var block := Rect2i(28, 20, 3, 4)
-	_bulldozed = Commands.buildings_in(_state, block).size()
+	_bulldozed = CommandUtil.buildings_in(_state, block).size()
 	_rect(Commands.BULLDOZE_RECT, block)
 	_do({"type": Commands.ROAD_LINE, "ax": 27, "ay": 23, "bx": 31, "by": 26, "vertical_first": true})
 	_run(TICKS - 100)

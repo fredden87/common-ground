@@ -125,7 +125,7 @@ static func placement_origin(tile: Vector2i, b: int) -> Vector2i:
 	return tile - Vector2i((fp.x - 1) / 2, (fp.y - 1) / 2)
 
 static func command_for(t: int, b: int, a: Vector2i, e: Vector2i) -> Dictionary:
-	var r := Commands.rect_from_corners(a, e)
+	var r := CommandUtil.rect_from_corners(a, e)
 	var rect := {"x": r.position.x, "y": r.position.y, "w": r.size.x, "h": r.size.y}
 	match t:
 		Tool.ROAD, Tool.POWER_LINE:

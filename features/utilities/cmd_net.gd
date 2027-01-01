@@ -15,10 +15,10 @@ static func _cost_path(state: CityState, path: Array[Vector2i]) -> int:
 	return c
 
 static func line_cost(state: CityState, cmd: Dictionary) -> int:
-	return _cost_path(state, Commands.road_path(cmd))
+	return _cost_path(state, CommandUtil.road_path(cmd))
 
 static func validate(state: CityState, cmd: Dictionary) -> String:
-	var path := Commands.road_path(cmd)
+	var path := CommandUtil.road_path(cmd)
 	var g := state.grid
 	for p in path:
 		if not g.in_bounds_v(p):
@@ -30,10 +30,10 @@ static func validate(state: CityState, cmd: Dictionary) -> String:
 	var c := _cost_path(state, path)
 	if c == 0:
 		return "Already connected"
-	return Commands.check_funds(state, c)
+	return CommandUtil.check_funds(state, c)
 
 static func apply(state: CityState, cmd: Dictionary) -> Rect2i:
-	var path := Commands.road_path(cmd)
+	var path := CommandUtil.road_path(cmd)
 	state.money -= _cost_path(state, path)
 	var g := state.grid
 	for p in path:
@@ -43,4 +43,4 @@ static func apply(state: CityState, cmd: Dictionary) -> Rect2i:
 		g.set_zone(p.x, p.y, Defs.Zone.NONE)
 		if g.get_terrain(p.x, p.y) == Defs.Terrain.TREES:
 			g.set_terrain(p.x, p.y, Defs.Terrain.GRASS)
-	return g.clip(Commands.path_bounds(path).grow(1))
+	return g.clip(CommandUtil.path_bounds(path).grow(1))

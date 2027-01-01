@@ -132,7 +132,7 @@ before each task. No behaviour changes. Moves (3B.3–3B.9) contain no logic edi
   Done when: `scripts/`, `scenes/`, `shaders/` and `ui/` are gone.
 - [x] **3B.10 Break dependency cycles.** `ViewGroups` in core; city creation moves to `MapGen`.
   Done when: `core` uses no feature and no two features depend on each other. 🎨
-- [ ] **3B.11 Split commands.** `RoadCommand`, `BulldozeCommand` and `CommandUtil` leave
+- [x] **3B.11 Split commands.** `RoadCommand`, `BulldozeCommand` and `CommandUtil` leave
   `commands.gd`, which keeps only types and dispatch. Done when: golden checksum is unchanged.
 - [ ] **3B.12 Split growth.** `Growth` leaves `simulation.gd`; tick order stays in one place.
   Done when: golden checksum is unchanged.
