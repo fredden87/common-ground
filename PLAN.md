@@ -124,7 +124,7 @@ before each task. No behaviour changes. Moves (3B.3–3B.9) contain no logic edi
   Done when: boot smoke passes and a screenshot matches the one from before. 🎨
 - [x] **3B.4 Pilot slice: economy.** Move sim, budget UI, scene and tests. Adjust the rules if
   something feels wrong. Done when: the user has reviewed the layout; don't start 3B.5 before that.
-- [ ] **3B.5 Simple slices.** terrain, zoning, utilities, growth. One commit per slice. 🎨
+- [x] **3B.5 Simple slices.** terrain, zoning, utilities, growth. One commit per slice. 🎨
 - [ ] **3B.6 Panel slices.** progression, saves, settings, inspector. One commit per slice. 🎨
 - [ ] **3B.7 World slices.** roads, traffic, atmosphere. One commit per slice. 🎨
 - [ ] **3B.8 Connected slices.** buildings, happiness, build_tools. One commit per slice. 🎨

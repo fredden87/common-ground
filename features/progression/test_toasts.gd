@@ -62,7 +62,7 @@ func test_milestone_text_lists_unlocks() -> void:
 func _rig() -> Array:
 	var session: Node = load("res://app/game_session.gd").new()
 	session.new_game(3, 24, 24)
-	var t: Node = load("res://scenes/ui/toasts.tscn").instantiate()
+	var t: Node = load("res://features/progression/toasts.tscn").instantiate()
 	t.session = session
 	t._ready()
 	return [t, session]
