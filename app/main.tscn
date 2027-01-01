@@ -1,0 +1,148 @@
+[gd_scene load_steps=28 format=3]
+
+[ext_resource type="Script" path="res://app/main.gd" id="1"]
+[ext_resource type="Script" path="res://core/camera_rig.gd" id="2"]
+[ext_resource type="Script" path="res://features/terrain/terrain_view.gd" id="3"]
+[ext_resource type="Script" path="res://features/build_tools/tile_picker.gd" id="4"]
+[ext_resource type="Script" path="res://features/build_tools/tool_controller.gd" id="5"]
+[ext_resource type="Script" path="res://features/roads/road_view.gd" id="6"]
+[ext_resource type="Script" path="res://features/build_tools/build_preview.gd" id="7"]
+[ext_resource type="Script" path="res://features/zoning/zone_view.gd" id="8"]
+[ext_resource type="Script" path="res://features/buildings/building_view.gd" id="9"]
+[ext_resource type="PackedScene" path="res://app/hud.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://features/build_tools/toolbar.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://features/inspector/info_panel.tscn" id="12"]
+[ext_resource type="Script" path="res://features/happiness/overlay_view.gd" id="13"]
+[ext_resource type="PackedScene" path="res://features/happiness/overlay_bar.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://features/economy/budget_panel.tscn" id="15"]
+[ext_resource type="PackedScene" path="res://features/progression/toasts.tscn" id="16"]
+[ext_resource type="PackedScene" path="res://app/main_menu.tscn" id="17"]
+[ext_resource type="PackedScene" path="res://app/pause_menu.tscn" id="18"]
+[ext_resource type="PackedScene" path="res://features/settings/settings_panel.tscn" id="19"]
+[ext_resource type="PackedScene" path="res://features/saves/save_load_panel.tscn" id="20"]
+[ext_resource type="Script" path="res://features/atmosphere/world_look.gd" id="21"]
+[ext_resource type="Script" path="res://features/roads/street_lights.gd" id="22"]
+[ext_resource type="Script" path="res://features/traffic/traffic_view.gd" id="23"]
+[ext_resource type="Script" path="res://features/atmosphere/ambient_view.gd" id="24"]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
+sky_top_color = Color(0.32, 0.5, 0.74, 1)
+sky_horizon_color = Color(0.82, 0.8, 0.74, 1)
+ground_bottom_color = Color(0.36, 0.42, 0.3, 1)
+ground_horizon_color = Color(0.72, 0.72, 0.64, 1)
+sun_angle_max = 20.0
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 3
+ambient_light_color = Color(0.66, 0.76, 0.98, 1)
+ambient_light_energy = 0.5
+tonemap_mode = 4
+tonemap_white = 8.0
+ssao_enabled = true
+ssao_radius = 3.0
+ssao_intensity = 2.0
+ssil_enabled = true
+ssil_radius = 6.0
+ssil_intensity = 1.1
+glow_enabled = true
+glow_intensity = 0.55
+glow_bloom = 0.05
+glow_hdr_threshold = 1.05
+fog_enabled = true
+fog_light_color = Color(0.96, 0.72, 0.52, 1)
+fog_density = 0.00045
+fog_aerial_perspective = 0.3
+fog_sky_affect = 0.0
+fog_height = 30.0
+fog_height_density = 0.0018
+adjustment_enabled = true
+adjustment_contrast = 1.06
+adjustment_saturation = 1.08
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1")
+
+[node name="TerrainView" type="Node3D" parent="."]
+script = ExtResource("3")
+
+[node name="ZoneView" type="Node3D" parent="."]
+script = ExtResource("8")
+
+[node name="RoadView" type="Node3D" parent="."]
+script = ExtResource("6")
+
+[node name="BuildingView" type="Node3D" parent="."]
+script = ExtResource("9")
+
+[node name="StreetLights" type="Node3D" parent="."]
+script = ExtResource("22")
+
+[node name="TrafficView" type="Node3D" parent="."]
+script = ExtResource("23")
+
+[node name="AmbientView" type="Node3D" parent="."]
+script = ExtResource("24")
+
+[node name="OverlayView" type="Node3D" parent="."]
+script = ExtResource("13")
+
+[node name="TilePicker" type="Node3D" parent="."]
+script = ExtResource("4")
+
+[node name="ToolController" type="Node" parent="."]
+script = ExtResource("5")
+
+[node name="BuildPreview" type="Node3D" parent="."]
+script = ExtResource("7")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.766, -0.3215, 0.557, 0, 0.866, 0.5, -0.643, -0.383, 0.663, 0, 200, 0)
+light_color = Color(1, 0.82, 0.62, 1)
+light_energy = 3.4
+shadow_enabled = true
+shadow_bias = 0.08
+shadow_normal_bias = 1.5
+shadow_blur = 1.6
+directional_shadow_max_distance = 900.0
+
+[node name="WorldLook" type="Node" parent="."]
+script = ExtResource("21")
+
+[node name="CameraRig" type="Node3D" parent="."]
+script = ExtResource("2")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+fov = 40.0
+near = 1.0
+far = 2500.0
+current = true
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Hud" parent="UI" instance=ExtResource("10")]
+
+[node name="Toolbar" parent="UI" instance=ExtResource("11")]
+
+[node name="InfoPanel" parent="UI" instance=ExtResource("12")]
+
+[node name="OverlayBar" parent="UI" instance=ExtResource("14")]
+
+[node name="BudgetPanel" parent="UI" instance=ExtResource("15")]
+
+[node name="Toasts" parent="UI" instance=ExtResource("16")]
+
+[node name="MainMenu" parent="UI" instance=ExtResource("17")]
+
+[node name="PauseMenu" parent="UI" instance=ExtResource("18")]
+
+[node name="SettingsPanel" parent="UI" instance=ExtResource("19")]
+
+[node name="SaveLoadPanel" parent="UI" instance=ExtResource("20")]

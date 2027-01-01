@@ -13,16 +13,18 @@ features/
   roads/    road_command.gd  road_view.gd  street_lights.gd  road.gdshader  test_road_view.gd ...
   ...
 tests/      run_tests.gd, test_case.gd, test_sanity.gd, cross-slice tests only
-tools/      unchanged
+tools/      gate, screenshots and the boundary check
 ```
 
-`scripts/`, `scenes/`, `shaders/` and `ui/` disappear.
+`scripts/`, `scenes/`, `shaders/` and `ui/` are gone. Status: done (all of Phase 3B).
 
 ### Rules
 1. **Dependencies:** `app` may use everything. A feature may use `core`, other features (no cycles)
    and only two things from `app`: `GameSession` and `Commands`. `core` uses neither features nor `app`.
+   Test files may use anything, but they still count when looking for cycles between features.
+   `tools/check_boundaries.sh` enforces rules 1 and 2; the exact rules are in `tools/boundary_rules.gd`.
 2. **Pure sim stays pure.** Flat folders don't show which files are simulation, so each sim file
-   carries the comment `# layer: sim` near the top. A marked file extends `RefCounted`, uses no nodes,
+   carries the comment `# layer: sim` on its first line. A marked file extends `RefCounted`, uses no nodes,
    rendering, networking or autoloads, and refers only to other marked classes. `Simulation` and
    `Commands` must be marked, so everything they reach is covered too.
 3. **Tick order is explicit.** `Simulation.tick` stays one readable list in `app/`. Slices never
@@ -51,8 +53,10 @@ added to the map. It imported, booted without errors and rendered the demo city.
 5. Commit. Never mix a move with a logic change; that keeps `git log --follow` and reverts useful.
 
 ## File map
-Made from the files at `587b094`. Files added since then are placed by rule 4, and the map is updated
-in 3B.2 before anything moves.
+Made from the files at `587b094` and checked again in 3B.2: every file that moved is listed. 3B.2 added
+`tests/test_golden.gd`. It covers many slices, so it stays in `tests/` with `run_tests.gd`,
+`test_case.gd` and `test_sanity.gd`. Files that later tasks added are in "Code changes after the moves" or next
+to the code they belong to.
 
 | To | From |
 |---|---|
@@ -81,7 +85,10 @@ in 3B.2 before anything moves.
 - Five slices use `WorldLook` only for the group names `FAR_LISTENERS` and `NIGHT_LISTENERS`. Move those
   to `core/view_groups.gd` (`ViewGroups`). This removes buildings ↔ atmosphere.
 - `CityState.create` calls `MapGen`, so `core` depends on `terrain`. Move it to
-  `MapGen.new_city(seed, w, h)` and update the callers: `GameSession` and four test files.
+  `MapGen.new_city(seed, w, h)` and update the callers: `GameSession`, four test files and the golden test.
+- Two panels use `app/hud`, which rule 1 forbids (found in 3B.4). `budget_panel.gd` connects to the HUD's
+  budget button: `app/main.gd` makes that connection instead. `save_load_panel.gd` borrows the HUD's date
+  and number text: move it to `core/text_format.gd` (`TextFormat`).
 - The info panel is its own slice, `inspector`, because it reads build_tools, happiness and utilities.
   Inside `buildings` it would create two more cycles.
 
@@ -101,6 +108,11 @@ in 3B.2 before anything moves.
 - Move a `Defs` constant only if exactly one slice uses it, tests included in the search. Candidates:
   demand and growth tuning, pollution/land value/happiness tuning, tax and bankruptcy, milestones, plant
   and pump capacity, port and protocol version.
+- "Slice" means a feature folder here: `app/` tests may still refer to a moved constant.
+- Of the candidates, these stay in `Defs` because another slice's tests use them: `HAPPINESS_BASE`,
+  `HAPPINESS_NO_POWER`, `HAPPINESS_NO_WATER`, `POWER_PLANT_CAPACITY` (inspector) and `MAX_TAX_RATE` (growth).
+- `BTYPE_FOR_ZONE` stays too, although only growth uses it: it is the inverse of `ZONE_FOR_BTYPE`.
+  So does `COST_BULLDOZE` (build_tools): all tool costs are kept together.
 - Enums, map and tile size, footprints, costs, `UPKEEP`, `SERVICE_RADIUS` and `POWER_USE_GROWN` stay in
   `Defs`: several slices use them. Values never change here.
 
@@ -113,7 +125,7 @@ in 3B.2 before anything moves.
 | Risk | Guard |
 |---|---|
 | Desync from changed order or RNG use | Golden checksum test from 3B.2, never updated during Phase 3B |
-| Tests silently not found after a move | Runner fails below a minimum test count |
+| Tests silently not found after a move | Runner fails below `MIN_TESTS` in `tests/run_tests.gd`, which is the exact count |
 | A shader path breaks only when rendering | Screenshot for every slice with shaders or views |
 | Sim code starts using nodes | `# layer: sim` check in the gate (3B.14) |
 | Conflicts with feature work | No feature branches open during the moves (3B.3 to 3B.9) |

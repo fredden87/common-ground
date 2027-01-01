@@ -11,6 +11,8 @@ test "${PIPESTATUS[0]}" -eq 0 || exit 1
 if grep -E "SCRIPT ERROR|Parse Error|freed or unreferenced" /tmp/cg_tests.log; then
   echo "Script errors during unit tests"; exit 1
 fi
+echo "== boundaries =="
+tools/check_boundaries.sh
 echo "== boot smoke (main scene runs 120 frames) =="
 "$GODOT" --headless --path . --quit-after 120 >/tmp/cg_boot.log 2>&1 || { cat /tmp/cg_boot.log; exit 1; }
 if grep -E "SCRIPT ERROR|Parse Error|ERROR:" /tmp/cg_boot.log; then
