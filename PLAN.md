@@ -127,8 +127,8 @@ before each task. No behaviour changes. Moves (3B.3–3B.9) contain no logic edi
 - [x] **3B.5 Simple slices.** terrain, zoning, utilities, growth. One commit per slice. 🎨
 - [x] **3B.6 Panel slices.** progression, saves, settings, inspector. One commit per slice. 🎨
 - [x] **3B.7 World slices.** roads, traffic, atmosphere. One commit per slice. 🎨
-- [ ] **3B.8 Connected slices.** buildings, happiness, build_tools. One commit per slice. 🎨
-- [ ] **3B.9 Multiplayer slice.** Includes the `NetworkManager` autoload path.
+- [x] **3B.8 Connected slices.** buildings, happiness, build_tools. One commit per slice. 🎨
+- [x] **3B.9 Multiplayer slice.** Includes the `NetworkManager` autoload path.
   Done when: `scripts/`, `scenes/`, `shaders/` and `ui/` are gone.
 - [ ] **3B.10 Break dependency cycles.** `ViewGroups` in core; city creation moves to `MapGen`.
   Done when: `core` uses no feature and no two features depend on each other. 🎨

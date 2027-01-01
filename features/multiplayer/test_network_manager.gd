@@ -1,7 +1,7 @@
 extends TestCase
 ## Real ENet over loopback: each manager has its own API, pumped by hand.
 
-const NM := "res://scripts/net/network_manager.gd"
+const NM := "res://features/multiplayer/network_manager.gd"
 const PORT: int = 47931
 const TIMEOUT_MS: int = 4000
 

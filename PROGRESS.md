@@ -200,7 +200,7 @@ budget, toasts, pause, settings, save slots). Single-player in play; `NetworkMan
   Quit to Menu reloads the scene.
 - SaveLoadPanel: `open(mode, speed_to_record)`; two-press delete, "Overwrite" label. main.gd opens
   it from the menu and pause menu and hides the pause menu behind dialogs.
-- NetworkManager (autoload, scripts/net/): host/join/shutdown, signals hosting_started,
+- NetworkManager (autoload, features/multiplayer/): host/join/shutdown, signals hosting_started,
   joined_server, join_failed(reason), server_lost, peer_joined/left. Up to 4 players = host + 3
   clients (PLAN said "max 4 clients"; DESIGN's "up to 4 friends" won). Tests run real ENet on
   loopback: each instance `bind(SceneMultiplayer.new())` and is pumped with `api.poll()`.
@@ -274,3 +274,5 @@ budget, toasts, pause, settings, save slots). Single-player in play; `NetworkMan
 - 2027-01-01: 3B.5 Moved terrain, zoning, utilities and growth, one slice at a time with a gate run after each. Demo renders after the terrain, zoning and growth moves are pixel-identical to the original (utilities has no views).
 - 2027-01-01: 3B.6 Moved progression, saves, settings and inspector, one slice at a time with a gate run after each. Demo and menu renders are pixel-identical after every move.
 - 2027-01-01: 3B.7 Moved roads, traffic and atmosphere with their shaders, one slice at a time with a gate run after each. Demo and menu renders are pixel-identical after every move.
+- 2027-01-01: 3B.8 Moved buildings, happiness and build_tools with their shaders, one slice at a time with a gate run after each. Demo and menu renders are pixel-identical after every move.
+- 2027-01-01: 3B.9 Moved multiplayer to `features/multiplayer/`, including the NetworkManager autoload path. `scripts/`, `scenes/`, `shaders/` and `ui/` are gone.

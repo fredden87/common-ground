@@ -10,7 +10,7 @@ config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]
 
-NetworkManager="*res://scripts/net/network_manager.gd"
+NetworkManager="*res://features/multiplayer/network_manager.gd"
 GameSession="*res://app/game_session.gd"
 
 [display]
