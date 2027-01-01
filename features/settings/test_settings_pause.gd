@@ -57,7 +57,7 @@ func test_quality_turns_effects_on_and_off() -> void:
 	sun.free()
 
 func _panel() -> Array:
-	var p: Node = load("res://scenes/ui/settings_panel.tscn").instantiate()
+	var p: Node = load("res://features/settings/settings_panel.tscn").instantiate()
 	p._ready()
 	var s := GameSettings.new()
 	p.open(s)
@@ -82,7 +82,7 @@ func test_panel_edits_and_reports() -> void:
 	r[0].free()
 
 func test_panel_shows_current_values_and_closes() -> void:
-	var p: Node = load("res://scenes/ui/settings_panel.tscn").instantiate()
+	var p: Node = load("res://features/settings/settings_panel.tscn").instantiate()
 	p._ready()
 	var s := GameSettings.new()
 	s.set_volume(0.5)
