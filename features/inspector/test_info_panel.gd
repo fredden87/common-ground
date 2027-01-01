@@ -85,7 +85,7 @@ func _rig() -> Array:
 	session.state.grid.terrain.fill(Defs.Terrain.GRASS)
 	var tools := ToolController.new()
 	tools.session = session
-	var panel: Node = load("res://scenes/ui/info_panel.tscn").instantiate()
+	var panel: Node = load("res://features/inspector/info_panel.tscn").instantiate()
 	panel.session = session
 	panel.tools = tools
 	panel._ready()
