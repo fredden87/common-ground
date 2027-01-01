@@ -3,8 +3,29 @@ extends RefCounted
 ## How zoned land develops: distress and collapse, new buildings, level-ups. Each pass records what
 ## it changed in ctx (see Simulation.tick), from which the tick's delta is made.
 
+## Residents (RES) or jobs (COM/IND) per level; index = level.
+const GROWN_CAPACITY: Dictionary = {
+	Defs.BType.RES: [0, 6, 18, 45],
+	Defs.BType.COM: [0, 4, 12, 30],
+	Defs.BType.IND: [0, 8, 20, 40],
+}
+const SPAWN_CAP_BASE: int = 4          ## max new buildings per tick…
+const SPAWN_CAP_PER_POP: int = 400     ## …+1 per this many residents
+const SPAWN_CAP_MAX: int = 12
+const LEVEL_CAP_BASE: int = 2
+const LEVEL_CAP_PER_POP: int = 1000
+const LEVEL_CAP_MAX: int = 6
+const SPAWN_ATTEMPTS_PER_CAP: int = 3  ## random candidate picks per allowed spawn
+const SPAWN_CHANCE_MIN: float = 0.15   ## chance = MIN + demand × SCALE
+const SPAWN_CHANCE_SCALE: float = 0.7
+const LEVEL_CHANCE_SCALE: float = 0.25
+const LEVEL_MIN_HAPPINESS: int = 50
+const DISTRESS_HAPPINESS: int = 15     ## below this counts as distress
+const DISTRESS_DAYS_TO_ABANDON: int = 30
+const ABANDONED_DAYS_TO_COLLAPSE: int = 90
+
 static func capacity_for(btype: int, level: int) -> int:
-	var caps: Array = Defs.GROWN_CAPACITY[btype]
+	var caps: Array = GROWN_CAPACITY[btype]
 	return int(caps[clampi(level, 0, Defs.MAX_LEVEL)])
 
 static func _set_capacity(b: Dictionary) -> void:
@@ -38,7 +59,7 @@ static func distress_pass(state: CityState, ctx: Dictionary) -> void:
 			continue
 		if int(b["abandoned"]) == 1:
 			b["abandoned_days"] = int(b["abandoned_days"]) + 1
-			if int(b["abandoned_days"]) >= Defs.ABANDONED_DAYS_TO_COLLAPSE:
+			if int(b["abandoned_days"]) >= ABANDONED_DAYS_TO_COLLAPSE:
 				_touch(ctx, state.remove_building(id))
 				ctx["removed"].append(id)
 				ctx["updated"].erase(id)
@@ -46,10 +67,10 @@ static func distress_pass(state: CityState, ctx: Dictionary) -> void:
 				ctx["updated"][id] = true  # abandoned_days must reach clients
 			continue
 		var distressed: bool = not g.is_powered(int(b["x"]), int(b["y"])) \
-				or int(b["happiness"]) < Defs.DISTRESS_HAPPINESS
+				or int(b["happiness"]) < DISTRESS_HAPPINESS
 		var before: int = int(b["distress_days"])
 		b["distress_days"] = before + 1 if distressed else 0
-		if int(b["distress_days"]) >= Defs.DISTRESS_DAYS_TO_ABANDON:
+		if int(b["distress_days"]) >= DISTRESS_DAYS_TO_ABANDON:
 			b["abandoned"] = 1
 			b["abandoned_days"] = 0
 			_set_capacity(b)
@@ -81,10 +102,10 @@ static func spawn_pass(state: CityState, rng: Rng, ctx: Dictionary) -> void:
 		return
 	var g := state.grid
 	var pop: int = int(state.stats.get("population", 0))
-	var cap: int = mini(Defs.SPAWN_CAP_BASE + pop / Defs.SPAWN_CAP_PER_POP, Defs.SPAWN_CAP_MAX)
+	var cap: int = mini(SPAWN_CAP_BASE + pop / SPAWN_CAP_PER_POP, SPAWN_CAP_MAX)
 	var spare: int = int(state.stats.get("power_capacity", 0)) - int(state.stats.get("power_used", 0))
 	var spawned := 0
-	for attempt in cap * Defs.SPAWN_ATTEMPTS_PER_CAP:
+	for attempt in cap * SPAWN_ATTEMPTS_PER_CAP:
 		if spawned >= cap:
 			break
 		var i: int = cands[rng.range_i(0, cands.size() - 1)]
@@ -92,7 +113,7 @@ static func spawn_pass(state: CityState, rng: Rng, ctx: Dictionary) -> void:
 			continue
 		var zone: int = g.zone[i]
 		var demand := _demand_for_zone(state, zone)
-		if demand <= 0.0 or not rng.chance(Defs.SPAWN_CHANCE_MIN + demand * Defs.SPAWN_CHANCE_SCALE):
+		if demand <= 0.0 or not rng.chance(SPAWN_CHANCE_MIN + demand * SPAWN_CHANCE_SCALE):
 			continue
 		var btype: int = Defs.BTYPE_FOR_ZONE[zone]
 		var need: int = Defs.POWER_USE_GROWN[btype]
@@ -118,14 +139,14 @@ static func level_pass(state: CityState, rng: Rng, ctx: Dictionary) -> void:
 			continue
 		var x: int = int(b["x"])
 		var y: int = int(b["y"])
-		if g.is_powered(x, y) and g.is_watered(x, y) and int(b["happiness"]) >= Defs.LEVEL_MIN_HAPPINESS:
+		if g.is_powered(x, y) and g.is_watered(x, y) and int(b["happiness"]) >= LEVEL_MIN_HAPPINESS:
 			cands.append(id)
 	if cands.is_empty():
 		return
 	var pop: int = int(state.stats.get("population", 0))
-	var cap: int = mini(Defs.LEVEL_CAP_BASE + pop / Defs.LEVEL_CAP_PER_POP, Defs.LEVEL_CAP_MAX)
+	var cap: int = mini(LEVEL_CAP_BASE + pop / LEVEL_CAP_PER_POP, LEVEL_CAP_MAX)
 	var done := 0
-	for attempt in cap * Defs.SPAWN_ATTEMPTS_PER_CAP:
+	for attempt in cap * SPAWN_ATTEMPTS_PER_CAP:
 		if done >= cap:
 			break
 		var id: int = cands[rng.range_i(0, cands.size() - 1)]
@@ -133,7 +154,7 @@ static func level_pass(state: CityState, rng: Rng, ctx: Dictionary) -> void:
 		if int(b["level"]) >= Defs.MAX_LEVEL:
 			continue
 		var demand := _demand_for_zone(state, int(b["zone"]))
-		if demand <= 0.0 or not rng.chance(demand * Defs.LEVEL_CHANCE_SCALE):
+		if demand <= 0.0 or not rng.chance(demand * LEVEL_CHANCE_SCALE):
 			continue
 		b["level"] = int(b["level"]) + 1
 		_set_capacity(b)

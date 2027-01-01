@@ -7,6 +7,7 @@ signal players_changed
 signal rejected(reason: String)   ## the host refused us
 signal welcomed                   ## we hold the host's city now
 
+const PROTOCOL_VERSION: int = 1  ## bump when peers of different builds can't play together
 const MSG_HELLO := "hello"
 const MSG_WELCOME := "welcome"
 const MSG_REJECT := "reject"
@@ -34,7 +35,7 @@ func _on_hosting_started() -> void:
 	players_changed.emit()
 
 func _on_joined_server() -> void:
-	net.send(net.HOST_ID, {"type": MSG_HELLO, "version": Defs.PROTOCOL_VERSION,
+	net.send(net.HOST_ID, {"type": MSG_HELLO, "version": PROTOCOL_VERSION,
 		"name": session.profile.display_name, "color": session.profile.color_index})
 
 func _on_offline() -> void:
@@ -69,7 +70,7 @@ func _last_seq() -> int:
 func _on_hello(from: int, msg: Dictionary) -> void:
 	if players.has(from):
 		return
-	if not (msg.get("version") is int) or msg["version"] != Defs.PROTOCOL_VERSION:
+	if not (msg.get("version") is int) or msg["version"] != PROTOCOL_VERSION:
 		net.send(from, {"type": MSG_REJECT, "reason": REJECT_VERSION})
 		net.kick_after_flush(from)
 		return

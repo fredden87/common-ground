@@ -49,7 +49,7 @@ func test_port_validation() -> void:
 	assert_eq(s.validate_port(70000), s.ERR_BAD_PORT)
 
 func test_room_for_four_players() -> void:
-	assert_eq(Defs.MAX_CLIENTS + 1, 4)
+	assert_eq(load(NM).MAX_CLIENTS + 1, 4)
 
 func test_bad_input_is_reported_without_connecting() -> void:
 	var n := _nm()

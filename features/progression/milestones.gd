@@ -2,9 +2,20 @@ class_name Milestones
 extends RefCounted
 ## Population milestones → permanent unlocks stored in state.unlocked.
 
+## Reached by (peak) population; unlocks are permanent. Tools not listed are always open.
+const MILESTONES: Array[Dictionary] = [
+	{"pop": 100, "name": "Village", "unlocks": ["police", "clinic"]},
+	{"pop": 500, "name": "Town", "unlocks": ["fire", "school"]},
+	{"pop": 2000, "name": "City", "unlocks": []},
+	{"pop": 10000, "name": "Metropolis", "unlocks": []},
+]
+const BTYPE_UNLOCK: Dictionary = {
+	Defs.BType.POLICE: "police", Defs.BType.CLINIC: "clinic", Defs.BType.FIRE: "fire", Defs.BType.SCHOOL: "school",
+}
+
 ## Unlock id needed for a btype ("" = always available).
 static func unlock_key(btype: int) -> String:
-	return Defs.BTYPE_UNLOCK.get(btype, "")
+	return BTYPE_UNLOCK.get(btype, "")
 
 static func is_unlocked(state: CityState, btype: int) -> bool:
 	var k := unlock_key(btype)
@@ -15,7 +26,7 @@ static func required_pop(btype: int) -> int:
 	var k := unlock_key(btype)
 	if k == "":
 		return 0
-	for m in Defs.MILESTONES:
+	for m in MILESTONES:
 		if (m["unlocks"] as Array).has(k):
 			return int(m["pop"])
 	return 0
@@ -29,8 +40,8 @@ static func update(state: CityState) -> Array[String]:
 	var reached: Array[String] = []
 	var pop: int = int(state.stats.get("population", 0))
 	var lvl := level(state)
-	for i in range(lvl + 1, Defs.MILESTONES.size()):
-		var m: Dictionary = Defs.MILESTONES[i]
+	for i in range(lvl + 1, MILESTONES.size()):
+		var m: Dictionary = MILESTONES[i]
 		if pop < int(m["pop"]):
 			break
 		for u in m["unlocks"]:
@@ -42,6 +53,6 @@ static func update(state: CityState) -> Array[String]:
 
 ## Sandbox / tests: everything open.
 static func unlock_all(state: CityState) -> void:
-	for k in Defs.BTYPE_UNLOCK.values():
+	for k in BTYPE_UNLOCK.values():
 		if not state.unlocked.has(k):
 			state.unlocked.append(k)

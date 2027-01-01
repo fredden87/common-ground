@@ -28,7 +28,7 @@ func test_police_coverage_raises_happiness() -> void:
 	Happiness.update(s)
 	assert_true(s.coverage[s.grid.idx(22, 11)] & Defs.Cover.POLICE)
 	assert_true(not (s.coverage[s.grid.idx(50, 11)] & Defs.Cover.POLICE))
-	assert_eq(int(near["happiness"]) - int(far["happiness"]), Defs.COVER_BONUS[Defs.Cover.POLICE])
+	assert_eq(int(near["happiness"]) - int(far["happiness"]), Happiness.COVER_BONUS[Defs.Cover.POLICE])
 
 func test_unpowered_service_gives_no_coverage_but_park_does() -> void:
 	var s := CityState.new()
@@ -73,7 +73,7 @@ func test_tax_and_missing_utilities_lower_happiness() -> void:
 	s.tax_rate = Defs.DEFAULT_TAX_RATE + 5
 	var changed := Happiness.update(s)
 	assert_true(changed.has(int(h["id"])))
-	assert_eq(int(h["happiness"]), at_default - 5 * Defs.HAPPINESS_TAX_PER_POINT)
+	assert_eq(int(h["happiness"]), at_default - 5 * Happiness.HAPPINESS_TAX_PER_POINT)
 	assert_true(s.stats.has("happiness"))
 
 func test_layers_rebuilt_after_load() -> void:

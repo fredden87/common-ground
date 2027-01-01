@@ -6,17 +6,24 @@ extends RefCounted
 ## watered road draw from it. Each network's capacity is allocated to buildings in
 ## ascending id order (oldest first) so shortages are deterministic.
 
+const WATER_PUMP_CAPACITY: int = 500
+const WATER_USE_GROWN: Dictionary = { Defs.BType.RES: 4, Defs.BType.COM: 4, Defs.BType.IND: 6 }
+const POWER_USE_PLACED: Dictionary = {
+	Defs.BType.WATER_PUMP: 20, Defs.BType.POLICE: 10, Defs.BType.FIRE: 10, Defs.BType.CLINIC: 12, Defs.BType.SCHOOL: 12,
+}
+const WATER_USE_PLACED: Dictionary = { Defs.BType.POLICE: 5, Defs.BType.FIRE: 10, Defs.BType.CLINIC: 8, Defs.BType.SCHOOL: 8 }
+
 static func power_use(b: Dictionary) -> int:
 	var t: int = int(b["type"])
 	if Defs.POWER_USE_GROWN.has(t):
 		return Defs.POWER_USE_GROWN[t] * int(b["level"])
-	return Defs.POWER_USE_PLACED.get(t, 0)
+	return POWER_USE_PLACED.get(t, 0)
 
 static func water_use(b: Dictionary) -> int:
 	var t: int = int(b["type"])
-	if Defs.WATER_USE_GROWN.has(t):
-		return Defs.WATER_USE_GROWN[t] * int(b["level"])
-	return Defs.WATER_USE_PLACED.get(t, 0)
+	if WATER_USE_GROWN.has(t):
+		return WATER_USE_GROWN[t] * int(b["level"])
+	return WATER_USE_PLACED.get(t, 0)
 
 static func recompute(state: CityState) -> void:
 	var g := state.grid
@@ -154,8 +161,8 @@ static func _compute_water(state: CityState) -> void:
 						labels[k] = comp
 		for i in tiles:
 			g.water[i] = 1
-		capacity[comp] = int(capacity.get(comp, 0)) + Defs.WATER_PUMP_CAPACITY
-		total_cap += Defs.WATER_PUMP_CAPACITY
+		capacity[comp] = int(capacity.get(comp, 0)) + WATER_PUMP_CAPACITY
+		total_cap += WATER_PUMP_CAPACITY
 	var used := 0
 	for id in ids:
 		var b: Dictionary = state.buildings[id]

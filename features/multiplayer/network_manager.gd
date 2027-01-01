@@ -13,6 +13,9 @@ signal message_received(from: int, msg: Dictionary)
 
 enum State { OFFLINE, HOSTING, CONNECTING, CONNECTED }
 
+const DEFAULT_PORT: int = 7777
+const MAX_PLAYERS: int = 4
+const MAX_CLIENTS: int = MAX_PLAYERS - 1  ## the host is a player too
 const HOST_ID: int = 1
 const ERR_NO_ADDRESS := "Enter the host's address"
 const ERR_BAD_ADDRESS := "That address doesn't look right"
@@ -51,7 +54,7 @@ func peers() -> Array[int]:
 	return _peers.duplicate()
 
 ## Returns "" on success, else a reason for the player.
-func host(port: int = Defs.DEFAULT_PORT, max_clients: int = Defs.MAX_CLIENTS) -> String:
+func host(port: int = DEFAULT_PORT, max_clients: int = MAX_CLIENTS) -> String:
 	if is_online():
 		return ERR_BUSY
 	var port_err := validate_port(port)
@@ -68,7 +71,7 @@ func host(port: int = Defs.DEFAULT_PORT, max_clients: int = Defs.MAX_CLIENTS) ->
 
 ## Starts connecting; "" means the attempt began. The result arrives as joined_server or
 ## join_failed.
-func join(address: String, port: int = Defs.DEFAULT_PORT) -> String:
+func join(address: String, port: int = DEFAULT_PORT) -> String:
 	if is_online():
 		return ERR_BUSY
 	var addr := address.strip_edges()

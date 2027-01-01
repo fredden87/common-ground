@@ -62,7 +62,7 @@ func test_mirror_matches_host_over_200_ticks() -> void:
 func test_collapse_and_regrow_in_delta() -> void:
 	var host := CityState.new()
 	host.grid = Grid.new(16, 16)
-	var id := host.add_building(Defs.BType.RES, Rect2i(3, 3, 1, 1), {"abandoned": 1, "abandoned_days": Defs.ABANDONED_DAYS_TO_COLLAPSE - 1})
+	var id := host.add_building(Defs.BType.RES, Rect2i(3, 3, 1, 1), {"abandoned": 1, "abandoned_days": Growth.ABANDONED_DAYS_TO_COLLAPSE - 1})
 	var mirror := CityState.from_dict(host.to_dict())
 	var d := Simulation.tick(host)
 	assert_eq(d["removed"], [id])

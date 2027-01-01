@@ -50,7 +50,7 @@ func test_history_capped_at_24_months() -> void:
 	var s := _city()
 	for i in 30:
 		Economy.monthly(s)
-	assert_eq((s.history["money"] as Array).size(), Defs.HISTORY_MONTHS)
+	assert_eq((s.history["money"] as Array).size(), Economy.HISTORY_MONTHS)
 	assert_eq(s.history["money"][-1], s.money)
 
 func test_bankruptcy_after_three_months() -> void:

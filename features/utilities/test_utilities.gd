@@ -89,8 +89,8 @@ func test_water_needs_powered_pump_and_flows_through_roads() -> void:
 	assert_true(s.grid.is_powered(25, 11), "pump powered via road")
 	assert_true(s.grid.is_watered(5, 11), "house gets water via road pipes")
 	assert_true(s.grid.is_watered(12, 10), "road tile carries water")
-	assert_eq(s.stats["water_capacity"], Defs.WATER_PUMP_CAPACITY)
-	assert_eq(s.stats["water_used"], Defs.WATER_USE_GROWN[Defs.BType.RES])
+	assert_eq(s.stats["water_capacity"], Utilities.WATER_PUMP_CAPACITY)
+	assert_eq(s.stats["water_used"], Utilities.WATER_USE_GROWN[Defs.BType.RES])
 	# a house not touching a road gets no water even if powered via neighbour
 	var h2 := _house(s, 5, 12)
 	assert_true(s.grid.is_powered(5, 12))

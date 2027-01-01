@@ -60,7 +60,7 @@ budget, toasts, pause, settings, save slots). Single-player in play; `NetworkMan
   plants; road/line tiles of a live network get power=1 even with no spare capacity.
   Water: only *powered* pumps; flows through ROAD tiles only; buildings must touch a
   watered road. Capacity per network allocated oldest-id-first. Usage in
-  `Defs.POWER_USE_*`/`WATER_USE_*` (grown = base×level). Stats: power_capacity/used,
+  `Defs.POWER_USE_GROWN` and `Utilities.POWER_USE_PLACED`/`WATER_USE_*` (grown = base×level). Stats: power_capacity/used,
   water_capacity/used. Parks use no power/water.
 - Demand: `Demand.compute_from(pop, jobs_c, jobs_i, tax)` is pure; `Demand.update(state)`
   writes stats population/jobs_c/jobs_i/demand_r/c/i (floats −1..1). Constants in Defs
@@ -69,10 +69,10 @@ budget, toasts, pause, settings, save slots). Single-player in play; `NetworkMan
   spawn and level passes are in `Growth`; `tick` only fixes their order.
   Order: day+1 → distress/abandon/collapse → spawn → level → recompute (if changed) →
   Demand.update. Spawn: zoned empty tile, road within 3, a powered 4-neighbour, global spare
-  power ≥ need; chance 0.15+0.7·demand; caps in Defs. Level-up: powered+watered+happiness≥50,
+  power ≥ need; chance 0.15+0.7·demand; caps in Growth. Level-up: powered+watered+happiness≥50,
   chance 0.25·demand. Distress (unpowered or happiness<15) 30 days → abandoned (pop/jobs 0);
   abandoned 90 days → removed (zone stays). Grown buildings get a `seed` field for visuals.
-  pop/jobs = Defs.GROWN_CAPACITY[type][level] (full immediately).
+  pop/jobs = Growth.GROWN_CAPACITY[type][level] (full immediately).
   Delta keys: day, money, rng_state(str), stats, history, unlocked, next_id, added[],
   updated[] (full building dicts), removed[ids], cleared_trees[tile idx], dirty[x,y,w,h]|[].
   Monthly economy hook goes in tick (1.11).
@@ -91,7 +91,7 @@ budget, toasts, pause, settings, save slots). Single-player in play; `NetworkMan
   expenses/population (≤24 entries); stats.bankrupt_months / stats.bankrupt (bool).
   `Economy.estimate()` for UI projections. Commands `set_tax {rate}` / `set_speed {speed}`
   exist; host-only restriction is the net layer's job (4.4).
-- Milestones: Defs.MILESTONES (pop 100 Village: police+clinic; 500 Town: fire+school;
+- Milestones: Milestones.MILESTONES (pop 100 Village: police+clinic; 500 Town: fire+school;
   2000 City, 10000 Metropolis: titles only — DESIGN's "bigger plants" not implemented yet).
   stats.milestone = highest index reached (−1/absent = none). `Milestones.update()` runs in
   the tick after Demand; delta["milestones"] lists names reached that tick (for toasts).
@@ -215,7 +215,7 @@ budget, toasts, pause, settings, save slots). Single-player in play; `NetworkMan
   queued packets.
 - Lobby (`GameSession.lobby`): hello → welcome {players, snapshot, size} (var_to_bytes + zstd) or
   reject; player_joined/left broadcasts. `players` = id -> {name, color}; colour clashes get the next
-  free one. Bump `Defs.PROTOCOL_VERSION` on incompatible changes. Snapshots go through
+  free one. Bump `Lobby.PROTOCOL_VERSION` on incompatible changes. Snapshots go through
   `SaveSystem.city_from_dict` (validated) and `GameSession.install_city`.
 - CommandRouter (`GameSession.router`, set up by `connect_network(net)`): client `submit` sends a
   request and returns "" (the result arrives later as command_applied or command_rejected); host
@@ -280,3 +280,4 @@ budget, toasts, pause, settings, save slots). Single-player in play; `NetworkMan
 - 2027-01-01: 3B.10 Dependency cycles removed: `ViewGroups` (core) holds the group names, `MapGen.new_city` replaces `CityState.create`, `TextFormat` (core) holds the number and date text, and main connects the HUD's budget button to the budget panel. Core uses no feature and no two features depend on each other. Renders pixel-identical.
 - 2027-01-01: 3B.11 `RoadCommand` (roads), `BulldozeCommand` (build_tools) and `CommandUtil` (core) split out of `commands.gd`, which keeps the types and the dispatch. Golden checksum unchanged.
 - 2027-01-01: 3B.12 `Growth` (features/growth) split out of `simulation.gd`: the distress, spawn and level passes. `Simulation.tick` still holds the order in one list. Golden checksum unchanged.
+- 2027-01-01: 3B.13 Constants that only one slice uses moved from `Defs` to that slice's class: `Growth`, `Demand`, `Happiness`, `Economy`, `Milestones`, `Utilities`, `Lobby` and the NetworkManager script. Values and golden checksum unchanged.

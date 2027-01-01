@@ -47,7 +47,7 @@ static func toast(text: String, kind: int) -> Dictionary:
 ## "City reached: Town. Unlocked fire, school."
 static func milestone_toast(milestone_name: String) -> Dictionary:
 	var text := "Milestone reached: %s!" % milestone_name
-	for m: Dictionary in Defs.MILESTONES:
+	for m: Dictionary in Milestones.MILESTONES:
 		if m["name"] == milestone_name and not (m["unlocks"] as Array).is_empty():
 			text += " Unlocked: %s." % ", ".join(PackedStringArray(m["unlocks"]))
 	return toast(text, Kind.MILESTONE)

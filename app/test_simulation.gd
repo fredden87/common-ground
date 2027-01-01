@@ -84,14 +84,14 @@ func test_abandon_then_collapse_when_power_lost() -> void:
 			plant_id = id
 	_ok(s, {"type": Commands.BULLDOZE_RECT, "x": 1, "y": 17, "w": 3, "h": 3})
 	assert_true(not s.buildings.has(plant_id))
-	_run(s, Defs.DISTRESS_DAYS_TO_ABANDON)
+	_run(s, Growth.DISTRESS_DAYS_TO_ABANDON)
 	var abandoned := 0
 	for b in s.buildings.values():
 		abandoned += int(b["abandoned"])
 		assert_eq(int(b["pop"]) + int(b["jobs"]), 0, "abandoned buildings empty")
 	assert_eq(abandoned, s.buildings.size(), "all abandoned")
 	assert_eq(int(s.stats["population"]), 0)
-	_run(s, Defs.ABANDONED_DAYS_TO_COLLAPSE)
+	_run(s, Growth.ABANDONED_DAYS_TO_COLLAPSE)
 	assert_eq(s.buildings.size(), 0, "collapsed")
 	assert_true(s.grid.get_zone(12, 18) == Defs.Zone.R, "zone survives collapse")
 

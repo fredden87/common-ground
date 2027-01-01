@@ -94,7 +94,7 @@ func test_wrong_version_is_rejected_with_a_message() -> void:
 	# Stand in for an old build: send our own hello with another version.
 	c["net"].joined_server.disconnect(c["lobby"]._on_joined_server)
 	c["net"].joined_server.connect(func() -> void:
-		c["net"].send(1, {"type": Lobby.MSG_HELLO, "version": Defs.PROTOCOL_VERSION + 1, "name": "x", "color": 0}))
+		c["net"].send(1, {"type": Lobby.MSG_HELLO, "version": Lobby.PROTOCOL_VERSION + 1, "name": "x", "color": 0}))
 	c["net"].join("127.0.0.1", PORT)
 	assert_true(_pump([h, c], func() -> bool: return not why.is_empty()), "told why")
 	assert_eq(why, [Lobby.REJECT_VERSION])

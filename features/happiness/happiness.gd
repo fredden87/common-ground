@@ -2,6 +2,26 @@ class_name Happiness
 extends RefCounted
 ## Service coverage, pollution and land value layers, and per-building happiness.
 
+const COVER_BONUS: Dictionary = {
+	Defs.Cover.POLICE: 8, Defs.Cover.FIRE: 6, Defs.Cover.CLINIC: 8, Defs.Cover.SCHOOL: 8, Defs.Cover.PARK: 10,
+}
+const HAPPINESS_TAX_PER_POINT: int = 2   ## −2 per tax % above default (+2 per % below)
+const POLLUTION_HAPPINESS_DIV: int = 4   ## happiness −= pollution / DIV (halved for IND)
+## Pollution emitted at source; falls off linearly to 0 at radius.
+const POLLUTION_IND_PER_LEVEL: int = 30
+const POLLUTION_IND_RADIUS: int = 6
+const POLLUTION_PLANT: int = 120
+const POLLUTION_PLANT_RADIUS: int = 9
+const LAND_BASE: int = 30
+const LAND_PARK_BONUS: int = 25
+const LAND_COM_BONUS: int = 3            ## per commercial building within LAND_COM_RADIUS
+const LAND_COM_RADIUS: int = 4
+const LAND_COM_MAX: int = 15
+const LAND_WATER_BONUS: int = 15         ## within LAND_WATER_RADIUS of water
+const LAND_WATER_RADIUS: int = 3
+const LAND_COVER_BONUS: int = 4          ## per service type covering the tile
+const LAND_POLLUTION_DIV: int = 3
+
 static var _water_cache_grid: Grid = null
 static var _water_cache := PackedByteArray()
 static var _EMPTY8 := PackedByteArray()
@@ -24,11 +44,11 @@ static func compute_layers(state: CityState) -> void:
 			if t == Defs.BType.PARK or g.is_powered(int(b["x"]), int(b["y"])):
 				_stamp_cover(g, state.coverage, c, Defs.SERVICE_RADIUS[t], Defs.SERVICE_COVER[t])
 		elif t == Defs.BType.IND and int(b["abandoned"]) == 0:
-			_stamp_falloff(g, pol, c, Defs.POLLUTION_IND_RADIUS, Defs.POLLUTION_IND_PER_LEVEL * int(b["level"]))
+			_stamp_falloff(g, pol, c, POLLUTION_IND_RADIUS, POLLUTION_IND_PER_LEVEL * int(b["level"]))
 		elif t == Defs.BType.POWER_PLANT:
-			_stamp_falloff(g, pol, c, Defs.POLLUTION_PLANT_RADIUS, Defs.POLLUTION_PLANT)
+			_stamp_falloff(g, pol, c, POLLUTION_PLANT_RADIUS, POLLUTION_PLANT)
 		if t == Defs.BType.COM and int(b["abandoned"]) == 0:
-			_stamp_cover_count(g, com, c, Defs.LAND_COM_RADIUS)
+			_stamp_cover_count(g, com, c, LAND_COM_RADIUS)
 	var pb := PackedByteArray(); pb.resize(n)
 	for i in n:
 		if pol[i] != 0:
@@ -79,7 +99,7 @@ static func _near_water(g: Grid) -> PackedByteArray:
 		return _water_cache
 	var n := g.size()
 	var near := PackedByteArray(); near.resize(n)
-	var wr: int = Defs.LAND_WATER_RADIUS
+	var wr: int = LAND_WATER_RADIUS
 	for i in n:
 		if g.terrain[i] != Defs.Terrain.WATER:
 			continue
@@ -102,16 +122,16 @@ static func _compute_land_value(state: CityState, com: PackedInt32Array) -> void
 	var lv := state.land_value
 	for i in n:
 		var cov: int = cov_layer[i]
-		var v: int = Defs.LAND_BASE
+		var v: int = LAND_BASE
 		if cov != 0:
 			if cov & Defs.Cover.PARK:
-				v += Defs.LAND_PARK_BONUS
-			v += _SERVICE_BITS_COUNT[cov & 15] * Defs.LAND_COVER_BONUS
+				v += LAND_PARK_BONUS
+			v += _SERVICE_BITS_COUNT[cov & 15] * LAND_COVER_BONUS
 		if com[i] != 0:
-			v += mini(com[i] * Defs.LAND_COM_BONUS, Defs.LAND_COM_MAX)
+			v += mini(com[i] * LAND_COM_BONUS, LAND_COM_MAX)
 		if near_water[i] != 0 and terr[i] != Defs.Terrain.WATER:
-			v += Defs.LAND_WATER_BONUS
-		v -= pol_layer[i] / Defs.LAND_POLLUTION_DIV
+			v += LAND_WATER_BONUS
+		v -= pol_layer[i] / LAND_POLLUTION_DIV
 		lv[i] = clampi(v, 0, 100)
 	state.land_value = lv
 
@@ -123,12 +143,12 @@ static func building_happiness(state: CityState, b: Dictionary) -> int:
 	var i := g.idx(x, y)
 	var h: int = Defs.HAPPINESS_BASE
 	var cov: int = state.coverage[i]
-	for bit in Defs.COVER_BONUS:
+	for bit in COVER_BONUS:
 		if cov & bit:
-			h += Defs.COVER_BONUS[bit]
-	var pdiv: int = Defs.POLLUTION_HAPPINESS_DIV * (2 if int(b["type"]) == Defs.BType.IND else 1)
+			h += COVER_BONUS[bit]
+	var pdiv: int = POLLUTION_HAPPINESS_DIV * (2 if int(b["type"]) == Defs.BType.IND else 1)
 	h -= state.pollution[i] / pdiv
-	h -= (state.tax_rate - Defs.DEFAULT_TAX_RATE) * Defs.HAPPINESS_TAX_PER_POINT
+	h -= (state.tax_rate - Defs.DEFAULT_TAX_RATE) * HAPPINESS_TAX_PER_POINT
 	if not g.is_powered(x, y):
 		h -= Defs.HAPPINESS_NO_POWER
 	if not g.is_watered(x, y):
@@ -143,16 +163,16 @@ static func breakdown(state: CityState, b: Dictionary) -> Array:
 	var y: int = int(b["y"])
 	var i := g.idx(x, y)
 	var cov: int = state.coverage[i]
-	var pdiv: int = Defs.POLLUTION_HAPPINESS_DIV * (2 if int(b["type"]) == Defs.BType.IND else 1)
+	var pdiv: int = POLLUTION_HAPPINESS_DIV * (2 if int(b["type"]) == Defs.BType.IND else 1)
 	var items: Array = [
 		["Base", Defs.HAPPINESS_BASE],
-		["Police", Defs.COVER_BONUS[Defs.Cover.POLICE] if cov & Defs.Cover.POLICE else 0],
-		["Fire", Defs.COVER_BONUS[Defs.Cover.FIRE] if cov & Defs.Cover.FIRE else 0],
-		["Clinic", Defs.COVER_BONUS[Defs.Cover.CLINIC] if cov & Defs.Cover.CLINIC else 0],
-		["School", Defs.COVER_BONUS[Defs.Cover.SCHOOL] if cov & Defs.Cover.SCHOOL else 0],
-		["Park", Defs.COVER_BONUS[Defs.Cover.PARK] if cov & Defs.Cover.PARK else 0],
+		["Police", COVER_BONUS[Defs.Cover.POLICE] if cov & Defs.Cover.POLICE else 0],
+		["Fire", COVER_BONUS[Defs.Cover.FIRE] if cov & Defs.Cover.FIRE else 0],
+		["Clinic", COVER_BONUS[Defs.Cover.CLINIC] if cov & Defs.Cover.CLINIC else 0],
+		["School", COVER_BONUS[Defs.Cover.SCHOOL] if cov & Defs.Cover.SCHOOL else 0],
+		["Park", COVER_BONUS[Defs.Cover.PARK] if cov & Defs.Cover.PARK else 0],
 		["Pollution", -(state.pollution[i] / pdiv)],
-		["Taxes", -(state.tax_rate - Defs.DEFAULT_TAX_RATE) * Defs.HAPPINESS_TAX_PER_POINT],
+		["Taxes", -(state.tax_rate - Defs.DEFAULT_TAX_RATE) * HAPPINESS_TAX_PER_POINT],
 		["No power", -Defs.HAPPINESS_NO_POWER if not g.is_powered(x, y) else 0],
 		["No water", -Defs.HAPPINESS_NO_WATER if not g.is_watered(x, y) else 0],
 	]

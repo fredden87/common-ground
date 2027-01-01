@@ -105,6 +105,10 @@ since is `tests/test_golden.gd`. It covers many slices, so it stays in `tests/` 
 - Move a `Defs` constant only if exactly one slice uses it, tests included in the search. Candidates:
   demand and growth tuning, pollution/land value/happiness tuning, tax and bankruptcy, milestones, plant
   and pump capacity, port and protocol version.
+- "Slice" means a feature folder here: `app/` tests may still refer to a moved constant.
+- Of the candidates, these stay in `Defs` because another slice's tests use them: `HAPPINESS_BASE`,
+  `HAPPINESS_NO_POWER`, `HAPPINESS_NO_WATER`, `POWER_PLANT_CAPACITY` (inspector) and `MAX_TAX_RATE` (growth).
+- `BTYPE_FOR_ZONE` stays too, although only growth uses it: it is the inverse of `ZONE_FOR_BTYPE`.
 - Enums, map and tile size, footprints, costs, `UPKEEP`, `SERVICE_RADIUS` and `POWER_USE_GROWN` stay in
   `Defs`: several slices use them. Values never change here.
 

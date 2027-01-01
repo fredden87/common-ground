@@ -2,6 +2,13 @@ class_name Economy
 extends RefCounted
 ## Monthly budget: taxes in, upkeep out, 24-month history, bankruptcy warning.
 
+const TAXABLE_PER_RESIDENT: int = 20    ## $ taxable income / resident / month
+const TAXABLE_PER_JOB: int = 25         ## $ taxable income / job / month
+const UPKEEP_ROAD_TILES_PER_DOLLAR: int = 2
+const UPKEEP_LINE_TILES_PER_DOLLAR: int = 5
+const HISTORY_MONTHS: int = 24
+const BANKRUPT_THRESHOLD: int = -10000
+const BANKRUPT_MONTHS: int = 3
 const HISTORY_KEYS: Array[String] = ["money", "income", "expenses", "population"]
 
 ## Projected budget for one month at the current state (used by UI and by monthly()).
@@ -26,11 +33,11 @@ static func estimate(state: CityState) -> Dictionary:
 	var lines: int = state.grid.net.count(Defs.Net.POWER_LINE)
 	var r := state.tax_rate
 	var d := {
-		"tax_res": pop * Defs.TAXABLE_PER_RESIDENT * r / 100,
-		"tax_com": jobs_c * Defs.TAXABLE_PER_JOB * r / 100,
-		"tax_ind": jobs_i * Defs.TAXABLE_PER_JOB * r / 100,
-		"upkeep_roads": roads / Defs.UPKEEP_ROAD_TILES_PER_DOLLAR,
-		"upkeep_power": upkeep_power + lines / Defs.UPKEEP_LINE_TILES_PER_DOLLAR,
+		"tax_res": pop * TAXABLE_PER_RESIDENT * r / 100,
+		"tax_com": jobs_c * TAXABLE_PER_JOB * r / 100,
+		"tax_ind": jobs_i * TAXABLE_PER_JOB * r / 100,
+		"upkeep_roads": roads / UPKEEP_ROAD_TILES_PER_DOLLAR,
+		"upkeep_power": upkeep_power + lines / UPKEEP_LINE_TILES_PER_DOLLAR,
 		"upkeep_water": upkeep_water,
 		"upkeep_services": upkeep_services,
 	}
@@ -53,15 +60,15 @@ static func monthly(state: CityState) -> Dictionary:
 	_push_history(state, "expenses", int(rep["expenses"]))
 	_push_history(state, "population", int(state.stats.get("population", 0)))
 	var months: int = int(state.stats.get("bankrupt_months", 0))
-	months = months + 1 if state.money < Defs.BANKRUPT_THRESHOLD else 0
+	months = months + 1 if state.money < BANKRUPT_THRESHOLD else 0
 	state.stats["bankrupt_months"] = months
-	state.stats["bankrupt"] = months >= Defs.BANKRUPT_MONTHS
+	state.stats["bankrupt"] = months >= BANKRUPT_MONTHS
 	return rep
 
 static func _push_history(state: CityState, key: String, value: int) -> void:
 	var arr: Array = state.history.get(key, [])
 	arr.append(value)
-	while arr.size() > Defs.HISTORY_MONTHS:
+	while arr.size() > HISTORY_MONTHS:
 		arr.pop_front()
 	state.history[key] = arr
 
