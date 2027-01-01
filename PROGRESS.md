@@ -152,7 +152,7 @@ budget, toasts, pause, settings, save slots). Single-player in play; `NetworkMan
 - BuildingView (main.tscn): one MultiMesh per (type, level, variant), slots tracked by
   InstanceBuckets (swap-remove). Ticks apply `delta` only; commands call `sync_all()` via the
   new GameSession signal `buildings_edited` (a dictionary diff, no mesh rebuild). Instance
-  alpha 0 = abandoned: shaders/building_body.gdshader greys it and windows stay dark.
+  alpha 0 = abandoned: features/buildings/building_body.gdshader greys it and windows stay dark.
   Headless MultiMesh getters return 0, so tests assert on `buckets`, not the MultiMesh.
 - DemoCity (app/demo_city.gd): `DemoCity.build(session, ticks)` returns {area, failures}.
   Uses only commands, except starting with $2M. Finds dry land near water, 4×4 blocks (R/R/C/I
@@ -273,3 +273,4 @@ budget, toasts, pause, settings, save slots). Single-player in play; `NetworkMan
 - 2027-01-01: 3B.4 Pilot slice `features/economy/`: sim, budget panel, chart, scene and tests side by side. The user approved the layout. The pilot showed that two panels reach into `app/hud` (budget panel: its button signal; save panel: its date and number text), which rule 1 forbids; 3B.10 fixes that.
 - 2027-01-01: 3B.5 Moved terrain, zoning, utilities and growth, one slice at a time with a gate run after each. Demo renders after the terrain, zoning and growth moves are pixel-identical to the original (utilities has no views).
 - 2027-01-01: 3B.6 Moved progression, saves, settings and inspector, one slice at a time with a gate run after each. Demo and menu renders are pixel-identical after every move.
+- 2027-01-01: 3B.7 Moved roads, traffic and atmosphere with their shaders, one slice at a time with a gate run after each. Demo and menu renders are pixel-identical after every move.

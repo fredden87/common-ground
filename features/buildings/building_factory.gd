@@ -26,14 +26,14 @@ static var _glass_mat: ShaderMaterial = null
 static func body_material() -> ShaderMaterial:
 	if _body_mat == null:
 		_body_mat = ShaderMaterial.new()
-		_body_mat.shader = load("res://shaders/building_body.gdshader")
+		_body_mat.shader = load("res://features/buildings/building_body.gdshader")
 	return _body_mat
 
 ## Shared by every building, so one parameter lights the whole city at night.
 static func glass_material() -> ShaderMaterial:
 	if _glass_mat == null:
 		_glass_mat = ShaderMaterial.new()
-		_glass_mat.shader = load("res://shaders/window.gdshader")
+		_glass_mat.shader = load("res://features/buildings/window.gdshader")
 	return _glass_mat
 
 static func mesh_for(btype: int, level: int, variant: int, far: bool = false) -> ArrayMesh:
