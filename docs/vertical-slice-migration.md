@@ -13,10 +13,10 @@ features/
   roads/    road_command.gd  road_view.gd  street_lights.gd  road.gdshader  test_road_view.gd ...
   ...
 tests/      run_tests.gd, test_case.gd, test_sanity.gd, cross-slice tests only
-tools/      unchanged
+tools/      gate, screenshots and the boundary check
 ```
 
-`scripts/`, `scenes/`, `shaders/` and `ui/` disappear.
+`scripts/`, `scenes/`, `shaders/` and `ui/` are gone. Status: done (all of Phase 3B).
 
 ### Rules
 1. **Dependencies:** `app` may use everything. A feature may use `core`, other features (no cycles)
@@ -53,9 +53,10 @@ added to the map. It imported, booted without errors and rendered the demo city.
 5. Commit. Never mix a move with a logic change; that keeps `git log --follow` and reverts useful.
 
 ## File map
-Made from the files at `587b094` and checked again in 3B.2: every file is listed. The only file added
-since is `tests/test_golden.gd`. It covers many slices, so it stays in `tests/` with `run_tests.gd`,
-`test_case.gd` and `test_sanity.gd`.
+Made from the files at `587b094` and checked again in 3B.2: every file that existed then is listed. 3B.2 added
+`tests/test_golden.gd`. It covers many slices, so it stays in `tests/` with `run_tests.gd`,
+`test_case.gd` and `test_sanity.gd`. Files that later tasks added are in "Code changes after the moves" or next
+to the code they belong to.
 
 | To | From |
 |---|---|

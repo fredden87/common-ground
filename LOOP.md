@@ -10,7 +10,7 @@ iteration after you.
 2. **Health check first.** Run `tools/check.sh`. If it fails, fixing it IS your task
    for this iteration (note it in PROGRESS.md).
 3. **Implement the task** following the architecture in `CLAUDE.md`. Write tests first
-   for anything in `scripts/sim/` or `scripts/net/`. If the task is too big for one
+   for any simulation file (`# layer: sim`) and anything in `features/multiplayer/`. If the task is too big for one
    iteration, split it into sub-tasks in `PLAN.md` and do only the first.
 4. **Verify.**
    - `tools/check.sh` must print `ALL CHECKS PASSED`.

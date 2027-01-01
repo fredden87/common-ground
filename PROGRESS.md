@@ -3,10 +3,10 @@
 ## Current status
 Phases 1–3 complete: tested simulation, 3D world, full UI (menu, HUD, toolbar, info panel, overlays,
 budget, toasts, pause, settings, save slots). Single-player in play; `NetworkManager` + `Lobby` connect peers and hand joiners the city; `CommandRouter` shares commands. Simulation ticks aren't synced yet.
+Phase 3B is complete: code is grouped by feature in `core/`, `app/` and `features/<name>/`, and the gate checks the dependency rules.
 
 ## Next up
-- PLAN.md Phase 3B (vertical slice migration) comes before the rest of Phase 4. Done: 3B.1–3B.4.
-- After Phase 3B: PLAN.md task 4.4 (Simulation sync): clients must stop running their own ticks. Also make time controls host-only on clients: HUD speed buttons, Space, Budget tax slider, and PauseMenu's speed changes (the host rejects them from clients, but the UI still offers them). The main menu's Join button is disabled until 4.10.
+- PLAN.md task 4.4 (Simulation sync): clients must stop running their own ticks. Also make time controls host-only on clients: HUD speed buttons, Space, Budget tax slider, and PauseMenu's speed changes (the host rejects them from clients, but the UI still offers them). The main menu's Join button is disabled until 4.10.
 
 ## Known issues
 - llvmpipe's shader compiler crashed (signal 11) when building shaders sampled a texture inside a helper function using a varying; inlining into fragment() fixed it. `tools/check.sh` doesn't render, so a shader crash can't fail the gate: always run a real screenshot after shader edits and confirm the "screenshot saved" line. Not tested on a real GPU.
@@ -282,3 +282,4 @@ budget, toasts, pause, settings, save slots). Single-player in play; `NetworkMan
 - 2027-01-01: 3B.12 `Growth` (features/growth) split out of `simulation.gd`: the distress, spawn and level passes. `Simulation.tick` still holds the order in one list. Golden checksum unchanged.
 - 2027-01-01: 3B.13 Constants that only one slice uses moved from `Defs` to that slice's class: `Growth`, `Demand`, `Happiness`, `Economy`, `Milestones`, `Utilities`, `Lobby` and the NetworkManager script. Values and golden checksum unchanged.
 - 2027-01-01: 3B.14 Boundary check in the gate (`tools/check_boundaries.sh`, rules in `tools/boundary_rules.gd`): layer dependencies, no circles between features, and purity of the files marked `# layer: sim`. A deliberate violation of each rule failed the gate. `test_living_world.gd` and `test_settings_pause.gd` split by feature.
+- 2027-01-01: 3B.15 Docs updated: `CLAUDE.md` (folders, dependency rules, layers, where constants and tests live), `README.md`, `LOOP.md` and the migration document. The open tasks in PLAN.md held no old paths.

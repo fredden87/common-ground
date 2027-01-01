@@ -141,7 +141,7 @@ before each task. No behaviour changes. Moves (3B.3–3B.9) contain no logic edi
 - [x] **3B.14 Boundary check.** Split the two mixed test files, then add `tools/check_boundaries.sh`
   to the gate: `# layer: sim` purity, allowed dependencies, no cycles.
   Done when: a deliberate violation of each rule fails the gate.
-- [ ] **3B.15 Docs.** Update `CLAUDE.md` (architecture, conventions, where constants live),
+- [x] **3B.15 Docs.** Update `CLAUDE.md` (architecture, conventions, where constants live),
   `README.md` and `LOOP.md`, and paths in open `PLAN.md` tasks.
 
 ## Phase 4 — Multiplayer (the core promise)

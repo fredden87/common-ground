@@ -26,7 +26,7 @@ var _token := RegEx.create_from_string("\"(?:[^\"\\\\]|\\\\.)*\"|'(?:[^'\\\\]|\\
 var _string := RegEx.create_from_string("\"(?:[^\"\\\\]|\\\\.)*\"|'(?:[^'\\\\]|\\\\.)*'")
 var _path := RegEx.create_from_string("res://([\\w/.-]+)")
 ## Loading by uid or relative path, which would hide a dependency from this check.
-var _hidden_path := RegEx.create_from_string("[\"']uid://|(?<![\\w.])(?:preload|load|extends)[\\s(]+[\"'](?!res://|user://)")
+var _hidden_path := RegEx.create_from_string("[\"']uid://|(?:(?<![\\w.])(?:preload|load|extends)|\\bResourceLoader\\.load)[\\s(]+[\"'](?!res://|user://)")
 ## Array methods that use the global random numbers. Rng.shuffle(array) takes an argument, so it passes.
 var _array_random := RegEx.create_from_string("\\.(shuffle(?=\\(\\s*\\))|pick_random\\b)")
 var _name := RegEx.create_from_string("(?<![\\w.$%])[A-Za-z_]\\w*")

@@ -32,12 +32,12 @@ All art is generated in code and shaders, so the project uses no imported models
 - **Utilities:** power and water networks with real capacity limits
 - **Economy:** taxes, upkeep, a budget panel with charts, and milestones that unlock new buildings
 - **Data overlays:** power, water, happiness, land value, pollution and service coverage
+- **Living world:** a day/night cycle, traffic, pedestrians, chimney smoke, and buildings that rise in a puff of dust
 - **Full game flow:** main menu, player profile, notifications, settings, pause menu and save slots
 
 **In development**
 
 - Live multiplayer with visible cursors, build previews, a player list and chat
-- Day/night cycle, traffic, pedestrians and construction effects
 - Procedural audio, a minimap, undo and a tutorial
 
 <div align="center">
@@ -97,20 +97,18 @@ UI / input → GameSession.submit(cmd) → host validates and applies → broadc
 
 | Path | Responsibility |
 |---|---|
-| `scripts/sim/` | Pure, deterministic simulation with no nodes, rendering or networking |
-| `scripts/net/` | ENet transport, lobby handshake and command routing |
-| `scripts/world/` | 3D presentation: terrain, roads, buildings, camera and picking |
-| `scripts/ui/` | HUD, toolbar, panels and menus |
-| `app/game_session.gd` | Autoload hub that owns the city state and routes commands |
-| `tests/` | Unit tests, including network tests over loopback |
-| `tools/` | Verification gate and off-screen screenshots |
+| `core/` | What several features share: city state, grid, constants, random numbers, camera and theme |
+| `features/<name>/` | One folder per feature (`roads`, `economy`, `multiplayer` and so on) with its simulation, 3D view, UI, shaders and tests |
+| `app/` | Puts it together: main scene, `GameSession`, command dispatch, tick order, HUD and menus |
+| `tests/` | Test runner and tests that cover many features |
+| `tools/` | Verification gate, dependency check and off-screen screenshots |
 
-This layout is about to change: the code will move from these layer folders to one folder per feature (`features/roads/`, `features/economy/` and so on), with shared code in `core/` and the parts that connect everything in `app/`. See the [migration plan](docs/vertical-slice-migration.md).
+Simulation files are marked `# layer: sim` and use no nodes, rendering or networking. The gate checks that, and that features don't depend on each other in circles.
 
 ## Development
 
 ```bash
-# Full verification gate: import, unit tests and a boot smoke test
+# Full verification gate: import, unit tests, dependency check and a boot smoke test
 tools/check.sh
 
 # Unit tests only
@@ -129,7 +127,7 @@ The project is being built by an autonomous Claude Code loop, working through th
 | [`PROGRESS.md`](PROGRESS.md) | Current state and notes from each iteration |
 | [`CLAUDE.md`](CLAUDE.md) | Architecture and code conventions |
 | [`LOOP.md`](LOOP.md) | Prompt for each iteration of the build loop |
-| [`docs/vertical-slice-migration.md`](docs/vertical-slice-migration.md) | Plan for moving to feature folders |
+| [`docs/vertical-slice-migration.md`](docs/vertical-slice-migration.md) | How the code was moved to feature folders, and the rules |
 
 ## Roadmap
 
@@ -138,8 +136,8 @@ The project is being built by an autonomous Claude Code loop, working through th
 | 1 | Simulation core | ✅ Done |
 | 2 | Playable single-player in 3D | ✅ Done |
 | 3 | UI and game flow | ✅ Done |
-| 3B | Move to feature folders (vertical slices) | ⏭️ Next |
-| 4 | Multiplayer | 🚧 Partly done: networking, lobby and command routing work; the rest follows 3B |
-| 5 | Life and visual polish | Planned |
+| 3B | Move to feature folders (vertical slices) | ✅ Done |
+| 4 | Multiplayer | 🚧 Partly done: networking, lobby and command routing work; the rest is next |
+| 5 | Life and visual polish | 🚧 Partly done: day/night cycle, traffic and ambient life work; audio and the minimap are among what's left |
 | 6 | Game feel and quality | Planned |
 | 7 | Release builds | Planned |

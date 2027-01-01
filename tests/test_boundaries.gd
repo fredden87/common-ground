@@ -58,6 +58,7 @@ func test_tests_may_use_app_but_not_close_a_cycle() -> void:
 func test_paths_must_be_visible_to_the_check() -> void:
 	_assert_reported(_problems("core/a.gd", "extends Node\nvar h := preload(\"uid://abc\")\n"), "use res:// paths")
 	_assert_reported(_problems("core/a.gd", "extends Node\nvar h := load(\"../app/hud.gd\")\n"), "use res:// paths")
+	_assert_reported(_problems("core/a.gd", "extends Node\nvar h := ResourceLoader.load(\"app/hud.gd\")\n"), "use res:// paths")
 	_assert_reported(_problems("core/a.gd", "extends \"../app/hud.gd\"\n"), "use res:// paths")
 	assert_eq(_problems("core/a.gd", "extends Node\nvar m := load(\"res://core/mesh_util.gd\")\nvar n := get_node(\"../Sibling\")\n"), [])
 
