@@ -31,7 +31,7 @@ func set_grid_visible(on: bool) -> void:
 
 func _build_nodes() -> void:
 	_material = ShaderMaterial.new()
-	_material.shader = load("res://shaders/terrain.gdshader")
+	_material.shader = load("res://features/terrain/terrain.gdshader")
 	var world: float = Defs.MAP_SIZE * Defs.TILE_SIZE
 	var plane := PlaneMesh.new()
 	plane.size = Vector2.ONE * world * OUTER_PLANE_FACTOR
@@ -42,7 +42,7 @@ func _build_nodes() -> void:
 	_ground.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(_ground)
 	_foliage = ShaderMaterial.new()
-	_foliage.shader = load("res://shaders/foliage.gdshader")
+	_foliage.shader = load("res://features/terrain/foliage.gdshader")
 	for v in TREE_VARIANTS:
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D

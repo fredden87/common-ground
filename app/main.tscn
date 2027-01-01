@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://app/main.gd" id="1"]
 [ext_resource type="Script" path="res://core/camera_rig.gd" id="2"]
-[ext_resource type="Script" path="res://scripts/world/terrain_view.gd" id="3"]
+[ext_resource type="Script" path="res://features/terrain/terrain_view.gd" id="3"]
 [ext_resource type="Script" path="res://scripts/world/tile_picker.gd" id="4"]
 [ext_resource type="Script" path="res://scripts/world/tool_controller.gd" id="5"]
 [ext_resource type="Script" path="res://scripts/world/road_view.gd" id="6"]

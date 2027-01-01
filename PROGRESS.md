@@ -5,7 +5,7 @@ Phases 1–3 complete: tested simulation, 3D world, full UI (menu, HUD, toolbar,
 budget, toasts, pause, settings, save slots). Single-player in play; `NetworkManager` + `Lobby` connect peers and hand joiners the city; `CommandRouter` shares commands. Simulation ticks aren't synced yet.
 
 ## Next up
-- PLAN.md Phase 3B (vertical slice migration) comes before the rest of Phase 4. Done: 3B.1–3B.4. Stop after 3B.4 for the user's layout review.
+- PLAN.md Phase 3B (vertical slice migration) comes before the rest of Phase 4. Done: 3B.1–3B.4.
 - After Phase 3B: PLAN.md task 4.4 (Simulation sync): clients must stop running their own ticks. Also make time controls host-only on clients: HUD speed buttons, Space, Budget tax slider, and PauseMenu's speed changes (the host rejects them from clients, but the UI still offers them). The main menu's Join button is disabled until 4.10.
 
 ## Known issues
@@ -112,7 +112,7 @@ budget, toasts, pause, settings, save slots). Single-player in play; `NetworkMan
   distance)` for framing, `edge_scroll` export is off by default (settings toggle in 3.9).
   RMB under 4 px of travel is deliberately not a pan so 2.6 can treat it as "cancel".
   Uses `_unhandled_input`, so UI gets input first.
-- TerrainView: single plane (5× map size) + shaders/terrain.gdshader; RG8 per-tile data texture
+- TerrainView: single plane (5× map size) + features/terrain/terrain.gdshader; RG8 per-tile data texture
   (R water, G shore distance), built once per city because water never changes. Trees: 3
   MultiMesh variants, placement hashed from city seed + tile; rebuilt only if a changed rect
   really altered a tree tile. `set_grid_visible(bool)` for 2.6. Water visually rounds tile
@@ -270,4 +270,4 @@ budget, toasts, pause, settings, save slots). Single-player in play; `NetworkMan
 - 2027-01-01: 3B.1 Flaky ordering test fixed (30 clean runs). The test was wrong, not `CommandRouter`: commands from different players race to the host, so the number of refused bulldozes varies. It now waits until every command is either applied or refused.
 - 2027-01-01: 3B.2 Safety net done. The test runner searches `tests/`, `core/`, `features/` and `app/` recursively and fails below `MIN_TESTS` (the exact count: raise it when adding tests). `tests/test_golden.gd` plays all 8 command types over 200 ticks and compares a recorded checksum. Both checked by hiding a test file and changing an RNG call.
 - 2027-01-01: 3B.3 Moved the shared files to `core/` and the composition root to `app/` (main scene, GameSession autoload and theme paths updated in project.godot). The demo and menu screenshots are pixel-identical to before, rendered with `--fixed-fps 30`, which makes them repeatable.
-- 2027-01-01: 3B.4 Pilot slice `features/economy/`: sim, budget panel, chart, scene and tests side by side. No rule needed changing.
+- 2027-01-01: 3B.4 Pilot slice `features/economy/`: sim, budget panel, chart, scene and tests side by side. The user approved the layout. The pilot showed that two panels reach into `app/hud` (budget panel: its button signal; save panel: its date and number text), which rule 1 forbids; 3B.10 fixes that.

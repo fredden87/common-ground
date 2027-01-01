@@ -15,7 +15,7 @@ Co-op multiplayer city builder in **Godot 4.7 (GDScript)**. Read `DESIGN.md` for
 ## Architecture (keep to it)
 **Moving to feature folders (Phase 3B):** the layers below still hold, but files are leaving
 `scripts/`, `scenes/`, `shaders/` and `ui/` for `core/` (shared), `app/` (main, GameSession, Commands,
-Simulation, menus) and `features/<name>/`. Where each file goes: `docs/vertical-slice-migration.md`.
+Simulation, menus) and `features/<name>/`. Tests, scenes and shaders move next to their code. Where each file goes: `docs/vertical-slice-migration.md`.
 - `scripts/sim/` — **pure simulation**, `RefCounted` classes, no Nodes, no rendering, no
   networking. Fully unit-tested. `CityState` (all data, `to_dict()`/`from_dict()`),
   `Grid`, `Commands` (validate + apply), `Simulation` (tick), `Economy`, `Utilities`,
