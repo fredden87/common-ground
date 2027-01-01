@@ -53,7 +53,7 @@ func _rig() -> Array:
 	var hud: Node = load("res://app/hud.tscn").instantiate()
 	hud.session = session
 	hud._ready()
-	var panel: Node = load("res://scenes/ui/budget_panel.tscn").instantiate()
+	var panel: Node = load("res://features/economy/budget_panel.tscn").instantiate()
 	panel.session = session
 	panel.hud = hud
 	panel._ready()
