@@ -20,7 +20,7 @@ func _ready() -> void:
 	if session == null:
 		session = GameSession
 	_material = ShaderMaterial.new()
-	_material.shader = load("res://shaders/overlay.gdshader")
+	_material.shader = load("res://features/happiness/overlay.gdshader")
 	_plane = MeshInstance3D.new()
 	_plane.mesh = PlaneMesh.new()
 	_plane.material_override = _material

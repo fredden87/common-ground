@@ -98,7 +98,7 @@ func _rig() -> Array:
 	view.session = session
 	view._ready()
 	session.new_game(3, 32, 32)
-	var bar: Node = load("res://scenes/ui/overlay_bar.tscn").instantiate()
+	var bar: Node = load("res://features/happiness/overlay_bar.tscn").instantiate()
 	bar.overlay = view
 	bar._ready()
 	return [view, bar, session]

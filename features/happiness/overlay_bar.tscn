@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="Script" path="res://scripts/ui/overlay_bar.gd" id="1"]
+[ext_resource type="Script" path="res://features/happiness/overlay_bar.gd" id="1"]
 
 [node name="OverlayBar" type="PanelContainer"]
 anchors_preset = 3
