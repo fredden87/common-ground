@@ -120,7 +120,7 @@ before each task. No behaviour changes. Moves (3B.3–3B.9) contain no logic edi
   and fails below a minimum test count. Add a golden test: fixed seed + scripted commands + 200 ticks
   → recorded checksum. Update the file map with files added since it was written.
   Done when: a deliberately hidden test file and a changed RNG call each fail the gate.
-- [ ] **3B.3 `core/` and `app/`.** Move the shared files, autoload, main scene and theme.
+- [x] **3B.3 `core/` and `app/`.** Move the shared files, autoload, main scene and theme.
   Done when: boot smoke passes and a screenshot matches the one from before. 🎨
 - [ ] **3B.4 Pilot slice: economy.** Move sim, budget UI, scene and tests. Adjust the rules if
   something feels wrong. Done when: the user has reviewed the layout; don't start 3B.5 before that.

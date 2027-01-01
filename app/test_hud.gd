@@ -1,11 +1,11 @@
 extends TestCase
 
-const HudScript := preload("res://scripts/ui/hud.gd")
+const HudScript := preload("res://app/hud.gd")
 
 func _hud() -> Array:
-	var session: Node = load("res://scripts/game_session.gd").new()
+	var session: Node = load("res://app/game_session.gd").new()
 	session.new_game(3, 32, 32)
-	var hud: Node = load("res://scenes/ui/hud.tscn").instantiate()
+	var hud: Node = load("res://app/hud.tscn").instantiate()
 	hud.session = session
 	hud._ready()  # the runner's tree never delivers _ready, so tests call it themselves
 	return [hud, session]

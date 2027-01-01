@@ -2,7 +2,7 @@ shader_type spatial;
 // Roads, sidewalks and power lines. Vertex colour (sRGB) is the paint; vertex alpha says
 // which surface it is (RoadView.KIND_*), so asphalt and paving get their own texture.
 
-#include "res://shaders/world_fx.gdshaderinc"
+#include "res://core/world_fx.gdshaderinc"
 
 varying vec2 world_xz;
 varying float kind;

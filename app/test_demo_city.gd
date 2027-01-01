@@ -6,7 +6,7 @@ static var _session: Node = null
 ## The build is slow, so all tests share one run.
 func _built() -> Node:
 	if _session == null:
-		_session = load("res://scripts/game_session.gd").new()
+		_session = load("res://app/game_session.gd").new()
 		_report = DemoCity.build(_session, 240)
 	return _session
 

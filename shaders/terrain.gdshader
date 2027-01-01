@@ -3,7 +3,7 @@ shader_type spatial;
 // driven by per-tile data textures (map_data: R = water mask, G = distance from shore;
 // usage_map: R = built-on tile, which wears the ground around it).
 
-#include "res://shaders/world_fx.gdshaderinc"
+#include "res://core/world_fx.gdshaderinc"
 
 uniform sampler2D map_data : filter_linear, repeat_disable;
 uniform sampler2D usage_map : filter_linear, repeat_disable;

@@ -96,9 +96,9 @@ func test_panel_shows_current_values_and_closes() -> void:
 	p.free()
 
 func _pause() -> Array:
-	var session: Node = load("res://scripts/game_session.gd").new()
+	var session: Node = load("res://app/game_session.gd").new()
 	session.new_game(3, 24, 24)
-	var m: Node = load("res://scenes/ui/pause_menu.tscn").instantiate()
+	var m: Node = load("res://app/pause_menu.tscn").instantiate()
 	m.session = session
 	m.save_dir = DIR
 	m._ready()

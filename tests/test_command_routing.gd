@@ -2,7 +2,7 @@ extends TestCase
 ## A host and clients on real loopback ENet; commands flow through GameSession.submit.
 
 const NM := "res://scripts/net/network_manager.gd"
-const SESSION := "res://scripts/game_session.gd"
+const SESSION := "res://app/game_session.gd"
 const PORT: int = 47951
 const TIMEOUT_MS: int = 4000
 

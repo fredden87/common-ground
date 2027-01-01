@@ -3,7 +3,7 @@ shader_type spatial;
 // (BuildingParts.STYLE_*). Instance alpha 0 marks an abandoned building, which loses its
 // colour. INSTANCE_CUSTOM: r = per-building random, g = weathering 0..1.
 
-#include "res://shaders/world_fx.gdshaderinc"
+#include "res://core/world_fx.gdshaderinc"
 
 const float PLASTER = 1.0;
 const float BRICK = 2.0;

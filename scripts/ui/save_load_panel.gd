@@ -8,7 +8,7 @@ signal loaded
 
 enum Mode { SAVE, LOAD }
 
-const HudScript := preload("res://scripts/ui/hud.gd")
+const HudScript := preload("res://app/hud.gd")
 const DELETE_TEXT := "Delete"
 const DELETE_CONFIRM := "Sure?"
 const DEFAULT_NAME := "My City"

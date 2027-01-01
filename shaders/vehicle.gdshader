@@ -2,7 +2,7 @@ shader_type spatial;
 // Cars, trucks and pedestrians. Vertex alpha flags lamps: 0.2 = headlight, 0.6 = tail light,
 // so instance tinting (the paint job) never touches their colour at night.
 
-#include "res://shaders/world_fx.gdshaderinc"
+#include "res://core/world_fx.gdshaderinc"
 
 uniform float night_amount : hint_range(0.0, 1.0) = 0.0;
 

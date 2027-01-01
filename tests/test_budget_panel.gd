@@ -48,9 +48,9 @@ func test_money_text() -> void:
 	assert_eq(BudgetData.signed_money(0), "$0")
 
 func _rig() -> Array:
-	var session: Node = load("res://scripts/game_session.gd").new()
+	var session: Node = load("res://app/game_session.gd").new()
 	session.new_game(3, 32, 32)
-	var hud: Node = load("res://scenes/ui/hud.tscn").instantiate()
+	var hud: Node = load("res://app/hud.tscn").instantiate()
 	hud.session = session
 	hud._ready()
 	var panel: Node = load("res://scenes/ui/budget_panel.tscn").instantiate()

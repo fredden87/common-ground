@@ -31,7 +31,7 @@ Co-op multiplayer city builder in **Godot 4.7 (GDScript)**. Read `DESIGN.md` for
 
 ## Code conventions
 - Static typing everywhere (`var x: int`, typed arrays, return types). Tabs for indentation.
-- `class_name` for sim classes. Constants in `scripts/sim/defs.gd` (`Defs`), not magic numbers.
+- `class_name` for sim classes. Constants in `core/defs.gd` (`Defs`), not magic numbers.
 - Scenes in `scenes/`, one script per scene root. Prefer building UI in `.tscn` files.
 - No external assets/addons; everything is procedural or generated in code/shaders.
   Fonts: Godot default unless a task says otherwise.

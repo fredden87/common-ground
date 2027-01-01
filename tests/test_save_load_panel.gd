@@ -11,7 +11,7 @@ func _clear() -> void:
 
 func _rig() -> Array:
 	_clear()
-	var session: Node = load("res://scripts/game_session.gd").new()
+	var session: Node = load("res://app/game_session.gd").new()
 	session.new_game(3, 24, 24)
 	var p: Node = load("res://scenes/ui/save_load_panel.tscn").instantiate()
 	p.session = session
@@ -25,7 +25,7 @@ func _done(r: Array) -> void:
 	r[1].free()
 
 func test_day_format() -> void:
-	var hud := preload("res://scripts/ui/hud.gd")
+	var hud := preload("res://app/hud.gd")
 	assert_eq(hud.format_day(0), "Jan 1, Year 1")
 	assert_eq(hud.format_day(30 * 12 + 30 * 2 + 11), "Mar 12, Year 2")
 

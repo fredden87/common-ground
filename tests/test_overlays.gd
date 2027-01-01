@@ -93,7 +93,7 @@ func test_every_mode_has_a_legend() -> void:
 			assert_true(OverlayData.legend(mode) != "", str(mode))
 
 func _rig() -> Array:
-	var session: Node = load("res://scripts/game_session.gd").new()
+	var session: Node = load("res://app/game_session.gd").new()
 	var view := OverlayView.new()
 	view.session = session
 	view._ready()

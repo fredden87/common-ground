@@ -101,7 +101,7 @@ UI / input → GameSession.submit(cmd) → host validates and applies → broadc
 | `scripts/net/` | ENet transport, lobby handshake and command routing |
 | `scripts/world/` | 3D presentation: terrain, roads, buildings, camera and picking |
 | `scripts/ui/` | HUD, toolbar, panels and menus |
-| `scripts/game_session.gd` | Autoload hub that owns the city state and routes commands |
+| `app/game_session.gd` | Autoload hub that owns the city state and routes commands |
 | `tests/` | Unit tests, including network tests over loopback |
 | `tools/` | Verification gate and off-screen screenshots |
 

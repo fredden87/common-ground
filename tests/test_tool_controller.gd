@@ -4,7 +4,7 @@ extends TestCase
 const T := ToolController.Tool
 
 func _rig() -> Array:
-	var session: Node = load("res://scripts/game_session.gd").new()
+	var session: Node = load("res://app/game_session.gd").new()
 	session.new_game(4, 48, 48)
 	session.state.money = 1000000
 	session.state.grid.terrain.fill(Defs.Terrain.GRASS)

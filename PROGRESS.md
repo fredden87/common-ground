@@ -5,7 +5,7 @@ Phases 1–3 complete: tested simulation, 3D world, full UI (menu, HUD, toolbar,
 budget, toasts, pause, settings, save slots). Single-player in play; `NetworkManager` + `Lobby` connect peers and hand joiners the city; `CommandRouter` shares commands. Simulation ticks aren't synced yet.
 
 ## Next up
-- PLAN.md Phase 3B (vertical slice migration) comes before the rest of Phase 4. Done: 3B.1–3B.2. Stop after 3B.4 for the user's layout review.
+- PLAN.md Phase 3B (vertical slice migration) comes before the rest of Phase 4. Done: 3B.1–3B.3. Stop after 3B.4 for the user's layout review.
 - After Phase 3B: PLAN.md task 4.4 (Simulation sync): clients must stop running their own ticks. Also make time controls host-only on clients: HUD speed buttons, Space, Budget tax slider, and PauseMenu's speed changes (the host rejects them from clients, but the UI still offers them). The main menu's Join button is disabled until 4.10.
 
 ## Known issues
@@ -101,7 +101,7 @@ budget, toasts, pause, settings, save slots). Single-player in play; `NetworkMan
 - SaveSystem: JSON at user://saves/<name>.json, written via .tmp + rename. `load_city()`
   returns null for missing/corrupt/wrong-version files. Names go through validate_filename.
   Call `Happiness.compute_layers()` after load before reading overlay layers.
-- GameSession (scripts/game_session.gd, no class_name since it's an autoload): new_game /
+- GameSession (app/game_session.gd, no class_name since it's an autoload): new_game /
   load_game / save_game, submit(cmd) -> reason, toggle_pause, advance(real_seconds). Signals:
   city_changed (full rebuild), tiles_changed(rect), stats_changed, ticked(delta),
   command_applied, command_rejected(reason, cmd), milestone_reached(name). At most
@@ -154,11 +154,11 @@ budget, toasts, pause, settings, save slots). Single-player in play; `NetworkMan
   new GameSession signal `buildings_edited` (a dictionary diff, no mesh rebuild). Instance
   alpha 0 = abandoned: shaders/building_body.gdshader greys it and windows stay dark.
   Headless MultiMesh getters return 0, so tests assert on `buckets`, not the MultiMesh.
-- DemoCity (scripts/demo_city.gd): `DemoCity.build(session, ticks)` returns {area, failures}.
+- DemoCity (app/demo_city.gd): `DemoCity.build(session, ticks)` returns {area, failures}.
   Uses only commands, except starting with $2M. Finds dry land near water, 4×4 blocks (R/R/C/I
   columns), plants on both flanks, up to 5 pumps with their own roads, a civic block whose
   services go in halfway through (once milestones unlock them). Takes a few seconds at boot.
-- UI theme: ui/theme.tres is the project default (`gui/theme/custom`), so Controls need no
+- UI theme: core/theme.tres is the project default (`gui/theme/custom`), so Controls need no
   per-node styling. `UiScale.apply(window, value)` for the setting in 3.9.
 - Temporary screenshot code must go inside `_ready` of main.gd, not at the end of the file.
 - UI scenes: `session` var injectable, node lookups done in `_ready` (not @onready). In the
@@ -269,3 +269,4 @@ budget, toasts, pause, settings, save slots). Single-player in play; `NetworkMan
 - 2026-11-08: Graphics overhaul: day/night cycle with golden-hour start, SSIL, colour-grade LUT, surface-style shaders with weathering, new house plans and lot props, street lamps, traffic and pedestrians, smoke, birds, cloud shadows, build-rise animation, depth of field, far-view LOD meshes, warm UI theme. The ground is flat, so bare soil and rock follow noise rather than slope. Time of day is local to each player (cosmetic).
 - 2027-01-01: 3B.1 Flaky ordering test fixed (30 clean runs). The test was wrong, not `CommandRouter`: commands from different players race to the host, so the number of refused bulldozes varies. It now waits until every command is either applied or refused.
 - 2027-01-01: 3B.2 Safety net done. The test runner searches `tests/`, `core/`, `features/` and `app/` recursively and fails below `MIN_TESTS` (the exact count: raise it when adding tests). `tests/test_golden.gd` plays all 8 command types over 200 ticks and compares a recorded checksum. Both checked by hiding a test file and changing an RNG call.
+- 2027-01-01: 3B.3 Moved the shared files to `core/` and the composition root to `app/` (main scene, GameSession autoload and theme paths updated in project.godot). The demo and menu screenshots are pixel-identical to before, rendered with `--fixed-fps 30`, which makes them repeatable.

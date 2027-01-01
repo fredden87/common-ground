@@ -60,7 +60,7 @@ func test_milestone_text_lists_unlocks() -> void:
 	assert_eq(Notifier.milestone_toast("City")["text"], "Milestone reached: City!")
 
 func _rig() -> Array:
-	var session: Node = load("res://scripts/game_session.gd").new()
+	var session: Node = load("res://app/game_session.gd").new()
 	session.new_game(3, 24, 24)
 	var t: Node = load("res://scenes/ui/toasts.tscn").instantiate()
 	t.session = session

@@ -43,7 +43,7 @@ func test_grown_rotation_is_quarter_turns_and_stable() -> void:
 	assert_true(a.basis.x.abs().is_equal_approx(Vector3(1, 0, 0)) or a.basis.x.abs().is_equal_approx(Vector3(0, 0, 1)))
 
 func _rig() -> Array:
-	var session: Node = load("res://scripts/game_session.gd").new()
+	var session: Node = load("res://app/game_session.gd").new()
 	session.new_game(9, 32, 32)
 	session.state.money = 1000000
 	session.state.grid.terrain.fill(Defs.Terrain.GRASS)

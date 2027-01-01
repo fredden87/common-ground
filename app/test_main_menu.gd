@@ -37,8 +37,8 @@ func test_damaged_profile_gives_defaults() -> void:
 	assert_eq(PlayerProfile.load_from(PATH).color_index, 0, "missing file")
 
 func _rig() -> Array:
-	var session: Node = load("res://scripts/game_session.gd").new()
-	var menu: Node = load("res://scenes/ui/main_menu.tscn").instantiate()
+	var session: Node = load("res://app/game_session.gd").new()
+	var menu: Node = load("res://app/main_menu.tscn").instantiate()
 	menu.session = session
 	menu.save_dir = "user://test_menu_saves_none"
 	menu._ready()

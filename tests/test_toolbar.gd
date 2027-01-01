@@ -3,7 +3,7 @@ extends TestCase
 const T := ToolController.Tool
 
 func _rig() -> Array:
-	var session: Node = load("res://scripts/game_session.gd").new()
+	var session: Node = load("res://app/game_session.gd").new()
 	session.new_game(3, 32, 32)
 	var tools := ToolController.new()
 	tools.session = session

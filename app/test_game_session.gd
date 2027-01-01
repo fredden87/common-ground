@@ -3,7 +3,7 @@ extends TestCase
 const DIR := "user://test_session_saves"
 
 func _session() -> Node:
-	var g: Node = load("res://scripts/game_session.gd").new()
+	var g: Node = load("res://app/game_session.gd").new()
 	g.new_game(4, 48, 48)
 	g.state.money = 1000000
 	for x in 48:
@@ -14,7 +14,7 @@ func _road() -> Dictionary:
 	return {"type": Commands.ROAD_LINE, "ax": 2, "ay": 20, "bx": 30, "by": 20}
 
 func test_new_game_ready_and_signals() -> void:
-	var g: Node = load("res://scripts/game_session.gd").new()
+	var g: Node = load("res://app/game_session.gd").new()
 	var got: Array = []
 	g.city_changed.connect(func() -> void: got.append("city"))
 	g.stats_changed.connect(func() -> void: got.append("stats"))

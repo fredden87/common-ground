@@ -79,7 +79,7 @@ func test_signed() -> void:
 	assert_eq(InfoData.signed(-12), "-12")
 
 func _rig() -> Array:
-	var session: Node = load("res://scripts/game_session.gd").new()
+	var session: Node = load("res://app/game_session.gd").new()
 	session.new_game(3, 32, 32)
 	session.state.money = 1000000
 	session.state.grid.terrain.fill(Defs.Terrain.GRASS)

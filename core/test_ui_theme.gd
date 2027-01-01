@@ -1,10 +1,10 @@
 extends TestCase
 
 func _theme() -> Theme:
-	return load("res://ui/theme.tres")
+	return load("res://core/theme.tres")
 
 func test_theme_is_the_project_default() -> void:
-	assert_eq(ProjectSettings.get_setting("gui/theme/custom"), "res://ui/theme.tres")
+	assert_eq(ProjectSettings.get_setting("gui/theme/custom"), "res://core/theme.tres")
 
 func test_panels_are_rounded_with_a_shadow() -> void:
 	var box := _theme().get_stylebox("panel", "PanelContainer") as StyleBoxFlat

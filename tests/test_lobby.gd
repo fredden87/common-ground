@@ -2,7 +2,7 @@ extends TestCase
 ## Two or three real ENet peers on loopback, each with its own session and lobby.
 
 const NM := "res://scripts/net/network_manager.gd"
-const SESSION := "res://scripts/game_session.gd"
+const SESSION := "res://app/game_session.gd"
 const PORT: int = 47941
 const TIMEOUT_MS: int = 4000
 

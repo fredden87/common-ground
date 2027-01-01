@@ -2,7 +2,7 @@ shader_type spatial;
 // Trees. Vertex x instance colour is the leaf/bark colour; the crown sways in the wind,
 // each tree a little out of step with its neighbours.
 
-#include "res://shaders/world_fx.gdshaderinc"
+#include "res://core/world_fx.gdshaderinc"
 
 uniform float sway = 0.018;
 
